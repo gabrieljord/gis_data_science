@@ -359,3 +359,268 @@ export async function exportGarminWaypointsGeoJson(
 		};
 	});
 }
+
+function toFiniteNumber(val: unknown): number | null {
+	const num = typeof val === 'number' ? val : Number(val);
+	return Number.isFinite(num) ? num : null;
+}
+
+/**
+ * Parses GeoJSON FeatureCollection, NDJSON, or Garmin ingest JSON into pending batches
+ * and persists them into OPFS via ingestGarminBatches (with deduplication).
+ */
+export async function importGarminWaypointsFromText(
+	rawText: string,
+	rootDirOverride?: FileSystemDirectoryHandle
+): Promise<IngestGarminBatchesResult> {
+	const trimmed = rawText.trim();
+	if (!trimmed) {
+		throw new Error('Empty waypoint file');
+	}
+
+	const fallbackBatchId = `import-${Date.now()}`;
+	const batchMap = new Map<string, GarminPendingBatch>();
+
+	const pushPoint = (
+		batchId: string,
+		device: string,
+		receivedAt: number,
+		point: PersistedGarminWaypoint | GarminPendingBatch['points'][number]
+	) => {
+		let batch = batchMap.get(batchId);
+		if (!batch) {
+			batch = {
+				device,
+				batchId,
+				receivedAt,
+				points: []
+			};
+			batchMap.set(batchId, batch);
+		}
+		batch.points.push({
+			id: point.id,
+			lat: point.lat,
+			lon: point.lon,
+			alt: point.alt,
+			acc: point.acc,
+			ts: point.ts
+		});
+	};
+
+	let parsedJson: unknown = null;
+	let isWholeJson = false;
+	try {
+		parsedJson = JSON.parse(trimmed);
+		isWholeJson = true;
+	} catch {
+		// Fall through to NDJSON line parsing
+	}
+
+	if (isWholeJson && parsedJson && typeof parsedJson === 'object') {
+		const obj = parsedJson as Record<string, unknown>;
+
+		if (obj.type === 'FeatureCollection' && Array.isArray(obj.features)) {
+			obj.features.forEach((rawFeature, idx) => {
+				if (!rawFeature || typeof rawFeature !== 'object') return;
+				const feat = rawFeature as Record<string, unknown>;
+				const geom = feat.geometry as Record<string, unknown> | undefined;
+				if (!geom || geom.type !== 'Point' || !Array.isArray(geom.coordinates)) return;
+
+				const lon = toFiniteNumber(geom.coordinates[0]);
+				const lat = toFiniteNumber(geom.coordinates[1]);
+				const coordAlt = geom.coordinates.length > 2 ? toFiniteNumber(geom.coordinates[2]) : null;
+				if (lat === null || lon === null || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
+					return;
+				}
+
+				const props = (feat.properties && typeof feat.properties === 'object'
+					? feat.properties
+					: {}) as Record<string, unknown>;
+				const id = toFiniteNumber(props.id) ?? idx + 1;
+				const alt = toFiniteNumber(props.alt_m) ?? toFiniteNumber(props.alt) ?? coordAlt ?? 0;
+				const acc = toFiniteNumber(props.acc_quality) ?? toFiniteNumber(props.acc) ?? 3;
+				const ts = toFiniteNumber(props.ts) ?? Math.floor(Date.now() / 1000);
+				const device =
+					typeof props.device === 'string' && props.device.trim().length > 0
+						? props.device.trim()
+						: 'instinct2_solar';
+				const batchId =
+					typeof props.batch_id === 'string' && props.batch_id.trim().length > 0
+						? props.batch_id.trim()
+						: typeof props.batchId === 'string' && props.batchId.trim().length > 0
+							? props.batchId.trim()
+							: fallbackBatchId;
+				const receivedAt =
+					toFiniteNumber(props.received_at_ms) ?? toFiniteNumber(props.receivedAt) ?? Date.now();
+
+				pushPoint(batchId, device, receivedAt, { id, lat, lon, alt, acc, ts });
+			});
+		} else if (Array.isArray(obj.batches)) {
+			for (const b of obj.batches) {
+				if (!b || typeof b !== 'object') continue;
+				const rec = b as Record<string, unknown>;
+				const batchId =
+					typeof rec.batchId === 'string' && rec.batchId.trim().length > 0
+						? rec.batchId.trim()
+						: fallbackBatchId;
+				const device =
+					typeof rec.device === 'string' && rec.device.trim().length > 0
+						? rec.device.trim()
+						: 'instinct2_solar';
+				const receivedAt = toFiniteNumber(rec.receivedAt) ?? Date.now();
+				if (!Array.isArray(rec.points)) continue;
+				for (const rawPt of rec.points) {
+					if (!rawPt || typeof rawPt !== 'object') continue;
+					const pt = rawPt as Record<string, unknown>;
+					const id = toFiniteNumber(pt.id);
+					const lat = toFiniteNumber(pt.lat);
+					const lon = toFiniteNumber(pt.lon);
+					const alt = toFiniteNumber(pt.alt) ?? 0;
+					const acc = toFiniteNumber(pt.acc) ?? 3;
+					const ts = toFiniteNumber(pt.ts) ?? Math.floor(Date.now() / 1000);
+					if (id === null || lat === null || lon === null) continue;
+					pushPoint(batchId, device, receivedAt, { id, lat, lon, alt, acc, ts });
+				}
+			}
+		} else if (Array.isArray(obj.points)) {
+			const batchId =
+				typeof obj.batchId === 'string' && obj.batchId.trim().length > 0
+					? obj.batchId.trim()
+					: fallbackBatchId;
+			const device =
+				typeof obj.device === 'string' && obj.device.trim().length > 0
+					? obj.device.trim()
+					: 'instinct2_solar';
+			const receivedAt = toFiniteNumber(obj.receivedAt) ?? Date.now();
+			for (const rawPt of obj.points) {
+				if (!rawPt || typeof rawPt !== 'object') continue;
+				const pt = rawPt as Record<string, unknown>;
+				const id = toFiniteNumber(pt.id);
+				const lat = toFiniteNumber(pt.lat);
+				const lon = toFiniteNumber(pt.lon);
+				const alt = toFiniteNumber(pt.alt) ?? 0;
+				const acc = toFiniteNumber(pt.acc) ?? 3;
+				const ts = toFiniteNumber(pt.ts) ?? Math.floor(Date.now() / 1000);
+				if (id === null || lat === null || lon === null) continue;
+				pushPoint(batchId, device, receivedAt, { id, lat, lon, alt, acc, ts });
+			}
+		}
+	} else {
+		const lines = trimmed.split('\n');
+		lines.forEach((rawLine, idx) => {
+			const line = rawLine.trim();
+			if (!line) return;
+			try {
+				const pt = JSON.parse(line) as Record<string, unknown>;
+				const id = toFiniteNumber(pt.id) ?? idx + 1;
+				const lat = toFiniteNumber(pt.lat);
+				const lon = toFiniteNumber(pt.lon);
+				const alt = toFiniteNumber(pt.alt) ?? 0;
+				const acc = toFiniteNumber(pt.acc) ?? 3;
+				const ts = toFiniteNumber(pt.ts) ?? Math.floor(Date.now() / 1000);
+				if (lat === null || lon === null) return;
+				const device =
+					typeof pt.device === 'string' && pt.device.trim().length > 0
+						? pt.device.trim()
+						: 'instinct2_solar';
+				const batchId =
+					typeof pt.batchId === 'string' && pt.batchId.trim().length > 0
+						? pt.batchId.trim()
+						: fallbackBatchId;
+				const receivedAt = toFiniteNumber(pt.receivedAt) ?? Date.now();
+				pushPoint(batchId, device, receivedAt, { id, lat, lon, alt, acc, ts });
+			} catch {
+				// Skip invalid NDJSON lines
+			}
+		});
+	}
+
+	const batches = Array.from(batchMap.values()).filter((b) => b.points.length > 0);
+	if (batches.length === 0) {
+		throw new Error('No valid Garmin waypoints found in file');
+	}
+
+	return ingestGarminBatches(batches, rootDirOverride);
+}
+
+const HASH_PREFIX = 'garmin_import=';
+
+function toBase64Url(text: string): string {
+	const bytes = new TextEncoder().encode(text);
+	let binary = '';
+	for (let i = 0; i < bytes.length; i++) {
+		binary += String.fromCharCode(bytes[i]);
+	}
+	return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function fromBase64Url(encoded: string): string {
+	const padded = encoded.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((encoded.length + 3) % 4);
+	const binary = atob(padded);
+	const bytes = new Uint8Array(binary.length);
+	for (let i = 0; i < binary.length; i++) {
+		bytes[i] = binary.charCodeAt(i);
+	}
+	return new TextDecoder().decode(bytes);
+}
+
+/** Encodes OPFS waypoints into a compact URL hash fragment for offline Android -> PWA handoff. */
+export function encodeGarminHandoffUrl(
+	basePwaUrl: string,
+	waypoints: PersistedGarminWaypoint[]
+): string {
+	const compact = waypoints.map((wp) => [
+		wp.id,
+		wp.lat,
+		wp.lon,
+		wp.alt,
+		wp.acc,
+		wp.ts,
+		wp.device,
+		wp.batchId,
+		wp.receivedAt
+	]);
+	const encoded = toBase64Url(JSON.stringify(compact));
+	const cleanBase = basePwaUrl.split('#')[0];
+	return `${cleanBase}#${HASH_PREFIX}${encoded}`;
+}
+
+/** Decodes a #garmin_import=... hash fragment into GarminPendingBatch[] for OPFS ingestion. */
+export function decodeGarminHandoffHash(hash: string): GarminPendingBatch[] | null {
+	const rawHash = hash.startsWith('#') ? hash.slice(1) : hash;
+	if (!rawHash.startsWith(HASH_PREFIX)) {
+		return null;
+	}
+	const payload = rawHash.slice(HASH_PREFIX.length);
+	if (!payload) return null;
+
+	const decoded = JSON.parse(fromBase64Url(payload)) as unknown;
+	if (!Array.isArray(decoded)) {
+		throw new Error('Invalid Garmin handoff payload');
+	}
+
+	const batchMap = new Map<string, GarminPendingBatch>();
+	for (const row of decoded) {
+		if (!Array.isArray(row) || row.length < 6) continue;
+		const id = toFiniteNumber(row[0]);
+		const lat = toFiniteNumber(row[1]);
+		const lon = toFiniteNumber(row[2]);
+		const alt = toFiniteNumber(row[3]) ?? 0;
+		const acc = toFiniteNumber(row[4]) ?? 3;
+		const ts = toFiniteNumber(row[5]);
+		if (id === null || lat === null || lon === null || ts === null) continue;
+		const device = typeof row[6] === 'string' && row[6].trim() ? row[6].trim() : 'instinct2_solar';
+		const batchId =
+			typeof row[7] === 'string' && row[7].trim() ? row[7].trim() : `handoff-${Date.now()}`;
+		const receivedAt = toFiniteNumber(row[8]) ?? Date.now();
+
+		let batch = batchMap.get(batchId);
+		if (!batch) {
+			batch = { device, batchId, receivedAt, points: [] };
+			batchMap.set(batchId, batch);
+		}
+		batch.points.push({ id, lat, lon, alt, acc, ts });
+	}
+
+	return Array.from(batchMap.values()).filter((b) => b.points.length > 0);
+}

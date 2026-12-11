@@ -23,6 +23,7 @@ export interface GarminSyncPluginInterface {
 		geojson: string;
 		filename?: string;
 	}): Promise<{ ok: boolean; path: string }>;
+	openPwaImport(options: { url: string }): Promise<{ ok: boolean }>;
 	addListener(
 		eventName: 'garminWaypointReceived',
 		listenerFunc: (event: GarminWaypointReceivedEvent) => void

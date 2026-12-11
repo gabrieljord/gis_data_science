@@ -25,7 +25,7 @@
 		odometryBadgeClasses
 	} from '../lib/format';
 	import { createGarminSyncPoller, type GarminSyncPoller } from '../lib/garmin/syncPoller';
-	import type { GarminSyncState } from '../lib/garmin/types';
+	import type { GarminSyncState, PersistedGarminWaypoint } from '../lib/garmin/types';
 	import {
 		DEFAULT_BACKEND_ORIGIN,
 		normalizeBackendOrigin,
@@ -112,6 +112,7 @@
 
 	let garminPoller: GarminSyncPoller | null = null;
 	let unsubscribeGarmin: (() => void) | null = null;
+	let garminWaypoints = $state<PersistedGarminWaypoint[]>([]);
 	let garminSyncState = $state<GarminSyncState>({
 		polling: false,
 		online: true,
@@ -522,9 +523,45 @@
 		await refreshStorageOverview();
 	}
 
+	async function refreshGarminWaypoints(): Promise<void> {
+		if (!garminPoller) return;
+		garminWaypoints = await garminPoller.listWaypoints();
+	}
+
 	async function handleGarminSyncNow(): Promise<void> {
 		if (!garminPoller) return;
 		await garminPoller.syncNow();
+		await refreshGarminWaypoints();
+	}
+
+	async function handleImportGarminFile(file: File): Promise<void> {
+		if (!garminPoller) return;
+		try {
+			const text = await file.text();
+			const { newlyWrittenPoints, state: nextState } = await garminPoller.importFromText(text);
+			await refreshGarminWaypoints();
+			statusMessage = `Imported ${newlyWrittenPoints} new waypoints into OPFS (${nextState.opfsCount} total)`;
+		} catch (err) {
+			errorMessage = err instanceof Error ? err.message : String(err);
+		}
+	}
+
+	async function handleSendGarminToPwa(): Promise<void> {
+		if (!garminPoller) return;
+		try {
+			const { url, count } = await garminPoller.buildPwaHandoffUrl();
+			if (count === 0) return;
+			if (url.length > 32000) {
+				statusMessage =
+					'Batch exceeds URL handoff size; exporting GeoJSON file for Import File in PWA.';
+				await handleExportGarminGeoJson();
+				return;
+			}
+			await GarminSync.openPwaImport({ url });
+			statusMessage = `Sent ${count} waypoints to SurveyOS PWA`;
+		} catch (err) {
+			errorMessage = err instanceof Error ? err.message : String(err);
+		}
 	}
 
 	async function handleExportGarminGeoJson(): Promise<void> {
@@ -552,9 +589,31 @@
 
 		garminPoller = createGarminSyncPoller();
 		unsubscribeGarmin = garminPoller.subscribe((s) => {
+			const countChanged = s.opfsCount !== garminSyncState.opfsCount;
 			garminSyncState = s;
+			if (countChanged) {
+				void refreshGarminWaypoints();
+			}
 		});
-		void garminPoller.start();
+		void (async () => {
+			await garminPoller?.start();
+			if (typeof window !== 'undefined' && window.location.hash.startsWith('#garmin_import=')) {
+				try {
+					const handoff = await garminPoller?.importFromHandoffHash(window.location.hash);
+					window.history.replaceState(
+						null,
+						'',
+						window.location.pathname + window.location.search
+					);
+					if (handoff) {
+						statusMessage = `Imported ${handoff.newlyWrittenPoints} watch waypoints into PWA OPFS (${handoff.state.opfsCount} total)`;
+					}
+				} catch (err) {
+					errorMessage = err instanceof Error ? err.message : String(err);
+				}
+			}
+			await refreshGarminWaypoints();
+		})();
 
 		const onOnlineChange = () => {
 			isOnline = navigator.onLine;
@@ -724,8 +783,12 @@
 
 			<GarminSyncBadge
 				syncState={garminSyncState}
+				waypoints={garminWaypoints}
+				isNativeConnector={true}
 				onSyncNow={handleGarminSyncNow}
 				onExportGeoJson={handleExportGarminGeoJson}
+				onImportFile={handleImportGarminFile}
+				onSendToPwa={handleSendGarminToPwa}
 			/>
 		</main>
 	</div>
@@ -976,8 +1039,10 @@
 
 			<GarminSyncBadge
 				syncState={garminSyncState}
+				waypoints={garminWaypoints}
 				onSyncNow={handleGarminSyncNow}
 				onExportGeoJson={handleExportGarminGeoJson}
+				onImportFile={handleImportGarminFile}
 			/>
 
 			<!-- Massive Glove-Friendly Record / Stop Trigger -->

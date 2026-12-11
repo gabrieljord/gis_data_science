@@ -1,9 +1,13 @@
 import { Capacitor, type PluginListenerHandle } from '@capacitor/core';
 import {
+	decodeGarminHandoffHash,
+	encodeGarminHandoffUrl,
 	exportGarminWaypointsGeoJson,
 	getGarminOpfsStats,
+	importGarminWaypointsFromText,
 	ingestGarminBatches,
-	initGarminOpfsSink
+	initGarminOpfsSink,
+	readGarminWaypoints
 } from './opfsSink';
 import {
 	GarminSync,
@@ -15,10 +19,12 @@ import type {
 	GarminGetBatchesResponse,
 	GarminPendingBatch,
 	GarminSyncState,
-	GarminWaypoint
+	GarminWaypoint,
+	PersistedGarminWaypoint
 } from './types';
 
 export const DEFAULT_GARMIN_ENDPOINT = '/api/garmin-waypoints';
+export const DEFAULT_PWA_URL = 'https://surveyos.finkegabriel.com/';
 export const DEFAULT_POLL_INTERVAL_MS = 5000;
 
 export interface GarminSyncPollerOptions {
@@ -36,6 +42,10 @@ export interface GarminSyncPoller {
 	syncNow: () => Promise<GarminSyncState>;
 	refreshStats: () => Promise<GarminSyncState>;
 	exportGeoJson: () => Promise<{ geojson: string; count: number }>;
+	listWaypoints: () => Promise<PersistedGarminWaypoint[]>;
+	importFromText: (rawText: string) => Promise<{ newlyWrittenPoints: number; state: GarminSyncState }>;
+	importFromHandoffHash: (hash: string) => Promise<{ newlyWrittenPoints: number; state: GarminSyncState } | null>;
+	buildPwaHandoffUrl: (basePwaUrl?: string) => Promise<{ url: string; count: number }>;
 	getState: () => GarminSyncState;
 	subscribe: (listener: (state: GarminSyncState) => void) => () => void;
 }
@@ -412,6 +422,54 @@ export function createGarminSyncPoller(options: GarminSyncPollerOptions = {}): G
 
 		async exportGeoJson() {
 			return exportGarminWaypointsGeoJson(rootDirOverride);
+		},
+
+		async listWaypoints() {
+			return readGarminWaypoints(rootDirOverride);
+		},
+
+		async importFromText(rawText: string) {
+			const res = await importGarminWaypointsFromText(rawText, rootDirOverride);
+			const nextState = emit({
+				opfsCount: res.stats.totalCount,
+				opfsSupported: res.stats.opfsSupported,
+				persistedGranted: res.stats.persistedGranted,
+				lastSyncAt: Date.now(),
+				lastBatchId: res.acknowledgedBatchIds[res.acknowledgedBatchIds.length - 1] ?? state.lastBatchId,
+				lastError: null
+			});
+			return {
+				newlyWrittenPoints: res.newlyWrittenPoints,
+				state: nextState
+			};
+		},
+
+		async importFromHandoffHash(hash: string) {
+			const batches = decodeGarminHandoffHash(hash);
+			if (!batches || batches.length === 0) {
+				return null;
+			}
+			const res = await ingestGarminBatches(batches, rootDirOverride);
+			const nextState = emit({
+				opfsCount: res.stats.totalCount,
+				opfsSupported: res.stats.opfsSupported,
+				persistedGranted: res.stats.persistedGranted,
+				lastSyncAt: Date.now(),
+				lastBatchId: res.acknowledgedBatchIds[res.acknowledgedBatchIds.length - 1] ?? state.lastBatchId,
+				lastError: null
+			});
+			return {
+				newlyWrittenPoints: res.newlyWrittenPoints,
+				state: nextState
+			};
+		},
+
+		async buildPwaHandoffUrl(basePwaUrl = DEFAULT_PWA_URL) {
+			const waypoints = await readGarminWaypoints(rootDirOverride);
+			return {
+				url: encodeGarminHandoffUrl(basePwaUrl, waypoints),
+				count: waypoints.length
+			};
 		},
 
 		getState() {

@@ -163,6 +163,36 @@ public class GarminSyncPlugin extends Plugin {
         call.resolve(res);
     }
 
+    @PluginMethod
+    public void openPwaImport(PluginCall call) {
+        String url = call.getString("url");
+        if (url == null || (!url.startsWith("https://") && !url.startsWith("http://"))) {
+            call.reject("Invalid PWA URL");
+            return;
+        }
+        Context context = getContext();
+        if (context == null) {
+            call.reject("Android Context unavailable");
+            return;
+        }
+
+        Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+        intent.addCategory(Intent.CATEGORY_BROWSABLE);
+        try {
+            if (getActivity() != null) {
+                getActivity().startActivity(intent);
+            } else {
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                context.startActivity(intent);
+            }
+            JSObject res = new JSObject();
+            res.put("ok", true);
+            call.resolve(res);
+        } catch (Exception ex) {
+            call.reject("Unable to open PWA URL: " + ex.getMessage(), ex);
+        }
+    }
+
     @PermissionCallback
     private void bluetoothPermissionCallback(PluginCall call) {
         if (getPermissionState("bluetooth") == PermissionState.GRANTED || hasBluetoothConnectPermission()) {

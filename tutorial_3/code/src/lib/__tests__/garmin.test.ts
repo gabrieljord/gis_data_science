@@ -3,7 +3,10 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+	decodeGarminHandoffHash,
+	encodeGarminHandoffUrl,
 	exportGarminWaypointsGeoJson,
+	importGarminWaypointsFromText,
 	ingestGarminBatches,
 	initGarminOpfsSink,
 	readGarminWaypoints
@@ -296,6 +299,43 @@ describe('Garmin sync poller', () => {
 		const saved = await readGarminWaypoints(root);
 		expect(saved.map((w) => w.id)).toEqual([42]);
 		poller.stop();
+	});
+
+	it('exports GeoJSON and handoff URL from connector OPFS and imports cleanly into PWA OPFS', async () => {
+		const { root: androidRoot } = createMemoryOpfsRoot();
+		const { root: pwaRoot } = createMemoryOpfsRoot();
+
+		await ingestGarminBatches(
+			[
+				{
+					device: 'instinct2_solar',
+					batchId: '1733870000-1',
+					receivedAt: 1733870001000,
+					points: [
+						{ id: 101, lat: 33.4255, lon: -111.94, alt: 350.5, acc: 4, ts: 1733869990 },
+						{ id: 102, lat: 33.426, lon: -111.941, alt: 351.0, acc: 3, ts: 1733869998 }
+					]
+				}
+			],
+			androidRoot
+		);
+
+		// 1. File export -> file import into PWA OPFS
+		const { geojson } = await exportGarminWaypointsGeoJson(androidRoot);
+		const fileRes = await importGarminWaypointsFromText(geojson, pwaRoot);
+		expect(fileRes.newlyWrittenPoints).toBe(2);
+		expect(fileRes.stats.totalCount).toBe(2);
+
+		// 2. Handoff URL hash round-trip into a fresh PWA OPFS
+		const { root: pwaRoot2 } = createMemoryOpfsRoot();
+		const savedAndroid = await readGarminWaypoints(androidRoot);
+		const handoffUrl = encodeGarminHandoffUrl('https://surveyos.finkegabriel.com/', savedAndroid);
+		const hash = handoffUrl.slice(handoffUrl.indexOf('#'));
+		const decoded = decodeGarminHandoffHash(hash);
+		expect(decoded).toHaveLength(1);
+		const hashRes = await ingestGarminBatches(decoded!, pwaRoot2);
+		expect(hashRes.newlyWrittenPoints).toBe(2);
+		expect((await readGarminWaypoints(pwaRoot2)).map((w) => w.id)).toEqual([101, 102]);
 	});
 });
 
