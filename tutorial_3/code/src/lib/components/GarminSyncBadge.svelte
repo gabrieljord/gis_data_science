@@ -60,6 +60,13 @@
 			>
 				{statusText}
 			</span>
+			{#if syncState.bridgeStatus}
+				<span
+					class="rounded border border-sky-500/40 bg-sky-500/10 px-1.5 py-0.5 text-[10px] font-bold text-sky-200 uppercase"
+				>
+					{syncState.bridgeStatus}
+				</span>
+			{/if}
 			{#if syncState.pendingServerBatches > 0}
 				<span
 					class="rounded border border-amber-400/50 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-bold text-amber-200 uppercase"

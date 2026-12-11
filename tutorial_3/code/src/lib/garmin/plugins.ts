@@ -19,6 +19,10 @@ export interface GarminBridgeStatusEvent {
 export interface GarminSyncPluginInterface {
 	getStatus(): Promise<GarminBridgeStatusEvent>;
 	reconnect(): Promise<GarminBridgeStatusEvent>;
+	exportGeoJson(options: {
+		geojson: string;
+		filename?: string;
+	}): Promise<{ ok: boolean; path: string }>;
 	addListener(
 		eventName: 'garminWaypointReceived',
 		listenerFunc: (event: GarminWaypointReceivedEvent) => void

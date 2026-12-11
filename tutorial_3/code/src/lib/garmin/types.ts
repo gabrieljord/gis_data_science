@@ -79,4 +79,5 @@ export interface GarminSyncState {
 	lastError: string | null;
 	opfsSupported: boolean;
 	persistedGranted: boolean;
+	bridgeStatus?: string;
 }

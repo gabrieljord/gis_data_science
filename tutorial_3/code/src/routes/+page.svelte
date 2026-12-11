@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Capacitor } from '@capacitor/core';
 	import { onDestroy, onMount } from 'svelte';
 	import {
 		ANALYSIS_HEIGHT,
@@ -15,6 +16,7 @@
 		type WakeLockController
 	} from '../lib/capture/sensors';
 	import GarminSyncBadge from '../lib/components/GarminSyncBadge.svelte';
+	import { GarminSync } from '../lib/garmin/plugins';
 	import {
 		formatBytes,
 		formatDistance,
@@ -91,6 +93,7 @@
 	let rtreeActive = $state(false);
 	let isOnline = $state(true);
 	let wakeLockActive = $state(false);
+	const isNativeConnector = Capacitor.isNativePlatform();
 
 	let isRecording = $state(false);
 	let isBusy = $state(false);
@@ -528,7 +531,14 @@
 		if (!garminPoller) return;
 		try {
 			const { geojson, count } = await garminPoller.exportGeoJson();
-			triggerLocalDownload(geojson, 'garmin_waypoints.geojson', 'application/geo+json');
+			if (isNativeConnector) {
+				await GarminSync.exportGeoJson({
+					filename: 'garmin_waypoints.geojson',
+					geojson
+				});
+			} else {
+				triggerLocalDownload(geojson, 'garmin_waypoints.geojson', 'application/geo+json');
+			}
 			statusMessage = `Exported ${count} Garmin watch waypoints as GeoJSON`;
 		} catch (err) {
 			errorMessage = err instanceof Error ? err.message : String(err);
@@ -551,6 +561,14 @@
 		};
 		window.addEventListener('online', onOnlineChange);
 		window.addEventListener('offline', onOnlineChange);
+
+		if (isNativeConnector) {
+			statusMessage = 'Garmin Watch BLE Connector (Offline OPFS)';
+			return () => {
+				window.removeEventListener('online', onOnlineChange);
+				window.removeEventListener('offline', onOnlineChange);
+			};
+		}
 
 		wakeLock = createWakeLockController((locked) => {
 			wakeLockActive = locked;
@@ -657,9 +675,61 @@
 </script>
 
 <svelte:head>
-	<title>SurveyOS Field Capture</title>
+	<title>{isNativeConnector ? 'SurveyOS Garmin Connector' : 'SurveyOS Field Capture'}</title>
 </svelte:head>
 
+{#if isNativeConnector}
+	<div
+		class="flex min-h-dvh flex-col bg-zinc-950 px-4 pt-[max(env(safe-area-inset-top),12dvh)] pb-[max(env(safe-area-inset-bottom),2rem)] text-zinc-100 select-none"
+	>
+		<main class="mx-auto flex w-full max-w-md flex-col gap-3">
+			<header class="rounded-2xl border border-zinc-800 bg-zinc-900/90 px-4 py-3">
+				<div class="flex items-center gap-3">
+					<div
+						class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-400/50 bg-amber-500/15 font-mono text-sm font-black text-amber-300"
+					>
+						SØ
+					</div>
+					<div class="min-w-0">
+						<div class="flex items-center gap-2">
+							<h1 class="text-sm font-extrabold tracking-wider text-zinc-100 uppercase">
+								SurveyOS
+							</h1>
+							<span
+								class="rounded bg-sky-500/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-sky-300 uppercase"
+							>
+								GARMIN BLE
+							</span>
+						</div>
+						<p class="truncate font-mono text-[11px] text-zinc-400">{statusMessage}</p>
+					</div>
+				</div>
+			</header>
+
+			{#if errorMessage}
+				<div
+					role="alert"
+					class="flex items-center justify-between gap-3 rounded-2xl border border-rose-500/50 bg-rose-950/90 px-4 py-2.5 text-sm font-semibold text-rose-200"
+				>
+					<span>{errorMessage}</span>
+					<button
+						type="button"
+						onclick={() => (errorMessage = null)}
+						class="min-h-10 shrink-0 rounded-lg border border-rose-400/50 bg-rose-900/60 px-3 py-1 text-xs font-bold uppercase"
+					>
+						Dismiss
+					</button>
+				</div>
+			{/if}
+
+			<GarminSyncBadge
+				syncState={garminSyncState}
+				onSyncNow={handleGarminSyncNow}
+				onExportGeoJson={handleExportGarminGeoJson}
+			/>
+		</main>
+	</div>
+{:else}
 <div class="flex min-h-dvh flex-col bg-zinc-950 text-zinc-100 select-none">
 	<!-- Top Field Telemetry Bar -->
 	<header class="border-b border-zinc-800 bg-zinc-900/95 px-3 py-2.5">
@@ -1129,3 +1199,4 @@
 		{/if}
 	</main>
 </div>
+{/if}

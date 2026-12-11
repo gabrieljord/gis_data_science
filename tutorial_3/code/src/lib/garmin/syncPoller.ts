@@ -137,10 +137,16 @@ export function createGarminSyncPoller(options: GarminSyncPollerOptions = {}): G
 
 	function handleNativeConnectionState(status: GarminBridgeStatusEvent): void {
 		if (!started) return;
+		const bridgeStatus =
+			status.registeredDevices > 0
+				? `${status.status} (${status.registeredDevices} watch)`
+				: status.status;
 		if (status.error) {
-			emit({ lastError: status.error });
+			emit({ bridgeStatus, lastError: status.error });
 		} else if (status.sdkReady) {
-			emit({ online: true, lastError: null });
+			emit({ online: true, bridgeStatus, lastError: null });
+		} else {
+			emit({ bridgeStatus });
 		}
 	}
 
@@ -187,6 +193,10 @@ export function createGarminSyncPoller(options: GarminSyncPollerOptions = {}): G
 			try {
 				const status = await nativePlugin.reconnect();
 				const stats = await getGarminOpfsStats(rootDirOverride);
+				const bridgeStatus =
+					status.registeredDevices > 0
+						? `${status.status} (${status.registeredDevices} watch)`
+						: status.status;
 				return emit({
 					syncing: false,
 					online: true,
@@ -194,6 +204,7 @@ export function createGarminSyncPoller(options: GarminSyncPollerOptions = {}): G
 					opfsSupported: stats.opfsSupported,
 					persistedGranted: stats.persistedGranted,
 					pendingServerBatches: 0,
+					bridgeStatus,
 					lastError: status.error ?? null
 				});
 			} catch (err) {

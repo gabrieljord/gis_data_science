@@ -2,11 +2,14 @@ package com.finkegabriel.surveyos;
 
 import android.Manifest;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.util.Log;
 
 import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
 
 import com.garmin.android.connectiq.ConnectIQ;
 import com.garmin.android.connectiq.IQApp;
@@ -27,6 +30,10 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
@@ -102,6 +109,58 @@ public class GarminSyncPlugin extends Plugin {
         }
         initializeConnectIq();
         call.resolve(buildStatusObject());
+    }
+
+    @PluginMethod
+    public void exportGeoJson(PluginCall call) {
+        String geojson = call.getString("geojson");
+        if (geojson == null || geojson.isEmpty()) {
+            call.reject("Missing geojson content");
+            return;
+        }
+        String rawName = call.getString("filename", "garmin_waypoints.geojson");
+        String safeName = (rawName == null || rawName.trim().isEmpty())
+            ? "garmin_waypoints.geojson"
+            : new File(rawName).getName();
+
+        Context context = getContext();
+        if (context == null) {
+            call.reject("Android Context unavailable");
+            return;
+        }
+
+        File outFile = new File(context.getCacheDir(), safeName);
+        try (FileOutputStream fos = new FileOutputStream(outFile, false)) {
+            fos.write(geojson.getBytes(StandardCharsets.UTF_8));
+            fos.flush();
+        } catch (IOException ex) {
+            call.reject("Failed writing GeoJSON export: " + ex.getMessage(), ex);
+            return;
+        }
+
+        Uri contentUri = FileProvider.getUriForFile(
+            context,
+            context.getPackageName() + ".fileprovider",
+            outFile
+        );
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("application/geo+json");
+        shareIntent.putExtra(Intent.EXTRA_STREAM, contentUri);
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT, safeName);
+        shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+        Intent chooser = Intent.createChooser(shareIntent, "Export Garmin Waypoints GeoJSON");
+        if (getActivity() != null) {
+            getActivity().startActivity(chooser);
+        } else {
+            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(chooser);
+        }
+
+        JSObject res = new JSObject();
+        res.put("ok", true);
+        res.put("path", outFile.getAbsolutePath());
+        call.resolve(res);
     }
 
     @PermissionCallback
