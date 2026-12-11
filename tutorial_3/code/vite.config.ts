@@ -27,6 +27,7 @@ export default defineConfig({
 			},
 			{
 				registerType: 'autoUpdate',
+				useCredentials: true,
 				maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
 				manifest: {
 					id: '/',
@@ -89,10 +90,12 @@ export default defineConfig({
 	},
 	server: {
 		host: true,
+		allowedHosts: true,
 		headers: crossOriginIsolationHeaders
 	},
 	preview: {
 		host: true,
+		allowedHosts: true,
 		headers: crossOriginIsolationHeaders
 	}
 });
