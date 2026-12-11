@@ -1,49 +1,265 @@
-name: Spatial QA/QC Pipeline
+name: SurveyOS CI, PWA Deploy & Android Release
 
 on:
+  workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
+      - tutorial_3
+    paths:
+      - "tutorial_3/**"
+      - ".github/workflows/surveyos.yml"
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
+    paths:
+      - "tutorial_3/**"
+      - ".github/workflows/surveyos.yml"
+
+permissions:
+  contents: read
+
+env:
+  SURVEYOS_HOST: ${{ vars.SURVEYOS_HOST || '0.0.0.0' }}
+  SURVEYOS_PORT: ${{ vars.SURVEYOS_PORT || '4173' }}
+  SURVEYOS_DEPLOY_DIR: ${{ vars.SURVEYOS_DEPLOY_DIR || '' }}
 
 jobs:
-  spatial-tests:
+  test-and-build:
+    name: Build & Test (Rust Wasm + SvelteKit)
     runs-on: ubuntu-latest
-    
-    # 1. Spin up the PostGIS database container
-    services:
-      postgis:
-        image: postgis/postgis:16-3.4
+    defaults:
+      run:
+        working-directory: tutorial_3/code
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: "npm"
+          cache-dependency-path: tutorial_3/code/package-lock.json
+
+      - name: Setup Rust & WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Run Rust unit tests
+        run: npm run wasm:test
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Build Rust Wasm bundle
+        run: npm run wasm:build
+
+      - name: Run SvelteKit typecheck & tests
+        run: |
+          npm run check
+          npm test
+
+      - name: Build SvelteKit app
+        run: npx vite build
+
+  release-apk:
+    name: Build & Release Android APK
+    needs: test-and-build
+    if: >-
+      (github.event_name == 'push' &&
+        (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/tutorial_3')) ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: tutorial_3/code
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          cache: "npm"
+          cache-dependency-path: tutorial_3/code/package-lock.json
+
+      - name: Setup Rust & WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Setup Java (JDK 21)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Setup Android SDK & licenses
+        uses: android-actions/setup-android@v4
+
+      - name: Build Wasm, SvelteKit & Sync Capacitor
+        run: |
+          npm ci
+          npm run wasm:build
+          npx vite build
+          npx cap sync android
+
+      - name: Decode Release Keystore (optional for signed builds)
+        if: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+        working-directory: tutorial_3/code/android
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > app/release.jks
+
+      - name: Build Android APK
+        id: build-apk
+        working-directory: tutorial_3/code/android
         env:
-          POSTGRES_DB: ${{ vars.DB_NAME }}
-          POSTGRES_USER: ${{ vars.DB_USER }}
-          POSTGRES_PASSWORD: ${{ secrets.DB_PASSWORD }}
-        ports:
-          - 5432:5432
-        # Health check ensures the DB is ready before Python tries to connect
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          if [ -f app/release.jks ]; then
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file="$(pwd)/app/release.jks" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+            cp app/build/outputs/apk/release/app-release.apk ../../surveyos-release.apk
+            echo "apk_name=surveyos-release.apk" >> "$GITHUB_OUTPUT"
+          else
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../../surveyos-debug.apk
+            echo "apk_name=surveyos-debug.apk" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload APK Artifact (Unzipped)
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.build-apk.outputs.apk_name }}
+          path: tutorial_3/code/${{ steps.build-apk.outputs.apk_name }}
+          archive: false
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: "surveyos-v0.1.${{ github.run_number }}"
+          name: "SurveyOS Build #${{ github.run_number }}"
+          generate_release_notes: true
+          files: tutorial_3/code/surveyos-*.apk
+
+  deploy-pwa:
+    name: Deploy SurveyOS PWA (Self-Hosted)
+    needs: test-and-build
+    if: >-
+      (github.event_name == 'push' &&
+        (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/tutorial_3')) ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: self-hosted
+    concurrency:
+      group: surveyos-self-hosted-${{ github.ref }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: tutorial_3/code
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          python-version: '3.11'
+          node-version: "26"
+          cache: "npm"
+          cache-dependency-path: tutorial_3/code/package-lock.json
 
-      - name: Install Dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install pytest psycopg[binary] shapely
+      - name: Set up Rust & WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
 
-      - name: Run Spatial Rules Engine
-        env:
-          # Dynamically construct the URI using Secrets and Vars
-          DB_URI: postgresql://${{ vars.DB_USER }}:${{ secrets.DB_PASSWORD }}@localhost:5432/${{ vars.DB_NAME }}
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Build Rust Wasm core
+        run: npm run wasm:build
+
+      - name: Build SurveyOS SvelteKit PWA
+        run: npx vite build
+
+      - name: Deploy & run SurveyOS on self-hosted runner
         run: |
-          pytest -v test_spatial_qa.py
+          set -euo pipefail
+          DEPLOY_ROOT="${SURVEYOS_DEPLOY_DIR:-$HOME/.local/share/surveyos}"
+          APP_DIR="$DEPLOY_ROOT/app"
+          PID_FILE="$DEPLOY_ROOT/surveyos.pid"
+          LOG_FILE="$DEPLOY_ROOT/surveyos.log"
+          QUEUE_FILE="$DEPLOY_ROOT/garmin-waypoints-queue.json"
+
+          mkdir -p "$APP_DIR"
+
+          if command -v rsync >/dev/null 2>&1; then
+            rsync -a --delete \
+              package.json vite.config.ts tsconfig.json \
+              build .svelte-kit static node_modules \
+              "$APP_DIR/"
+          else
+            rm -rf "$APP_DIR/build" "$APP_DIR/.svelte-kit" "$APP_DIR/static" "$APP_DIR/node_modules"
+            cp -a package.json vite.config.ts tsconfig.json \
+              build .svelte-kit static node_modules \
+              "$APP_DIR/"
+          fi
+
+          if command -v systemctl >/dev/null 2>&1 && systemctl --user is-enabled surveyos.service >/dev/null 2>&1; then
+            systemctl --user restart surveyos.service
+          else
+            if [ -f "$PID_FILE" ]; then
+              OLD_PID="$(cat "$PID_FILE" || true)"
+              if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then
+                kill "$OLD_PID" || true
+                for _ in $(seq 1 20); do
+                  kill -0 "$OLD_PID" 2>/dev/null || break
+                  sleep 0.25
+                done
+                kill -9 "$OLD_PID" 2>/dev/null || true
+              fi
+              rm -f "$PID_FILE"
+            fi
+
+            pkill -f "$APP_DIR/node_modules/.bin/vite" 2>/dev/null || true
+            pkill -f "vite.*preview.*--port ${SURVEYOS_PORT}" 2>/dev/null || true
+
+            cd "$APP_DIR"
+            # Unset RUNNER_TRACKING_ID and start a new session so GitHub Actions does not kill the server after job completion.
+            env -u RUNNER_TRACKING_ID \
+              GARMIN_QUEUE_FILE="$QUEUE_FILE" \
+              setsid ./node_modules/.bin/vite preview \
+                --host "$SURVEYOS_HOST" \
+                --port "$SURVEYOS_PORT" \
+                --strictPort \
+                </dev/null >"$LOG_FILE" 2>&1 &
+            NEW_PID=$!
+            echo "$NEW_PID" >"$PID_FILE"
+          fi
+
+          for _ in $(seq 1 60); do
+            if curl -sf "http://127.0.0.1:${SURVEYOS_PORT}/" >/dev/null 2>&1 \
+               && curl -sf "http://127.0.0.1:${SURVEYOS_PORT}/api/garmin-waypoints" >/dev/null 2>&1; then
+              echo "SurveyOS running on ${SURVEYOS_HOST}:${SURVEYOS_PORT}"
+              exit 0
+            fi
+            sleep 0.25
+          done
+
+          echo "SurveyOS health check failed; recent logs:" >&2
+          tail -n 50 "$LOG_FILE" >&2 || true
+          exit 1
