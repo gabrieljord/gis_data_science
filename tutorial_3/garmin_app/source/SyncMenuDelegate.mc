@@ -3,8 +3,24 @@ import Toybox.Lang;
 import Toybox.Time;
 import Toybox.WatchUi;
 
-const INGEST_URL as String = "https://surveyos.finkegabriel.com/api/garmin-waypoints";
 const MAX_SYNC_BATCH as Number = 25;
+
+class SyncCommListener extends Communications.ConnectionListener {
+    private var _delegate as SyncMenuDelegate;
+
+    function initialize(delegate as SyncMenuDelegate) {
+        Communications.ConnectionListener.initialize();
+        _delegate = delegate;
+    }
+
+    function onComplete() as Void {
+        _delegate.handleTransmitComplete();
+    }
+
+    function onError() as Void {
+        _delegate.handleTransmitError();
+    }
+}
 
 class SyncMenuDelegate extends WatchUi.Menu2InputDelegate {
     private var _menu as WatchUi.Menu2;
@@ -78,54 +94,55 @@ class SyncMenuDelegate extends WatchUi.Menu2InputDelegate {
 
         _inFlight = true;
         _pendingAckCount = batch.size();
-        _view.setSyncStatus("Syncing...");
+        _view.setSyncStatus("BLE Sync...");
         updateMenuSubLabels();
 
         var seq = WaypointStore.nextBatchSequence();
         var batchId = Time.now().value().toString() + "-" + seq.toString();
 
+        var transmitPoints = [] as Array<Communications.TransmitType>;
+        for (var i = 0; i < batch.size(); i++) {
+            transmitPoints.add(
+                batch[i] as Dictionary<Communications.TransmitKeyType, Communications.TransmitType>
+            );
+        }
+
         var payload = {
             "device" => "instinct2_solar",
             "batchId" => batchId,
-            "points" => batch as Object
-        } as Dictionary<Object, Object>;
+            "points" => transmitPoints
+        } as Dictionary<Communications.TransmitKeyType, Communications.TransmitType>;
 
-        var headers = {
-            "Content-Type" => Communications.REQUEST_CONTENT_TYPE_JSON
-        } as Dictionary<Object, Object>;
-
-        var options = {
-            :method => Communications.HTTP_REQUEST_METHOD_POST,
-            :headers => headers,
-            :responseType => Communications.HTTP_RESPONSE_CONTENT_TYPE_JSON
-        };
-
-        Communications.makeWebRequest(
-            INGEST_URL,
-            payload,
-            options,
-            method(:onSyncComplete)
-        );
+        try {
+            Communications.transmit(
+                payload,
+                null,
+                new SyncCommListener(self)
+            );
+        } catch (ex) {
+            handleTransmitError();
+        }
     }
 
-    function onSyncComplete(responseCode as Number, data as Dictionary or String or Null) as Void {
+    function handleTransmitComplete() as Void {
         _inFlight = false;
+        WaypointStore.acknowledgeBatch(_pendingAckCount);
+        _pendingAckCount = 0;
 
-        if (responseCode == 200 || responseCode == 201) {
-            WaypointStore.acknowledgeBatch(_pendingAckCount);
-            _pendingAckCount = 0;
-            var remaining = WaypointStore.getPendingCount();
-            if (remaining > 0) {
-                _view.setSyncStatus("Sent (" + remaining.toString() + " left)");
-            } else {
-                _view.setSyncStatus("Synced " + responseCode.toString());
-            }
+        var remaining = WaypointStore.getPendingCount();
+        if (remaining > 0) {
+            _view.setSyncStatus("Sent (" + remaining.toString() + " left)");
         } else {
-            // Preserve all queued points on error (-104, -400, timeout, 5xx, etc.)
-            _pendingAckCount = 0;
-            _view.setSyncStatus("Err " + responseCode.toString());
+            _view.setSyncStatus("BLE Synced");
         }
+        updateMenuSubLabels();
+    }
 
+    function handleTransmitError() as Void {
+        // Preserve all queued points when BLE companion link fails or phone is disconnected
+        _inFlight = false;
+        _pendingAckCount = 0;
+        _view.setSyncStatus("Err BLE");
         updateMenuSubLabels();
     }
 

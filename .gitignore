@@ -4,3 +4,4 @@ node_modules/
 tutorial_3/code/build/
 tutorial_3/code/.svelte-kit/
 tutorial_3/code/crates/survey_core/target/
+bin/

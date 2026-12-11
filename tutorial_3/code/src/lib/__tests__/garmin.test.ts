@@ -238,6 +238,65 @@ describe('Garmin sync poller', () => {
 		expect(state.lastError).toContain('OPFS disk error');
 		poller.stop();
 	});
+
+	it('ingests Capacitor GarminSync BLE events into OPFS when offline on native platform', async () => {
+		const { root } = createMemoryOpfsRoot();
+		const listeners = new Map<string, (event: never) => void>();
+		const fetchSpy = vi.fn();
+
+		const mockNativePlugin = {
+			getStatus: vi.fn(async () => ({
+				sdkReady: true,
+				status: 'CONNECTED',
+				registeredDevices: 1,
+				watchAppUuid: '8f169f83-595f-44a0-b376-ad6831e9ab7e'
+			})),
+			reconnect: vi.fn(async () => ({
+				sdkReady: true,
+				status: 'CONNECTED',
+				registeredDevices: 1,
+				watchAppUuid: '8f169f83-595f-44a0-b376-ad6831e9ab7e'
+			})),
+			addListener: vi.fn(async (eventName: string, cb: (event: never) => void) => {
+				listeners.set(eventName, cb);
+				return {
+					remove: vi.fn(async () => {
+						listeners.delete(eventName);
+					})
+				};
+			})
+		};
+
+		const poller = createGarminSyncPoller({
+			isNativePlatform: true,
+			nativePlugin: mockNativePlugin as never,
+			fetchFn: fetchSpy as unknown as typeof fetch,
+			rootDirOverride: root
+		});
+
+		await poller.start();
+		expect(fetchSpy).not.toHaveBeenCalled();
+		expect(listeners.has('garminWaypointReceived')).toBe(true);
+
+		const onWaypoint = listeners.get('garminWaypointReceived');
+		onWaypoint?.({
+			device: 'instinct2_solar',
+			batchId: '1733869700-1',
+			points: [{ id: 42, lat: 33.4255, lon: -111.94, alt: 350.0, acc: 4, ts: 1733869699 }]
+		} as never);
+
+		await vi.waitFor(() => {
+			expect(poller.getState().opfsCount).toBe(1);
+		});
+
+		expect(poller.getState().lastBatchId).toBe('1733869700-1');
+		expect(poller.getState().lastError).toBeNull();
+		expect(fetchSpy).not.toHaveBeenCalled();
+
+		const saved = await readGarminWaypoints(root);
+		expect(saved.map((w) => w.id)).toEqual([42]);
+		poller.stop();
+	});
 });
 
 describe('/api/garmin-waypoints bridge handlers', () => {

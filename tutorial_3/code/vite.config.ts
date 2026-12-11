@@ -19,6 +19,7 @@ export default defineConfig({
 				adapter: adapter({
 					pages: 'build',
 					assets: 'build',
+					fallback: 'index.html',
 					strict: false
 				}),
 				csrf: {

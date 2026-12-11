@@ -19,9 +19,12 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "@sqlite.org/sqlite-wasm": "^3.54.1-build1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
