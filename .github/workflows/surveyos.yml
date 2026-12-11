@@ -3,9 +3,6 @@ name: Build & Run SurveyOS PWA
 on:
   push:
     branches: [ main, tutorial_3 ]
-    paths:
-      - 'tutorial_3/code/**'
-      - '.github/workflows/surveyos.yml'
   workflow_dispatch:
 
 concurrency:
