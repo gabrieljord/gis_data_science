@@ -16,6 +16,8 @@
 		type WakeLockController
 	} from '../lib/capture/sensors';
 	import GarminSyncBadge from '../lib/components/GarminSyncBadge.svelte';
+	import MobileOnlyModal from '../lib/components/MobileOnlyModal.svelte';
+	import { isMobileDevice } from '../lib/device';
 	import { GarminSync } from '../lib/garmin/plugins';
 	import {
 		formatBytes,
@@ -94,6 +96,8 @@
 	let isOnline = $state(true);
 	let wakeLockActive = $state(false);
 	const isNativeConnector = Capacitor.isNativePlatform();
+	let isMobileAllowed = $state(isNativeConnector || isMobileDevice());
+	let runtimeStarted = false;
 
 	let isRecording = $state(false);
 	let isBusy = $state(false);
@@ -582,7 +586,10 @@
 		}
 	}
 
-	onMount(() => {
+	function startRuntime(): void {
+		if (runtimeStarted) return;
+		runtimeStarted = true;
+
 		loadSavedSettings();
 		isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
 		sabActive = isSharedArrayBufferAvailable();
@@ -615,18 +622,9 @@
 			await refreshGarminWaypoints();
 		})();
 
-		const onOnlineChange = () => {
-			isOnline = navigator.onLine;
-		};
-		window.addEventListener('online', onOnlineChange);
-		window.addEventListener('offline', onOnlineChange);
-
 		if (isNativeConnector) {
 			statusMessage = 'Garmin Watch BLE Connector (Offline OPFS)';
-			return () => {
-				window.removeEventListener('online', onOnlineChange);
-				window.removeEventListener('offline', onOnlineChange);
-			};
+			return;
 		}
 
 		wakeLock = createWakeLockController((locked) => {
@@ -673,10 +671,30 @@
 				statusMessage = 'Initialization failed';
 			}
 		})();
+	}
+
+	onMount(() => {
+		const updateDeviceGate = () => {
+			isMobileAllowed = isNativeConnector || isMobileDevice();
+			if (isMobileAllowed) {
+				startRuntime();
+			}
+		};
+
+		const onOnlineChange = () => {
+			isOnline = navigator.onLine;
+		};
+
+		window.addEventListener('online', onOnlineChange);
+		window.addEventListener('offline', onOnlineChange);
+		window.addEventListener('resize', updateDeviceGate);
+
+		updateDeviceGate();
 
 		return () => {
 			window.removeEventListener('online', onOnlineChange);
 			window.removeEventListener('offline', onOnlineChange);
+			window.removeEventListener('resize', updateDeviceGate);
 		};
 	});
 
@@ -737,7 +755,9 @@
 	<title>{isNativeConnector ? 'SurveyOS Garmin Connector' : 'SurveyOS Field Capture'}</title>
 </svelte:head>
 
-{#if isNativeConnector}
+{#if !isMobileAllowed}
+	<MobileOnlyModal />
+{:else if isNativeConnector}
 	<div
 		class="flex min-h-dvh flex-col bg-zinc-950 px-4 pt-[max(env(safe-area-inset-top),12dvh)] pb-[max(env(safe-area-inset-bottom),2rem)] text-zinc-100 select-none"
 	>
