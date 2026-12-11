@@ -1,0 +1,23 @@
+[package]
+name = "survey_core"
+version = "0.1.0"
+edition = "2021"
+description = "Planar 2D visual-inertial odometry, BEV homography projection, and OGC GeoJSON trace engine for SurveyOS"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde-wasm-bindgen = "0.6"
+nalgebra = "0.33"
+geo = "0.29"
+geojson = { version = "0.24", features = ["geo-types"] }
+console_error_panic_hook = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

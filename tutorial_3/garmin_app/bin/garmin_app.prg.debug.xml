@@ -1,0 +1,862 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="1" lineNum="8" parent="globals/SurveyMarkerView" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="2" lineNum="7" parent="globals/SurveyMarkerDelegate" pc="268435479" symbol="&lt;init&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/bin/gen/006-B3888-00/source/Rez.mcgen" id="3" lineNum="7" parent="globals/Rez" pc="268435498" symbol="&lt;init&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="4" lineNum="6" parent="globals/SurveyMarkerApp" pc="268435522" symbol="&lt;init&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="5" lineNum="9" parent="globals/SyncMenuDelegate" pc="268435541" symbol="&lt;init&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="6" lineNum="24" parent="globals/WaypointStore" pc="268435560" symbol="objToStr"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="6" lineNum="25" parent="globals/WaypointStore" pc="268435570" symbol="objToStr"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="6" lineNum="26" parent="globals/WaypointStore" pc="268435577" symbol="objToStr"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="6" lineNum="28" parent="globals/WaypointStore" pc="268435592" symbol="objToStr"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="127" parent="globals/WaypointStore" pc="268435598" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="128" parent="globals/WaypointStore" pc="268435610" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="129" parent="globals/WaypointStore" pc="268435640" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="130" parent="globals/WaypointStore" pc="268435658" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="132" parent="globals/WaypointStore" pc="268435675" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="133" parent="globals/WaypointStore" pc="268435683" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="134" parent="globals/WaypointStore" pc="268435701" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="135" parent="globals/WaypointStore" pc="268435725" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="136" parent="globals/WaypointStore" pc="268435732" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="137" parent="globals/WaypointStore" pc="268435750" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="7" lineNum="141" parent="globals/WaypointStore" pc="268435783" symbol="readChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="8" lineNum="16" parent="globals/WaypointStore" pc="268435786" symbol="getIntValue"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="8" lineNum="17" parent="globals/WaypointStore" pc="268435798" symbol="getIntValue"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="8" lineNum="18" parent="globals/WaypointStore" pc="268435817" symbol="getIntValue"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="8" lineNum="19" parent="globals/WaypointStore" pc="268435835" symbol="getIntValue"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="8" lineNum="21" parent="globals/WaypointStore" pc="268435841" symbol="getIntValue"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="190" parent="globals/WaypointStore" pc="268435844" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="191" parent="globals/WaypointStore" pc="268435856" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="192" parent="globals/WaypointStore" pc="268435864" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="193" parent="globals/WaypointStore" pc="268435877" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="194" parent="globals/WaypointStore" pc="268435899" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="197" parent="globals/WaypointStore" pc="268435905" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="198" parent="globals/WaypointStore" pc="268435922" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="200" parent="globals/WaypointStore" pc="268435944" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="201" parent="globals/WaypointStore" pc="268435979" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="202" parent="globals/WaypointStore" pc="268435994" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="203" parent="globals/WaypointStore" pc="268436038" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="9" lineNum="206" parent="globals/WaypointStore" pc="268436081" symbol="getNextBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="96" parent="globals/WaypointStore" pc="268436084" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="97" parent="globals/WaypointStore" pc="268436096" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="98" parent="globals/WaypointStore" pc="268436104" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="100" parent="globals/WaypointStore" pc="268436108" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="101" parent="globals/WaypointStore" pc="268436128" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="102" parent="globals/WaypointStore" pc="268436146" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="103" parent="globals/WaypointStore" pc="268436152" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="104" parent="globals/WaypointStore" pc="268436167" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="105" parent="globals/WaypointStore" pc="268436174" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="107" parent="globals/WaypointStore" pc="268436191" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="109" parent="globals/WaypointStore" pc="268436197" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="110" parent="globals/WaypointStore" pc="268436201" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="111" parent="globals/WaypointStore" pc="268436221" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="112" parent="globals/WaypointStore" pc="268436248" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="113" parent="globals/WaypointStore" pc="268436263" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="114" parent="globals/WaypointStore" pc="268436270" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="117" parent="globals/WaypointStore" pc="268436290" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="118" parent="globals/WaypointStore" pc="268436322" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="119" parent="globals/WaypointStore" pc="268436329" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="121" parent="globals/WaypointStore" pc="268436336" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="10" lineNum="124" parent="globals/WaypointStore" pc="268436346" symbol="decodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="155" parent="globals/WaypointStore" pc="268436349" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="162" parent="globals/WaypointStore" pc="268436361" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="163" parent="globals/WaypointStore" pc="268436374" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="164" parent="globals/WaypointStore" pc="268436397" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="165" parent="globals/WaypointStore" pc="268436407" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="168" parent="globals/WaypointStore" pc="268436422" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="169" parent="globals/WaypointStore" pc="268436442" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="170" parent="globals/WaypointStore" pc="268436452" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="173" parent="globals/WaypointStore" pc="268436470" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="182" parent="globals/WaypointStore" pc="268436538" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="183" parent="globals/WaypointStore" pc="268436552" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="184" parent="globals/WaypointStore" pc="268436594" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="185" parent="globals/WaypointStore" pc="268436623" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="11" lineNum="187" parent="globals/WaypointStore" pc="268436652" symbol="addPoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="12" lineNum="257" parent="globals/WaypointStore" pc="268436655" symbol="clearAll"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="12" lineNum="258" parent="globals/WaypointStore" pc="268436667" symbol="clearAll"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="12" lineNum="259" parent="globals/WaypointStore" pc="268436680" symbol="clearAll"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="12" lineNum="260" parent="globals/WaypointStore" pc="268436702" symbol="clearAll"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="12" lineNum="261" parent="globals/WaypointStore" pc="268436717" symbol="clearAll"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="12" lineNum="263" parent="globals/WaypointStore" pc="268436759" symbol="clearAll"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="12" lineNum="264" parent="globals/WaypointStore" pc="268436791" symbol="clearAll"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="209" parent="globals/WaypointStore" pc="268436818" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="210" parent="globals/WaypointStore" pc="268436830" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="211" parent="globals/WaypointStore" pc="268436843" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="212" parent="globals/WaypointStore" pc="268436865" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="215" parent="globals/WaypointStore" pc="268436869" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="216" parent="globals/WaypointStore" pc="268436886" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="218" parent="globals/WaypointStore" pc="268436908" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="219" parent="globals/WaypointStore" pc="268436916" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="220" parent="globals/WaypointStore" pc="268436931" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="222" parent="globals/WaypointStore" pc="268436973" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="223" parent="globals/WaypointStore" pc="268436999" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="226" parent="globals/WaypointStore" pc="268437003" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="227" parent="globals/WaypointStore" pc="268437011" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="228" parent="globals/WaypointStore" pc="268437018" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="229" parent="globals/WaypointStore" pc="268437033" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="230" parent="globals/WaypointStore" pc="268437048" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="231" parent="globals/WaypointStore" pc="268437072" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="232" parent="globals/WaypointStore" pc="268437080" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="234" parent="globals/WaypointStore" pc="268437093" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="239" parent="globals/WaypointStore" pc="268437136" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="240" parent="globals/WaypointStore" pc="268437149" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="241" parent="globals/WaypointStore" pc="268437171" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="242" parent="globals/WaypointStore" pc="268437186" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="243" parent="globals/WaypointStore" pc="268437196" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="244" parent="globals/WaypointStore" pc="268437206" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="245" parent="globals/WaypointStore" pc="268437214" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="247" parent="globals/WaypointStore" pc="268437221" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="248" parent="globals/WaypointStore" pc="268437238" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="251" parent="globals/WaypointStore" pc="268437293" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="252" parent="globals/WaypointStore" pc="268437305" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="13" lineNum="254" parent="globals/WaypointStore" pc="268437347" symbol="acknowledgeBatch"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="14" lineNum="12" parent="globals/WaypointStore" pc="268437371" symbol="chunkKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="14" lineNum="13" parent="globals/WaypointStore" pc="268437381" symbol="chunkKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="51" parent="globals/WaypointStore" pc="268437399" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="52" parent="globals/WaypointStore" pc="268437411" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="53" parent="globals/WaypointStore" pc="268437419" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="55" parent="globals/WaypointStore" pc="268437423" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="56" parent="globals/WaypointStore" pc="268437441" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="57" parent="globals/WaypointStore" pc="268437459" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="58" parent="globals/WaypointStore" pc="268437465" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="60" parent="globals/WaypointStore" pc="268437470" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="61" parent="globals/WaypointStore" pc="268437474" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="62" parent="globals/WaypointStore" pc="268437494" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="63" parent="globals/WaypointStore" pc="268437526" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="64" parent="globals/WaypointStore" pc="268437538" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="66" parent="globals/WaypointStore" pc="268437543" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="67" parent="globals/WaypointStore" pc="268437557" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="69" parent="globals/WaypointStore" pc="268437574" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="71" parent="globals/WaypointStore" pc="268437588" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="72" parent="globals/WaypointStore" pc="268437608" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="75" parent="globals/WaypointStore" pc="268437613" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="76" parent="globals/WaypointStore" pc="268437632" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="77" parent="globals/WaypointStore" pc="268437651" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="78" parent="globals/WaypointStore" pc="268437670" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="79" parent="globals/WaypointStore" pc="268437689" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="80" parent="globals/WaypointStore" pc="268437708" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="82" parent="globals/WaypointStore" pc="268437727" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="83" parent="globals/WaypointStore" pc="268437763" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="15" lineNum="86" parent="globals/WaypointStore" pc="268437768" symbol="decodePointLine"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="16" lineNum="144" parent="globals/WaypointStore" pc="268437835" symbol="getPendingCount"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="16" lineNum="145" parent="globals/WaypointStore" pc="268437847" symbol="getPendingCount"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="16" lineNum="146" parent="globals/WaypointStore" pc="268437870" symbol="getPendingCount"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="17" lineNum="149" parent="globals/WaypointStore" pc="268437892" symbol="nextBatchSequence"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="17" lineNum="150" parent="globals/WaypointStore" pc="268437904" symbol="nextBatchSequence"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="17" lineNum="151" parent="globals/WaypointStore" pc="268437927" symbol="nextBatchSequence"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="17" lineNum="152" parent="globals/WaypointStore" pc="268437956" symbol="nextBatchSequence"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="18" lineNum="40" parent="globals/WaypointStore" pc="268437959" symbol="encodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="18" lineNum="41" parent="globals/WaypointStore" pc="268437971" symbol="encodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="18" lineNum="42" parent="globals/WaypointStore" pc="268437978" symbol="encodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="18" lineNum="43" parent="globals/WaypointStore" pc="268438002" symbol="encodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="18" lineNum="44" parent="globals/WaypointStore" pc="268438013" symbol="encodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="18" lineNum="46" parent="globals/WaypointStore" pc="268438026" symbol="encodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="18" lineNum="48" parent="globals/WaypointStore" pc="268438060" symbol="encodeChunk"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="19" lineNum="31" parent="globals/WaypointStore" pc="268438063" symbol="encodePoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" id="19" lineNum="32" parent="globals/WaypointStore" pc="268438073" symbol="encodePoint"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="20" lineNum="24" parent="globals/SurveyMarkerView" pc="268438223" symbol="onShow"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="20" lineNum="25" parent="globals/SurveyMarkerView" pc="268438225" symbol="onShow"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="21" lineNum="31" parent="globals/SurveyMarkerView" pc="268438242" symbol="onPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="21" lineNum="32" parent="globals/SurveyMarkerView" pc="268438244" symbol="onPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="21" lineNum="33" parent="globals/SurveyMarkerView" pc="268438254" symbol="onPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="22" lineNum="21" parent="globals/SurveyMarkerView" pc="268438271" symbol="onLayout"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="71" parent="globals/SurveyMarkerView" pc="268438274" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="72" parent="globals/SurveyMarkerView" pc="268438278" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="73" parent="globals/SurveyMarkerView" pc="268438308" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="75" parent="globals/SurveyMarkerView" pc="268438317" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="76" parent="globals/SurveyMarkerView" pc="268438327" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="77" parent="globals/SurveyMarkerView" pc="268438338" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="78" parent="globals/SurveyMarkerView" pc="268438347" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="79" parent="globals/SurveyMarkerView" pc="268438358" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="80" parent="globals/SurveyMarkerView" pc="268438367" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="81" parent="globals/SurveyMarkerView" pc="268438378" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="23" lineNum="83" parent="globals/SurveyMarkerView" pc="268438387" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="24" lineNum="48" parent="globals/SurveyMarkerView" pc="268438393" symbol="getSyncStatus"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="24" lineNum="49" parent="globals/SurveyMarkerView" pc="268438395" symbol="getSyncStatus"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="25" lineNum="36" parent="globals/SurveyMarkerView" pc="268438404" symbol="getLatestPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="25" lineNum="37" parent="globals/SurveyMarkerView" pc="268438406" symbol="getLatestPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="25" lineNum="38" parent="globals/SurveyMarkerView" pc="268438419" symbol="getLatestPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="25" lineNum="40" parent="globals/SurveyMarkerView" pc="268438431" symbol="getLatestPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="26" lineNum="43" parent="globals/SurveyMarkerView" pc="268438447" symbol="setSyncStatus"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="26" lineNum="44" parent="globals/SurveyMarkerView" pc="268438449" symbol="setSyncStatus"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="26" lineNum="45" parent="globals/SurveyMarkerView" pc="268438459" symbol="setSyncStatus"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="52" parent="globals/SurveyMarkerView" pc="268438476" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="53" parent="globals/SurveyMarkerView" pc="268438478" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="54" parent="globals/SurveyMarkerView" pc="268438488" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="55" parent="globals/SurveyMarkerView" pc="268438498" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="56" parent="globals/SurveyMarkerView" pc="268438508" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="58" parent="globals/SurveyMarkerView" pc="268438546" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="59" parent="globals/SurveyMarkerView" pc="268438559" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="61" parent="globals/SurveyMarkerView" pc="268438580" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="63" parent="globals/SurveyMarkerView" pc="268438614" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="27" lineNum="64" parent="globals/SurveyMarkerView" pc="268438655" symbol="recordMarkedFeedback"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="86" parent="globals/SurveyMarkerView" pc="268438672" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="87" parent="globals/SurveyMarkerView" pc="268438676" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="88" parent="globals/SurveyMarkerView" pc="268438706" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="90" parent="globals/SurveyMarkerView" pc="268438715" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="91" parent="globals/SurveyMarkerView" pc="268438725" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="92" parent="globals/SurveyMarkerView" pc="268438736" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="93" parent="globals/SurveyMarkerView" pc="268438745" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="94" parent="globals/SurveyMarkerView" pc="268438756" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="95" parent="globals/SurveyMarkerView" pc="268438765" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="96" parent="globals/SurveyMarkerView" pc="268438776" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="28" lineNum="98" parent="globals/SurveyMarkerView" pc="268438785" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="29" lineNum="17" parent="globals/SurveyMarkerView" pc="268438791" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="29" lineNum="18" parent="globals/SurveyMarkerView" pc="268438793" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="101" parent="globals/SurveyMarkerView" pc="268438812" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="102" parent="globals/SurveyMarkerView" pc="268438816" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="103" parent="globals/SurveyMarkerView" pc="268438829" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="105" parent="globals/SurveyMarkerView" pc="268438842" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="106" parent="globals/SurveyMarkerView" pc="268438864" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="108" parent="globals/SurveyMarkerView" pc="268438876" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="109" parent="globals/SurveyMarkerView" pc="268438889" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="110" parent="globals/SurveyMarkerView" pc="268438904" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="111" parent="globals/SurveyMarkerView" pc="268438919" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="114" parent="globals/SurveyMarkerView" pc="268438955" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="115" parent="globals/SurveyMarkerView" pc="268438965" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="116" parent="globals/SurveyMarkerView" pc="268438972" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="121" parent="globals/SurveyMarkerView" pc="268439031" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="122" parent="globals/SurveyMarkerView" pc="268439041" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="123" parent="globals/SurveyMarkerView" pc="268439051" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="124" parent="globals/SurveyMarkerView" pc="268439061" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="125" parent="globals/SurveyMarkerView" pc="268439071" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="127" parent="globals/SurveyMarkerView" pc="268439081" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="128" parent="globals/SurveyMarkerView" pc="268439094" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="129" parent="globals/SurveyMarkerView" pc="268439102" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="132" parent="globals/SurveyMarkerView" pc="268439109" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="133" parent="globals/SurveyMarkerView" pc="268439131" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="142" parent="globals/SurveyMarkerView" pc="268439180" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="143" parent="globals/SurveyMarkerView" pc="268439202" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="150" parent="globals/SurveyMarkerView" pc="268439236" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="157" parent="globals/SurveyMarkerView" pc="268439267" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="166" parent="globals/SurveyMarkerView" pc="268439304" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="169" parent="globals/SurveyMarkerView" pc="268439333" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="170" parent="globals/SurveyMarkerView" pc="268439359" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="171" parent="globals/SurveyMarkerView" pc="268439388" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="172" parent="globals/SurveyMarkerView" pc="268439393" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="173" parent="globals/SurveyMarkerView" pc="268439400" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="174" parent="globals/SurveyMarkerView" pc="268439410" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="175" parent="globals/SurveyMarkerView" pc="268439432" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="176" parent="globals/SurveyMarkerView" pc="268439461" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="177" parent="globals/SurveyMarkerView" pc="268439483" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="187" parent="globals/SurveyMarkerView" pc="268439550" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="188" parent="globals/SurveyMarkerView" pc="268439567" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="189" parent="globals/SurveyMarkerView" pc="268439593" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="190" parent="globals/SurveyMarkerView" pc="268439619" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="191" parent="globals/SurveyMarkerView" pc="268439641" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="200" parent="globals/SurveyMarkerView" pc="268439693" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="201" parent="globals/SurveyMarkerView" pc="268439703" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="202" parent="globals/SurveyMarkerView" pc="268439710" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="203" parent="globals/SurveyMarkerView" pc="268439736" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="205" parent="globals/SurveyMarkerView" pc="268439792" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="206" parent="globals/SurveyMarkerView" pc="268439812" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="207" parent="globals/SurveyMarkerView" pc="268439831" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="208" parent="globals/SurveyMarkerView" pc="268439851" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="212" parent="globals/SurveyMarkerView" pc="268439910" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="221" parent="globals/SurveyMarkerView" pc="268439944" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="222" parent="globals/SurveyMarkerView" pc="268439954" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="31" lineNum="223" parent="globals/SurveyMarkerView" pc="268439983" symbol="onUpdate"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="32" lineNum="67" parent="globals/SurveyMarkerView" pc="268440027" symbol="onBannerTimeout"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" id="32" lineNum="68" parent="globals/SurveyMarkerView" pc="268440029" symbol="onBannerTimeout"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="33" lineNum="29" parent="globals/SurveyMarkerDelegate" pc="268440046" symbol="onMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="33" lineNum="30" parent="globals/SurveyMarkerDelegate" pc="268440048" symbol="onMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="34" lineNum="68" parent="globals/SurveyMarkerDelegate" pc="268440060" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;openSyncMenu&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="34" lineNum="69" parent="globals/SurveyMarkerDelegate" pc="268440064" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;openSyncMenu&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="34" lineNum="70" parent="globals/SurveyMarkerDelegate" pc="268440091" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;openSyncMenu&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="34" lineNum="71" parent="globals/SurveyMarkerDelegate" pc="268440125" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;openSyncMenu&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="34" lineNum="72" parent="globals/SurveyMarkerDelegate" pc="268440150" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;openSyncMenu&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="35" lineNum="10" parent="globals/SurveyMarkerDelegate" pc="268440153" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="35" lineNum="11" parent="globals/SurveyMarkerDelegate" pc="268440155" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="35" lineNum="12" parent="globals/SurveyMarkerDelegate" pc="268440173" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="33" parent="globals/SurveyMarkerDelegate" pc="268440184" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="34" parent="globals/SurveyMarkerDelegate" pc="268440188" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="35" parent="globals/SurveyMarkerDelegate" pc="268440207" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="36" parent="globals/SurveyMarkerDelegate" pc="268440237" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="37" parent="globals/SurveyMarkerDelegate" pc="268440260" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="39" parent="globals/SurveyMarkerDelegate" pc="268440266" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="40" parent="globals/SurveyMarkerDelegate" pc="268440276" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="41" parent="globals/SurveyMarkerDelegate" pc="268440287" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="42" parent="globals/SurveyMarkerDelegate" pc="268440310" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="45" parent="globals/SurveyMarkerDelegate" pc="268440316" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="46" parent="globals/SurveyMarkerDelegate" pc="268440326" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="47" parent="globals/SurveyMarkerDelegate" pc="268440339" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="48" parent="globals/SurveyMarkerDelegate" pc="268440359" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="51" parent="globals/SurveyMarkerDelegate" pc="268440365" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="52" parent="globals/SurveyMarkerDelegate" pc="268440375" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="53" parent="globals/SurveyMarkerDelegate" pc="268440385" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="54" parent="globals/SurveyMarkerDelegate" pc="268440416" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="55" parent="globals/SurveyMarkerDelegate" pc="268440420" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="57" parent="globals/SurveyMarkerDelegate" pc="268440446" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="59" parent="globals/SurveyMarkerDelegate" pc="268440473" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="60" parent="globals/SurveyMarkerDelegate" pc="268440488" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="61" parent="globals/SurveyMarkerDelegate" pc="268440540" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="64" parent="globals/SurveyMarkerDelegate" pc="268440561" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="36" lineNum="65" parent="globals/SurveyMarkerDelegate" pc="268440585" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="37" lineNum="15" parent="globals/SurveyMarkerDelegate" pc="268440588" symbol="onKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="37" lineNum="16" parent="globals/SurveyMarkerDelegate" pc="268440592" symbol="onKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="37" lineNum="17" parent="globals/SurveyMarkerDelegate" pc="268440605" symbol="onKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="37" lineNum="18" parent="globals/SurveyMarkerDelegate" pc="268440616" symbol="onKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="37" lineNum="19" parent="globals/SurveyMarkerDelegate" pc="268440631" symbol="onKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="37" lineNum="20" parent="globals/SurveyMarkerDelegate" pc="268440642" symbol="onKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="37" lineNum="22" parent="globals/SurveyMarkerDelegate" pc="268440657" symbol="onKey"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="38" lineNum="25" parent="globals/SurveyMarkerDelegate" pc="268440660" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerDelegate.mc" id="38" lineNum="26" parent="globals/SurveyMarkerDelegate" pc="268440662" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="39" lineNum="13" parent="globals/SurveyMarkerApp" pc="268440674" symbol="onStart"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="39" lineNum="14" parent="globals/SurveyMarkerApp" pc="268440676" symbol="onStart"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="40" lineNum="21" parent="globals/SurveyMarkerApp" pc="268440714" symbol="onPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="40" lineNum="22" parent="globals/SurveyMarkerApp" pc="268440716" symbol="onPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="40" lineNum="23" parent="globals/SurveyMarkerApp" pc="268440729" symbol="onPosition"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="41" lineNum="27" parent="globals/SurveyMarkerApp" pc="268440753" symbol="getInitialView"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="41" lineNum="28" parent="globals/SurveyMarkerApp" pc="268440757" symbol="getInitialView"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="41" lineNum="29" parent="globals/SurveyMarkerApp" pc="268440781" symbol="getInitialView"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="41" lineNum="30" parent="globals/SurveyMarkerApp" pc="268440791" symbol="getInitialView"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="41" lineNum="31" parent="globals/SurveyMarkerApp" pc="268440817" symbol="getInitialView"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="42" lineNum="9" parent="globals/SurveyMarkerApp" pc="268440844" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="42" lineNum="10" parent="globals/SurveyMarkerApp" pc="268440846" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="43" lineNum="17" parent="globals/SurveyMarkerApp" pc="268440865" symbol="onStop"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerApp.mc" id="43" lineNum="18" parent="globals/SurveyMarkerApp" pc="268440867" symbol="onStop"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="44" lineNum="63" parent="globals/SyncMenuDelegate" pc="268440905" symbol="onBack"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="44" lineNum="64" parent="globals/SyncMenuDelegate" pc="268440907" symbol="onBack"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="132" parent="globals/SyncMenuDelegate" pc="268440929" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="133" parent="globals/SyncMenuDelegate" pc="268440933" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="134" parent="globals/SyncMenuDelegate" pc="268440957" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="135" parent="globals/SyncMenuDelegate" pc="268440968" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="136" parent="globals/SyncMenuDelegate" pc="268440989" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="137" parent="globals/SyncMenuDelegate" pc="268440996" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="141" parent="globals/SyncMenuDelegate" pc="268441044" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="142" parent="globals/SyncMenuDelegate" pc="268441068" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="143" parent="globals/SyncMenuDelegate" pc="268441079" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="144" parent="globals/SyncMenuDelegate" pc="268441100" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="145" parent="globals/SyncMenuDelegate" pc="268441107" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="45" lineNum="149" parent="globals/SyncMenuDelegate" pc="268441142" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="46" lineNum="21" parent="globals/SyncMenuDelegate" pc="268441159" symbol="buildMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="46" lineNum="22" parent="globals/SyncMenuDelegate" pc="268441163" symbol="buildMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="46" lineNum="23" parent="globals/SyncMenuDelegate" pc="268441210" symbol="buildMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="46" lineNum="25" parent="globals/SyncMenuDelegate" pc="268441227" symbol="buildMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="46" lineNum="31" parent="globals/SyncMenuDelegate" pc="268441298" symbol="buildMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="46" lineNum="37" parent="globals/SyncMenuDelegate" pc="268441363" symbol="buildMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="46" lineNum="44" parent="globals/SyncMenuDelegate" pc="268441422" symbol="buildMenu"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="67" parent="globals/SyncMenuDelegate" pc="268441425" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="68" parent="globals/SyncMenuDelegate" pc="268441429" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="69" parent="globals/SyncMenuDelegate" pc="268441440" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="72" parent="globals/SyncMenuDelegate" pc="268441444" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="73" parent="globals/SyncMenuDelegate" pc="268441466" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="74" parent="globals/SyncMenuDelegate" pc="268441486" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="75" parent="globals/SyncMenuDelegate" pc="268441509" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="76" parent="globals/SyncMenuDelegate" pc="268441521" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="79" parent="globals/SyncMenuDelegate" pc="268441525" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="80" parent="globals/SyncMenuDelegate" pc="268441535" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="81" parent="globals/SyncMenuDelegate" pc="268441554" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="82" parent="globals/SyncMenuDelegate" pc="268441577" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="84" parent="globals/SyncMenuDelegate" pc="268441589" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="85" parent="globals/SyncMenuDelegate" pc="268441606" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="87" parent="globals/SyncMenuDelegate" pc="268441659" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="93" parent="globals/SyncMenuDelegate" pc="268441700" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="97" parent="globals/SyncMenuDelegate" pc="268441721" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="47" lineNum="103" parent="globals/SyncMenuDelegate" pc="268441765" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="48" lineNum="15" parent="globals/SyncMenuDelegate" pc="268441807" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="48" lineNum="16" parent="globals/SyncMenuDelegate" pc="268441809" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="48" lineNum="17" parent="globals/SyncMenuDelegate" pc="268441827" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="48" lineNum="18" parent="globals/SyncMenuDelegate" pc="268441837" symbol="initialize"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="111" parent="globals/SyncMenuDelegate" pc="268441848" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="112" parent="globals/SyncMenuDelegate" pc="268441852" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="114" parent="globals/SyncMenuDelegate" pc="268441862" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="115" parent="globals/SyncMenuDelegate" pc="268441884" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="116" parent="globals/SyncMenuDelegate" pc="268441908" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="117" parent="globals/SyncMenuDelegate" pc="268441921" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="118" parent="globals/SyncMenuDelegate" pc="268441938" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="119" parent="globals/SyncMenuDelegate" pc="268441949" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="121" parent="globals/SyncMenuDelegate" pc="268441993" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="125" parent="globals/SyncMenuDelegate" pc="268442031" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="126" parent="globals/SyncMenuDelegate" pc="268442044" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="49" lineNum="129" parent="globals/SyncMenuDelegate" pc="268442079" symbol="onSyncComplete"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="47" parent="globals/SyncMenuDelegate" pc="268442092" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="48" parent="globals/SyncMenuDelegate" pc="268442096" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="49" parent="globals/SyncMenuDelegate" pc="268442109" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="50" parent="globals/SyncMenuDelegate" pc="268442120" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="51" parent="globals/SyncMenuDelegate" pc="268442135" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="52" parent="globals/SyncMenuDelegate" pc="268442146" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="53" parent="globals/SyncMenuDelegate" pc="268442157" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="55" parent="globals/SyncMenuDelegate" pc="268442161" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="56" parent="globals/SyncMenuDelegate" pc="268442177" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="57" parent="globals/SyncMenuDelegate" pc="268442200" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="58" parent="globals/SyncMenuDelegate" pc="268442215" symbol="onSelect"/>
+        <entry filename="/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SyncMenuDelegate.mc" id="50" lineNum="59" parent="globals/SyncMenuDelegate" pc="268442226" symbol="onSelect"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="24" method="true" symbol="readChunk"/>
+        <entry id="60" symbol="export_fit_note"/>
+        <entry id="23" method="true" symbol="objToStr"/>
+        <entry id="36" method="true" symbol="onBannerTimeout"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry id="38" method="true" symbol="recordMarkedFeedback"/>
+        <entry field="true" id="29" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;_lastMarkedLon&gt;"/>
+        <entry id="32" method="true" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;"/>
+        <entry id="8390424" module="true" symbol="Storage"/>
+        <entry id="8392384" method="true" symbol="addPoint"/>
+        <entry id="10" object="true" symbol="SyncMenuDelegate"/>
+        <entry id="42" method="true" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;openSyncMenu&gt;"/>
+        <entry id="37" method="true" symbol="onPosition"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry field="true" id="25" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;_bannerTimer&gt;"/>
+        <entry id="34" method="true" symbol="getLatestPosition"/>
+        <entry field="true" id="47" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;_view&gt;"/>
+        <entry field="true" id="28" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;_lastMarkedLat&gt;"/>
+        <entry field="true" id="53" symbol="AppName"/>
+        <entry field="true" id="45" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;_menu&gt;"/>
+        <entry field="true" id="57" symbol="MenuStatusLabel"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8389594" symbol="headers"/>
+        <entry id="8389080" method="true" symbol="onMenu"/>
+        <entry field="true" id="58" symbol="MenuTitle"/>
+        <entry id="7" object="true" symbol="SurveyMarkerApp"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="8389081" method="true" symbol="onBack"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="6" module="true" symbol="globals/WaypointStore"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry field="true" id="40" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;_view&gt;"/>
+        <entry id="11" module="true" symbol="WaypointStore"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry field="true" id="46" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;_pendingAckCount&gt;"/>
+        <entry id="8389122" method="true" symbol="onLayout"/>
+        <entry id="22" method="true" symbol="nextBatchSequence"/>
+        <entry id="8388987" method="true" symbol="vibrate"/>
+        <entry id="48" method="true" symbol="onSyncComplete"/>
+        <entry id="20" method="true" symbol="getNextBatch"/>
+        <entry field="true" id="31" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;_syncStatus&gt;"/>
+        <entry id="51" method="true" symbol="buildMenu"/>
+        <entry id="8388637" module="true" symbol="Communications"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry id="18" method="true" symbol="encodePoint"/>
+        <entry id="61" symbol="clear_queue"/>
+        <entry id="14" method="true" symbol="clearAll"/>
+        <entry field="true" id="30" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;_lastPosInfo&gt;"/>
+        <entry id="8389844" symbol="responseType"/>
+        <entry id="9" object="true" symbol="SurveyMarkerView"/>
+        <entry id="49" method="true" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;"/>
+        <entry field="true" id="54" symbol="MenuClearLabel"/>
+        <entry field="true" id="27" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;_lastMarkedId&gt;"/>
+        <entry id="19" method="true" symbol="getIntValue"/>
+        <entry id="8388786" method="true" symbol="method"/>
+        <entry id="8391802" method="true" symbol="getSubscreen"/>
+        <entry id="8389619" method="true" symbol="onSelect"/>
+        <entry id="8388645" module="true" symbol="Time"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry id="33" method="true" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;"/>
+        <entry id="41" method="true" symbol="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;"/>
+        <entry id="5" module="true" symbol="globals/SyncMenuDelegate/&lt;statics&gt;"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="52" symbol="LauncherIcon"/>
+        <entry field="true" id="55" symbol="MenuClearSub"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389123" method="true" symbol="onShow"/>
+        <entry id="39" method="true" symbol="setSyncStatus"/>
+        <entry id="50" method="true" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="59" symbol="push_pwa"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry id="8389279" method="true" symbol="onStart"/>
+        <entry id="16" method="true" symbol="decodePointLine"/>
+        <entry field="true" id="44" symbol="&lt;globals/SyncMenuDelegate/&lt;&gt;_inFlight&gt;"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry id="8389281" method="true" symbol="onStop"/>
+        <entry id="13" method="true" symbol="chunkKey"/>
+        <entry id="15" method="true" symbol="decodeChunk"/>
+        <entry id="8389097" method="true" symbol="onKey"/>
+        <entry id="12" method="true" symbol="acknowledgeBatch"/>
+        <entry id="8388646" module="true" object="true" symbol="Timer"/>
+        <entry id="8388636" module="true" symbol="Attention"/>
+        <entry id="35" method="true" symbol="getSyncStatus"/>
+        <entry id="8388642" module="true" symbol="Position"/>
+        <entry field="true" id="43" symbol="&lt;globals/SurveyMarkerApp/&lt;&gt;_view&gt;"/>
+        <entry id="21" method="true" symbol="getPendingCount"/>
+        <entry field="true" id="56" symbol="MenuPushLabel"/>
+        <entry id="8" object="true" symbol="SurveyMarkerDelegate"/>
+        <entry id="8389125" method="true" symbol="onHide"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+        <entry field="true" id="8389642" symbol="title"/>
+        <entry field="true" id="26" symbol="&lt;globals/SurveyMarkerView/&lt;&gt;_bannerUntilSec&gt;"/>
+        <entry id="17" method="true" symbol="encodeChunk"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435597" name="val" stackId="1" startPc="268435560"/>
+        <entry arg="true" endPc="268435785" name="index" stackId="1" startPc="268435598"/>
+        <entry endPc="268435785" name="raw" stackId="2" startPc="268435610"/>
+        <entry endPc="268435785" name="out" stackId="3" startPc="268435610"/>
+        <entry endPc="268435779" name="i" stackId="4" startPc="268435725"/>
+        <entry endPc="268435766" name="item" stackId="5" startPc="268435725"/>
+        <entry arg="true" endPc="268435843" name="key" stackId="1" startPc="268435786"/>
+        <entry arg="true" endPc="268435843" name="fallback" stackId="2" startPc="268435786"/>
+        <entry endPc="268435843" name="val" stackId="3" startPc="268435798"/>
+        <entry arg="true" endPc="268436083" name="maxCount" stackId="1" startPc="268435844"/>
+        <entry endPc="268436083" name="result" stackId="2" startPc="268435856"/>
+        <entry endPc="268436083" name="total" stackId="3" startPc="268435856"/>
+        <entry endPc="268436083" name="limit" stackId="4" startPc="268435856"/>
+        <entry endPc="268436083" name="numChunks" stackId="5" startPc="268435856"/>
+        <entry endPc="268436080" name="c" stackId="6" startPc="268435979"/>
+        <entry endPc="268436067" name="chunk" stackId="7" startPc="268435979"/>
+        <entry endPc="268436067" name="i" stackId="8" startPc="268436038"/>
+        <entry arg="true" endPc="268436348" name="rawStr" stackId="1" startPc="268436084"/>
+        <entry endPc="268436348" name="out" stackId="2" startPc="268436096"/>
+        <entry endPc="268436348" name="remaining" stackId="3" startPc="268436096"/>
+        <entry endPc="268436342" name="nl" stackId="4" startPc="268436128"/>
+        <entry endPc="268436193" name="lastPt" stackId="5" startPc="268436152"/>
+        <entry endPc="268436342" name="nlIdx" stackId="6" startPc="268436128"/>
+        <entry endPc="268436342" name="line" stackId="7" startPc="268436128"/>
+        <entry endPc="268436286" name="pt" stackId="8" startPc="268436248"/>
+        <entry endPc="268436342" name="nextRest" stackId="9" startPc="268436128"/>
+        <entry arg="true" endPc="268436654" name="lat" stackId="1" startPc="268436349"/>
+        <entry arg="true" endPc="268436654" name="lon" stackId="2" startPc="268436349"/>
+        <entry arg="true" endPc="268436654" name="alt" stackId="3" startPc="268436349"/>
+        <entry arg="true" endPc="268436654" name="acc" stackId="4" startPc="268436349"/>
+        <entry arg="true" endPc="268436654" name="ts" stackId="5" startPc="268436349"/>
+        <entry endPc="268436654" name="count" stackId="6" startPc="268436361"/>
+        <entry endPc="268436654" name="nextId" stackId="7" startPc="268436361"/>
+        <entry endPc="268436654" name="chunkIdx" stackId="8" startPc="268436361"/>
+        <entry endPc="268436654" name="chunk" stackId="9" startPc="268436361"/>
+        <entry endPc="268436654" name="point" stackId="10" startPc="268436361"/>
+        <entry endPc="268436816" name="total" stackId="1" startPc="268436667"/>
+        <entry endPc="268436816" name="numChunks" stackId="2" startPc="268436667"/>
+        <entry endPc="268436758" name="c" stackId="3" startPc="268436717"/>
+        <entry arg="true" endPc="268437370" name="count" stackId="1" startPc="268436818"/>
+        <entry endPc="268437369" name="total" stackId="2" startPc="268436830"/>
+        <entry endPc="268437369" name="acked" stackId="3" startPc="268436830"/>
+        <entry endPc="268437369" name="oldChunks" stackId="4" startPc="268436830"/>
+        <entry endPc="268436972" name="c" stackId="5" startPc="268436931"/>
+        <entry endPc="268437369" name="remaining" stackId="6" startPc="268436830"/>
+        <entry endPc="268437369" name="skipped" stackId="7" startPc="268436830"/>
+        <entry endPc="268437135" name="c" stackId="8" startPc="268437033"/>
+        <entry endPc="268437122" name="chunk" stackId="9" startPc="268437033"/>
+        <entry endPc="268437122" name="i" stackId="10" startPc="268437072"/>
+        <entry endPc="268437369" name="newCount" stackId="11" startPc="268436830"/>
+        <entry endPc="268437369" name="newChunks" stackId="12" startPc="268436830"/>
+        <entry endPc="268437292" name="c" stackId="13" startPc="268437186"/>
+        <entry endPc="268437279" name="startIdx" stackId="14" startPc="268437186"/>
+        <entry endPc="268437279" name="endIdx" stackId="15" startPc="268437186"/>
+        <entry endPc="268437279" name="outChunk" stackId="16" startPc="268437186"/>
+        <entry endPc="268437346" name="c" stackId="17" startPc="268437305"/>
+        <entry arg="true" endPc="268437398" name="index" stackId="1" startPc="268437371"/>
+        <entry arg="true" endPc="268437834" name="line" stackId="1" startPc="268437399"/>
+        <entry endPc="268437834" name="parts" stackId="2" startPc="268437411"/>
+        <entry endPc="268437834" name="rest" stackId="3" startPc="268437411"/>
+        <entry endPc="268437573" name="i" stackId="4" startPc="268437441"/>
+        <entry endPc="268437560" name="sep" stackId="5" startPc="268437441"/>
+        <entry endPc="268437560" name="sepIdx" stackId="6" startPc="268437441"/>
+        <entry endPc="268437560" name="token" stackId="7" startPc="268437441"/>
+        <entry endPc="268437560" name="tail" stackId="8" startPc="268437441"/>
+        <entry endPc="268437834" name="id" stackId="9" startPc="268437411"/>
+        <entry endPc="268437834" name="lat" stackId="10" startPc="268437411"/>
+        <entry endPc="268437834" name="lon" stackId="11" startPc="268437411"/>
+        <entry endPc="268437834" name="alt" stackId="12" startPc="268437411"/>
+        <entry endPc="268437834" name="acc" stackId="13" startPc="268437411"/>
+        <entry endPc="268437834" name="ts" stackId="14" startPc="268437411"/>
+        <entry endPc="268437891" name="count" stackId="1" startPc="268437847"/>
+        <entry endPc="268437958" name="seq" stackId="1" startPc="268437904"/>
+        <entry arg="true" endPc="268438062" name="chunk" stackId="1" startPc="268437959"/>
+        <entry endPc="268438062" name="out" stackId="2" startPc="268437971"/>
+        <entry endPc="268438059" name="i" stackId="3" startPc="268438002"/>
+        <entry arg="true" endPc="268438222" name="point" stackId="1" startPc="268438063"/>
+        <entry arg="true" endPc="268438270" name="info" stackId="1" startPc="268438242"/>
+        <entry arg="true" endPc="268438392" name="info" stackId="1" startPc="268438274"/>
+        <entry endPc="268438392" name="q" stackId="2" startPc="268438278"/>
+        <entry arg="true" endPc="268438475" name="status" stackId="1" startPc="268438447"/>
+        <entry arg="true" endPc="268438671" name="id" stackId="1" startPc="268438476"/>
+        <entry arg="true" endPc="268438671" name="lat" stackId="2" startPc="268438476"/>
+        <entry arg="true" endPc="268438671" name="lon" stackId="3" startPc="268438476"/>
+        <entry arg="true" endPc="268438790" name="info" stackId="1" startPc="268438672"/>
+        <entry endPc="268438790" name="q" stackId="2" startPc="268438676"/>
+        <entry arg="true" endPc="268440026" name="dc" stackId="1" startPc="268438812"/>
+        <entry endPc="268440025" name="w" stackId="2" startPc="268438816"/>
+        <entry endPc="268440025" name="h" stackId="3" startPc="268438816"/>
+        <entry endPc="268440025" name="info" stackId="4" startPc="268438816"/>
+        <entry endPc="268440025" name="gpsLabel" stackId="5" startPc="268438816"/>
+        <entry endPc="268440025" name="subLock" stackId="6" startPc="268438816"/>
+        <entry endPc="268440025" name="subscreen" stackId="7" startPc="268438816"/>
+        <entry endPc="268440025" name="headerCenterX" stackId="8" startPc="268438816"/>
+        <entry endPc="268440025" name="midTop" stackId="9" startPc="268438816"/>
+        <entry endPc="268439176" name="subX" stackId="10" startPc="268439031"/>
+        <entry endPc="268439176" name="subY" stackId="11" startPc="268439031"/>
+        <entry endPc="268439176" name="subW" stackId="12" startPc="268439031"/>
+        <entry endPc="268439176" name="subH" stackId="13" startPc="268439031"/>
+        <entry endPc="268439176" name="subBottom" stackId="14" startPc="268439031"/>
+        <entry endPc="268440025" name="nowSec" stackId="15" startPc="268438816"/>
+        <entry endPc="268440025" name="showBanner" stackId="16" startPc="268438816"/>
+        <entry endPc="268439546" name="bannerH" stackId="17" startPc="268439393"/>
+        <entry endPc="268439546" name="bannerY" stackId="18" startPc="268439393"/>
+        <entry endPc="268440025" name="queued" stackId="19" startPc="268438816"/>
+        <entry endPc="268440025" name="countY" stackId="20" startPc="268438816"/>
+        <entry endPc="268440025" name="countFont" stackId="21" startPc="268438816"/>
+        <entry endPc="268440025" name="coordY" stackId="22" startPc="268438816"/>
+        <entry endPc="268440025" name="coordText" stackId="23" startPc="268438816"/>
+        <entry endPc="268439906" name="deg" stackId="24" startPc="268439812"/>
+        <entry endPc="268440025" name="hintDividerY" stackId="25" startPc="268438816"/>
+        <entry endPc="268440152" name="menu" stackId="1" startPc="268440064"/>
+        <entry endPc="268440152" name="delegate" stackId="2" startPc="268440064"/>
+        <entry arg="true" endPc="268440183" name="view" stackId="1" startPc="268440153"/>
+        <entry endPc="268440587" name="info" stackId="1" startPc="268440188"/>
+        <entry endPc="268440587" name="quality" stackId="2" startPc="268440188"/>
+        <entry endPc="268440587" name="pos" stackId="3" startPc="268440188"/>
+        <entry endPc="268440587" name="coords" stackId="4" startPc="268440188"/>
+        <entry endPc="268440587" name="lat" stackId="5" startPc="268440188"/>
+        <entry endPc="268440587" name="lon" stackId="6" startPc="268440188"/>
+        <entry endPc="268440587" name="alt" stackId="7" startPc="268440188"/>
+        <entry endPc="268440587" name="acc" stackId="8" startPc="268440188"/>
+        <entry endPc="268440587" name="ts" stackId="9" startPc="268440188"/>
+        <entry endPc="268440587" name="assignedId" stackId="10" startPc="268440188"/>
+        <entry endPc="268440557" name="vibeProfile" stackId="11" startPc="268440488"/>
+        <entry arg="true" endPc="268440659" name="keyEvent" stackId="1" startPc="268440588"/>
+        <entry endPc="268440659" name="key" stackId="2" startPc="268440592"/>
+        <entry arg="true" endPc="268440713" name="state" stackId="1" startPc="268440674"/>
+        <entry arg="true" endPc="268440752" name="info" stackId="1" startPc="268440714"/>
+        <entry endPc="268440843" name="view" stackId="1" startPc="268440757"/>
+        <entry endPc="268440843" name="delegate" stackId="2" startPc="268440757"/>
+        <entry arg="true" endPc="268440904" name="state" stackId="1" startPc="268440865"/>
+        <entry endPc="268441157" name="pushIdx" stackId="1" startPc="268440933"/>
+        <entry endPc="268441040" name="pushItem" stackId="2" startPc="268440968"/>
+        <entry endPc="268441157" name="statusIdx" stackId="3" startPc="268440933"/>
+        <entry endPc="268441138" name="statusItem" stackId="4" startPc="268441079"/>
+        <entry arg="true" endPc="268441424" name="view" stackId="1" startPc="268441159"/>
+        <entry endPc="268441424" name="menu" stackId="2" startPc="268441163"/>
+        <entry endPc="268441424" name="count" stackId="3" startPc="268441163"/>
+        <entry endPc="268441805" name="batch" stackId="1" startPc="268441429"/>
+        <entry endPc="268441805" name="seq" stackId="2" startPc="268441429"/>
+        <entry endPc="268441805" name="batchId" stackId="3" startPc="268441429"/>
+        <entry endPc="268441805" name="payload" stackId="4" startPc="268441429"/>
+        <entry endPc="268441805" name="headers" stackId="5" startPc="268441429"/>
+        <entry endPc="268441805" name="options" stackId="6" startPc="268441429"/>
+        <entry arg="true" endPc="268441847" name="menu" stackId="1" startPc="268441807"/>
+        <entry arg="true" endPc="268441847" name="view" stackId="2" startPc="268441807"/>
+        <entry arg="true" endPc="268442091" name="responseCode" stackId="1" startPc="268441848"/>
+        <entry arg="true" endPc="268442091" name="data" stackId="2" startPc="268441848"/>
+        <entry endPc="268442027" name="remaining" stackId="3" startPc="268441884"/>
+        <entry arg="true" endPc="268442241" name="item" stackId="1" startPc="268442092"/>
+        <entry endPc="268442240" name="id" stackId="2" startPc="268442096"/>
+    </localVars>
+    <deviceInfo deviceVersion="3d0fb192a2cf01699aefd0f384af3f527e5885bd" partNumber="006-B3888-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="MenuClearLabel"/>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="MenuClearSub"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="MenuTitle"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="MenuPushLabel"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="MenuStatusLabel"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="71" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/WaypointStore" offset="158" parentId="globals" symbolId="WaypointStore" type="module"/>
+        <dataEntry label="globals/SurveyMarkerView" offset="301" parentId="globals" symbolId="SurveyMarkerView" type="class"/>
+        <dataEntry label="globals/SurveyMarkerDelegate" offset="500" parentId="globals" symbolId="SurveyMarkerDelegate" type="class"/>
+        <dataEntry label="globals/Rez" offset="595" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/SurveyMarkerApp" offset="642" parentId="globals" symbolId="SurveyMarkerApp" type="class"/>
+        <dataEntry label="globals/SyncMenuDelegate" offset="729" parentId="globals" symbolId="SyncMenuDelegate" type="class"/>
+        <dataEntry label="globals/SyncMenuDelegate/&lt;statics&gt;" offset="848" parentId="SyncMenuDelegate" symbolId="&lt;statics&gt;" type="module"/>
+        <dataEntry label="globals/Rez/Drawables" offset="887" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="926" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="WaypointStore">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435478" name="&lt;init&gt;" parent="SurveyMarkerView" startPc="268435460">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435497" name="&lt;init&gt;" parent="SurveyMarkerDelegate" startPc="268435479">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435521" name="&lt;init&gt;" parent="Rez" startPc="268435498">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435540" name="&lt;init&gt;" parent="SurveyMarkerApp" startPc="268435522">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435559" name="&lt;init&gt;" parent="SyncMenuDelegate" startPc="268435541">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="globals/SyncMenuDelegate">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435597" name="objToStr" parent="WaypointStore" startPc="268435560">
+            <param id="val"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435785" name="readChunk" parent="WaypointStore" startPc="268435598">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435843" name="getIntValue" parent="WaypointStore" startPc="268435786">
+            <param id="key"/>
+            <param id="fallback"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436083" name="getNextBatch" parent="WaypointStore" startPc="268435844">
+            <param id="maxCount"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436348" name="decodeChunk" parent="WaypointStore" startPc="268436084">
+            <param id="rawStr"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436654" name="addPoint" parent="WaypointStore" startPc="268436349">
+            <param id="lat"/>
+            <param id="lon"/>
+            <param id="alt"/>
+            <param id="acc"/>
+            <param id="ts"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436817" name="clearAll" parent="WaypointStore" startPc="268436655">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437370" name="acknowledgeBatch" parent="WaypointStore" startPc="268436818">
+            <param id="count"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437398" name="chunkKey" parent="WaypointStore" startPc="268437371">
+            <param id="index"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437834" name="decodePointLine" parent="WaypointStore" startPc="268437399">
+            <param id="line"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437891" name="getPendingCount" parent="WaypointStore" startPc="268437835">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268437958" name="nextBatchSequence" parent="WaypointStore" startPc="268437892">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438062" name="encodeChunk" parent="WaypointStore" startPc="268437959">
+            <param id="chunk"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438222" name="encodePoint" parent="WaypointStore" startPc="268438063">
+            <param id="point"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438241" name="onShow" parent="SurveyMarkerView" startPc="268438223">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438270" name="onPosition" parent="SurveyMarkerView" startPc="268438242">
+            <param id="info"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438273" name="onLayout" parent="SurveyMarkerView" startPc="268438271">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438392" name="&lt;globals/SurveyMarkerView/&lt;&gt;formatGpsLabel&gt;" parent="SurveyMarkerView" startPc="268438274">
+            <param id="info"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438403" name="getSyncStatus" parent="SurveyMarkerView" startPc="268438393">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438446" name="getLatestPosition" parent="SurveyMarkerView" startPc="268438404">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438475" name="setSyncStatus" parent="SurveyMarkerView" startPc="268438447">
+            <param id="status"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438671" name="recordMarkedFeedback" parent="SurveyMarkerView" startPc="268438476">
+            <param id="id"/>
+            <param id="lat"/>
+            <param id="lon"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438790" name="&lt;globals/SurveyMarkerView/&lt;&gt;formatSubscreenLock&gt;" parent="SurveyMarkerView" startPc="268438672">
+            <param id="info"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268438811" name="initialize" parent="SurveyMarkerView" startPc="268438791">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="onHide" parent="SurveyMarkerView">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440026" name="onUpdate" parent="SurveyMarkerView" startPc="268438812">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440045" name="onBannerTimeout" parent="SurveyMarkerView" startPc="268440027">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440059" name="onMenu" parent="SurveyMarkerDelegate" startPc="268440046">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440152" name="&lt;globals/SurveyMarkerDelegate/&lt;&gt;openSyncMenu&gt;" parent="SurveyMarkerDelegate" startPc="268440060">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440183" name="initialize" parent="SurveyMarkerDelegate" startPc="268440153">
+            <param id="view"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440587" name="&lt;globals/SurveyMarkerDelegate/&lt;&gt;captureWaypoint&gt;" parent="SurveyMarkerDelegate" startPc="268440184">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440659" name="onKey" parent="SurveyMarkerDelegate" startPc="268440588">
+            <param id="keyEvent"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440673" name="onSelect" parent="SurveyMarkerDelegate" startPc="268440660">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440713" name="onStart" parent="SurveyMarkerApp" startPc="268440674">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440752" name="onPosition" parent="SurveyMarkerApp" startPc="268440714">
+            <param id="info"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440843" name="getInitialView" parent="SurveyMarkerApp" startPc="268440753">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440864" name="initialize" parent="SurveyMarkerApp" startPc="268440844">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440904" name="onStop" parent="SurveyMarkerApp" startPc="268440865">
+            <param id="state"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440928" name="onBack" parent="SyncMenuDelegate" startPc="268440905">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268441158" name="&lt;globals/SyncMenuDelegate/&lt;&gt;updateMenuSubLabels&gt;" parent="SyncMenuDelegate" startPc="268440929">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441424" name="buildMenu" parent="SyncMenuDelegate" startPc="268441159">
+            <param id="view"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268441806" name="&lt;globals/SyncMenuDelegate/&lt;&gt;pushQueuedPoints&gt;" parent="SyncMenuDelegate" startPc="268441425">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441847" name="initialize" parent="SyncMenuDelegate" startPc="268441807">
+            <param id="menu"/>
+            <param id="view"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268442091" name="onSyncComplete" parent="SyncMenuDelegate" startPc="268441848">
+            <param id="responseCode"/>
+            <param id="data"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268442241" name="onSelect" parent="SyncMenuDelegate" startPc="268442092">
+            <param id="item"/>
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

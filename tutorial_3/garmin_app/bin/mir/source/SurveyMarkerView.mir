@@ -1,0 +1,1360 @@
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Graphics,1,14,22]; ]
+import Toybox.Graphics;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Position,3,14,22]; ]
+import Toybox.Position;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 4; @symbol_importdef<0> = [Toybox,4,7,13]; @symbol_importdef<1> = [Time,4,14,18]; ]
+import Toybox.Time;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 5; @symbol_importdef<0> = [Toybox,5,7,13]; @symbol_importdef<1> = [Timer,5,14,19]; ]
+import Toybox.Timer;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 6; @symbol_importdef<0> = [Toybox,6,7,13]; @symbol_importdef<1> = [WatchUi,6,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 8; @symbol_classdef = [SurveyMarkerView,8,6,22]; @symbol_extends<0> = [WatchUi,8,31,38]; @symbol_extends<1> = [View,8,39,43]; ]
+class SurveyMarkerView extends WatchUi.View {
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 8; ]
+    <init> {
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 8; ]
+    static
+    <init> {
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 9; @position = 16; @symbol_vardef = [_lastPosInfo,9,16,28]; @symbol_type<0> = [Position,9,32,40]; @symbol_type<1> = [Info,9,41,45]; ]
+    private
+    var _lastPosInfo as Position.Info or Null = null;
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 10; @position = 16; @symbol_vardef = [_lastMarkedId,10,16,29]; @symbol_type<0> = [Number,10,33,39]; ]
+    private
+    var _lastMarkedId as Number or Null = null;
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 11; @position = 16; @symbol_vardef = [_lastMarkedLat,11,16,30]; @symbol_type<0> = [Double,11,34,40]; ]
+    private
+    var _lastMarkedLat as Double or Null = null;
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 12; @position = 16; @symbol_vardef = [_lastMarkedLon,12,16,30]; @symbol_type<0> = [Double,12,34,40]; ]
+    private
+    var _lastMarkedLon as Double or Null = null;
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 13; @position = 16; @symbol_vardef = [_bannerUntilSec,13,16,31]; @symbol_type<0> = [Number,13,35,41]; ]
+    private
+    var _bannerUntilSec as Number = 0;
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 14; @position = 16; @symbol_vardef = [_bannerTimer,14,16,28]; @symbol_type<0> = [Timer,14,32,37]; @symbol_type<1> = [Timer,14,38,43]; ]
+    private
+    var _bannerTimer as Timer.Timer or Null = null;
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 15; @position = 16; @symbol_vardef = [_syncStatus,15,16,27]; @symbol_type<0> = [String,15,31,37]; ]
+    private
+    var _syncStatus as String = "Ready";
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 17; @symbol_functiondef = [initialize,17,13,23]; ]
+    function initialize() as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_17_26_19_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 18 8 ]
+        symbol [ View %tmp.2 18 8 12 ];
+        %tmp.2 = getv ? :View;
+        symbol [ initialize %tmp.3 18 13 23 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_17_26_19_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 21; @symbol_functiondef = [onLayout,21,13,21]; @symbol_param<0> = [dc,21,22,24]; @symbol_param<0>_type<0> = [Graphics,21,28,36]; @symbol_param<0>_type<1> = [Dc,21,37,39]; ]
+    function onLayout(dc as Graphics.Dc) as Void {
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 24; @symbol_functiondef = [onShow,24,13,19]; ]
+    function onShow() as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_24_30_26_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 25 8 ]
+        symbol [ WatchUi %tmp.1 25 8 15 ];
+        %tmp.1 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.2 25 16 29 ];
+        %tmp.2 = getv function %tmp.1 :requestUpdate;
+        invoke %tmp.1 %tmp.2();
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_24_30_26_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 28; @symbol_functiondef = [onHide,28,13,19]; ]
+    function onHide() as Void {
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 31; @symbol_functiondef = [onPosition,31,13,23]; @symbol_param<0> = [info,31,24,28]; @symbol_param<0>_type<0> = [Position,31,32,40]; @symbol_param<0>_type<1> = [Info,31,41,45]; ]
+    function onPosition(info as Position.Info) as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_31_55_34_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 32 8 ]
+        %tmp.1 = lgetv %info;
+        symbol [ info %tmp.1 32 23 27 ];
+        symbol [ _lastPosInfo ? 32 8 20 ];
+        putv self :_lastPosInfo %tmp.1;
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 33 8 ]
+        symbol [ WatchUi %tmp.2 33 8 15 ];
+        %tmp.2 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.3 33 16 29 ];
+        %tmp.3 = getv function %tmp.2 :requestUpdate;
+        invoke %tmp.2 %tmp.3();
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_31_55_34_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 36; @symbol_functiondef = [getLatestPosition,36,13,30]; @symbol_return<0> = [Position,36,36,44]; @symbol_return<1> = [Info,36,45,49]; ]
+    function getLatestPosition() as Position.Info or Null {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_36_51_41_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 37 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_37_8_39_8_if_stmt:
+        symbol [ _lastPosInfo %tmp.2 37 12 24 ];
+        %tmp.2 = getv ? :_lastPosInfo;
+        %tmp.3 = null;
+        %tmp.4 = ne %tmp.2 %tmp.3;
+        bf %tmp.4 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_37_8_39_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_37_8_39_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_37_34_39_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 38 12 ]
+        symbol [ _lastPosInfo %tmp.6 38 19 31 ];
+        %tmp.6 = getv ? :_lastPosInfo;
+        %tmp.7 = as %tmp.6 { (!Null) };
+        ret %tmp.7;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_37_34_39_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_37_8_39_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_37_8_39_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 40 8 ]
+        symbol [ Position %tmp.8 40 15 23 ];
+        %tmp.8 = getm $.Toybox.Position;
+        symbol [ getInfo %tmp.9 40 24 31 ];
+        %tmp.9 = getv function %tmp.8 :getInfo;
+        %tmp.10 = invoke %tmp.8 %tmp.9();
+        ret %tmp.10;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_36_51_41_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 43; @symbol_functiondef = [setSyncStatus,43,13,26]; @symbol_param<0> = [status,43,27,33]; @symbol_param<0>_type<0> = [String,43,37,43]; ]
+    function setSyncStatus(status as String) as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_43_53_46_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 44 8 ]
+        %tmp.1 = lgetv %status;
+        symbol [ status %tmp.1 44 22 28 ];
+        symbol [ _syncStatus ? 44 8 19 ];
+        putv self :_syncStatus %tmp.1;
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 45 8 ]
+        symbol [ WatchUi %tmp.2 45 8 15 ];
+        %tmp.2 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.3 45 16 29 ];
+        %tmp.3 = getv function %tmp.2 :requestUpdate;
+        invoke %tmp.2 %tmp.3();
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_43_53_46_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 48; @symbol_functiondef = [getSyncStatus,48,13,26]; @symbol_return<0> = [String,48,32,38]; ]
+    function getSyncStatus() as String {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_48_39_50_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 49 8 ]
+        symbol [ _syncStatus %tmp.2 49 15 26 ];
+        %tmp.2 = getv ? :_syncStatus;
+        ret %tmp.2;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_48_39_50_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 52; @symbol_functiondef = [recordMarkedFeedback,52,13,33]; @symbol_param<0> = [id,52,34,36]; @symbol_param<0>_type<0> = [Number,52,40,46]; @symbol_param<1> = [lat,52,48,51]; @symbol_param<1>_type<0> = [Double,52,55,61]; @symbol_param<2> = [lon,52,63,66]; @symbol_param<2>_type<0> = [Double,52,70,76]; ]
+    function recordMarkedFeedback(id as Number, lat as Double, lon as Double) as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_52_86_65_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 53 8 ]
+        %tmp.1 = lgetv %id;
+        symbol [ id %tmp.1 53 24 26 ];
+        symbol [ _lastMarkedId ? 53 8 21 ];
+        putv self :_lastMarkedId %tmp.1;
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 54 8 ]
+        %tmp.2 = lgetv %lat;
+        symbol [ lat %tmp.2 54 25 28 ];
+        symbol [ _lastMarkedLat ? 54 8 22 ];
+        putv self :_lastMarkedLat %tmp.2;
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 55 8 ]
+        %tmp.3 = lgetv %lon;
+        symbol [ lon %tmp.3 55 25 28 ];
+        symbol [ _lastMarkedLon ? 55 8 22 ];
+        putv self :_lastMarkedLon %tmp.3;
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 56 8 ]
+        symbol [ Time %tmp.4 56 26 30 ];
+        %tmp.4 = getm $.Toybox.Time;
+        symbol [ now %tmp.5 56 31 34 ];
+        %tmp.5 = getv function %tmp.4 :now;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        symbol [ value %tmp.7 56 37 42 ];
+        %tmp.7 = getv function %tmp.6 :value;
+        %tmp.8 = invoke %tmp.6 %tmp.7();
+        %tmp.9 = 2;
+        %tmp.10 = add %tmp.8 %tmp.9;
+        symbol [ _bannerUntilSec ? 56 8 23 ];
+        putv self :_bannerUntilSec %tmp.10;
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 58 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_58_8_62_8_if_stmt:
+        symbol [ _bannerTimer %tmp.12 58 12 24 ];
+        %tmp.12 = getv ? :_bannerTimer;
+        %tmp.13 = null;
+        %tmp.14 = ne %tmp.12 %tmp.13;
+        bf %tmp.14 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_58_8_62_8_if_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_58_8_62_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_58_34_60_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 59 12 ]
+        symbol [ _bannerTimer %tmp.16 59 13 25 ];
+        %tmp.16 = getv ? :_bannerTimer;
+        %tmp.17 = as %tmp.16 { (!Null) };
+        %tmp.18 = as %tmp.17 Timer.Timer;
+        symbol [ Timer %tmp.18 59 29 34 ];
+        symbol [ Timer %tmp.18 59 35 40 ];
+        symbol [ stop %tmp.19 59 42 46 ];
+        %tmp.19 = getv function %tmp.18 :stop;
+        invoke %tmp.18 %tmp.19();
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_58_34_60_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_58_8_62_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_58_8_62_8_if_else_false:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_60_15_62_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 61 12 ]
+        symbol [ Timer %tmp.22 61 31 36 ];
+        %tmp.22 = getm $.Toybox.Timer;
+        symbol [ Timer %tmp.23 61 37 42 ];
+        %tmp.23 = getv function ? %tmp.22 :Timer;
+        %tmp.20 = newc %tmp.23 ();
+        symbol [ _bannerTimer ? 61 12 24 ];
+        putv self :_bannerTimer %tmp.20;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_60_15_62_8_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_58_8_62_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 63 8 ]
+        symbol [ _bannerTimer %tmp.25 63 9 21 ];
+        %tmp.25 = getv ? :_bannerTimer;
+        %tmp.26 = as %tmp.25 Timer.Timer;
+        symbol [ Timer %tmp.26 63 25 30 ];
+        symbol [ Timer %tmp.26 63 31 36 ];
+        symbol [ start %tmp.27 63 38 43 ];
+        %tmp.27 = getv function %tmp.26 :start;
+        %tmp.28 = self;
+        symbol [ method %tmp.29 63 44 50 ];
+        %tmp.29 = getv function %tmp.28 :method;
+        %tmp.31 = const :onBannerTimeout;
+        symbol [ onBannerTimeout %tmp.31 63 52 67 const ];
+        %tmp.32 = invoke %tmp.28 %tmp.29(%tmp.31);
+        %tmp.33 = 2100;
+        %tmp.34 = false;
+        invoke %tmp.26 %tmp.27(%tmp.32, %tmp.33, %tmp.34);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 64 8 ]
+        symbol [ WatchUi %tmp.35 64 8 15 ];
+        %tmp.35 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.36 64 16 29 ];
+        %tmp.36 = getv function %tmp.35 :requestUpdate;
+        invoke %tmp.35 %tmp.36();
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_52_86_65_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 67; @symbol_functiondef = [onBannerTimeout,67,13,28]; ]
+    function onBannerTimeout() as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_67_39_69_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 68 8 ]
+        symbol [ WatchUi %tmp.1 68 8 15 ];
+        %tmp.1 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.2 68 16 29 ];
+        %tmp.2 = getv function %tmp.1 :requestUpdate;
+        invoke %tmp.1 %tmp.2();
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_67_39_69_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 71; @symbol_functiondef = [formatGpsLabel,71,21,35]; @symbol_param<0> = [info,71,36,40]; @symbol_param<0>_type<0> = [Position,71,44,52]; @symbol_param<0>_type<1> = [Info,71,53,57]; @symbol_return<0> = [String,71,63,69]; ]
+    private
+    function formatGpsLabel(info as Position.Info or Null) as String {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_71_70_84_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 72 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_8_74_8_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_12_72_70_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_12_72_45_begin:
+        %tmp.1 = lgetv %info;
+        symbol [ info %tmp.1 72 12 16 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bt %tmp.3 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_8_74_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_28_72_45_false:
+        %tmp.4 = lgetv %info;
+        symbol [ info %tmp.4 72 28 32 ];
+        %tmp.5 = as %tmp.4 { (!Null) };
+        symbol [ position %tmp.6 72 33 41 ];
+        %tmp.6 = getv %tmp.5 :position;
+        %tmp.7 = null;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        push %tmp.8;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_28_72_45_end:
+        %tmp.9 = phi [%tmp.3 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_12_72_45_begin] [%tmp.8 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_28_72_45_false] [%tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_28_72_45_end];
+        bt %tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_8_74_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_53_72_70_false:
+        %tmp.10 = lgetv %info;
+        symbol [ info %tmp.10 72 53 57 ];
+        %tmp.11 = as %tmp.10 { (!Null) };
+        symbol [ accuracy %tmp.12 72 58 66 ];
+        %tmp.12 = getv %tmp.11 :accuracy;
+        %tmp.13 = null;
+        %tmp.14 = eq %tmp.12 %tmp.13;
+        push %tmp.14;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_53_72_70_end:
+        %tmp.15 = phi [%tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_12_72_70_begin] [%tmp.14 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_53_72_70_false] [%tmp.15 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_53_72_70_end];
+        bf %tmp.15 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_8_74_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_8_74_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_76_74_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 73 12 ]
+        %tmp.16 = "NO FIX";
+        ret %tmp.16;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_76_74_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_8_74_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_72_8_74_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 75 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_71_70_84_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_71_70_84_4_stop" ]
+        %q.1 = local;
+        symbol [ q %q.1 75 12 13 ];
+        %tmp.17 = lgetv %info;
+        symbol [ info %tmp.17 75 16 20 ];
+        symbol [ accuracy %tmp.18 75 21 29 ];
+        %tmp.18 = getv %tmp.17 :accuracy;
+        %tmp.19 = as %tmp.18 Position.Quality;
+        symbol [ Position %tmp.19 75 33 41 ];
+        symbol [ Quality %tmp.19 75 42 49 ];
+        lputv %q.1 %tmp.19;
+        symbol [ q %q.1 75 12 13 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 76 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_76_8_82_8_if_stmt:
+        %tmp.20 = lgetv %q.1;
+        symbol [ q %tmp.20 76 12 13 ];
+        symbol [ Position %tmp.21 76 17 25 ];
+        %tmp.21 = getm $.Toybox.Position;
+        symbol [ QUALITY_GOOD %tmp.22 76 26 38 ];
+        %tmp.22 = getv %tmp.21 :QUALITY_GOOD;
+        %tmp.23 = gte %tmp.20 %tmp.22;
+        bf %tmp.23 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_76_8_82_8_if_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_76_8_82_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_76_40_78_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 77 12 ]
+        %tmp.24 = "GPS: GOOD";
+        ret %tmp.24;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_76_40_78_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_76_8_82_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_76_8_82_8_if_false:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 78 15 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_78_15_82_8_if_stmt:
+        %tmp.25 = lgetv %q.1;
+        symbol [ q %tmp.25 78 19 20 ];
+        symbol [ Position %tmp.26 78 24 32 ];
+        %tmp.26 = getm $.Toybox.Position;
+        symbol [ QUALITY_USABLE %tmp.27 78 33 47 ];
+        %tmp.27 = getv %tmp.26 :QUALITY_USABLE;
+        %tmp.28 = eq %tmp.25 %tmp.27;
+        bf %tmp.28 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_78_15_82_8_if_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_78_15_82_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_78_49_80_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 79 12 ]
+        %tmp.29 = "GPS: USABLE";
+        ret %tmp.29;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_78_49_80_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_78_15_82_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_78_15_82_8_if_false:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 80 15 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_80_15_82_8_if_stmt:
+        %tmp.30 = lgetv %q.1;
+        symbol [ q %tmp.30 80 19 20 ];
+        symbol [ Position %tmp.31 80 24 32 ];
+        %tmp.31 = getm $.Toybox.Position;
+        symbol [ QUALITY_POOR %tmp.32 80 33 45 ];
+        %tmp.32 = getv %tmp.31 :QUALITY_POOR;
+        %tmp.33 = eq %tmp.30 %tmp.32;
+        bf %tmp.33 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_80_15_82_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_80_15_82_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_80_47_82_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 81 12 ]
+        %tmp.34 = "GPS: POOR";
+        ret %tmp.34;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_80_47_82_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_80_15_82_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_80_15_82_8_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_78_15_82_8_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_76_8_82_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 83 8 ]
+        %tmp.35 = "NO FIX";
+        ret %tmp.35;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_71_70_84_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 86; @symbol_functiondef = [formatSubscreenLock,86,21,40]; @symbol_param<0> = [info,86,41,45]; @symbol_param<0>_type<0> = [Position,86,49,57]; @symbol_param<0>_type<1> = [Info,86,58,62]; @symbol_return<0> = [String,86,68,74]; ]
+    private
+    function formatSubscreenLock(info as Position.Info or Null) as String {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_86_75_99_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 87 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_8_89_8_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_12_87_70_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_12_87_45_begin:
+        %tmp.1 = lgetv %info;
+        symbol [ info %tmp.1 87 12 16 ];
+        %tmp.2 = null;
+        %tmp.3 = eq %tmp.1 %tmp.2;
+        bt %tmp.3 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_8_89_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_28_87_45_false:
+        %tmp.4 = lgetv %info;
+        symbol [ info %tmp.4 87 28 32 ];
+        %tmp.5 = as %tmp.4 { (!Null) };
+        symbol [ position %tmp.6 87 33 41 ];
+        %tmp.6 = getv %tmp.5 :position;
+        %tmp.7 = null;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        push %tmp.8;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_28_87_45_end:
+        %tmp.9 = phi [%tmp.3 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_12_87_45_begin] [%tmp.8 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_28_87_45_false] [%tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_28_87_45_end];
+        bt %tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_8_89_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_53_87_70_false:
+        %tmp.10 = lgetv %info;
+        symbol [ info %tmp.10 87 53 57 ];
+        %tmp.11 = as %tmp.10 { (!Null) };
+        symbol [ accuracy %tmp.12 87 58 66 ];
+        %tmp.12 = getv %tmp.11 :accuracy;
+        %tmp.13 = null;
+        %tmp.14 = eq %tmp.12 %tmp.13;
+        push %tmp.14;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_53_87_70_end:
+        %tmp.15 = phi [%tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_12_87_70_begin] [%tmp.14 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_53_87_70_false] [%tmp.15 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_53_87_70_end];
+        bf %tmp.15 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_8_89_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_8_89_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_76_89_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 88 12 ]
+        %tmp.16 = "NOFX";
+        ret %tmp.16;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_76_89_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_8_89_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_87_8_89_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 90 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_86_75_99_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_86_75_99_4_stop" ]
+        %q.1 = local;
+        symbol [ q %q.1 90 12 13 ];
+        %tmp.17 = lgetv %info;
+        symbol [ info %tmp.17 90 16 20 ];
+        symbol [ accuracy %tmp.18 90 21 29 ];
+        %tmp.18 = getv %tmp.17 :accuracy;
+        %tmp.19 = as %tmp.18 Position.Quality;
+        symbol [ Position %tmp.19 90 33 41 ];
+        symbol [ Quality %tmp.19 90 42 49 ];
+        lputv %q.1 %tmp.19;
+        symbol [ q %q.1 90 12 13 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 91 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_91_8_97_8_if_stmt:
+        %tmp.20 = lgetv %q.1;
+        symbol [ q %tmp.20 91 12 13 ];
+        symbol [ Position %tmp.21 91 17 25 ];
+        %tmp.21 = getm $.Toybox.Position;
+        symbol [ QUALITY_GOOD %tmp.22 91 26 38 ];
+        %tmp.22 = getv %tmp.21 :QUALITY_GOOD;
+        %tmp.23 = gte %tmp.20 %tmp.22;
+        bf %tmp.23 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_91_8_97_8_if_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_91_8_97_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_91_40_93_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 92 12 ]
+        %tmp.24 = "GOOD";
+        ret %tmp.24;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_91_40_93_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_91_8_97_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_91_8_97_8_if_false:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 93 15 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_93_15_97_8_if_stmt:
+        %tmp.25 = lgetv %q.1;
+        symbol [ q %tmp.25 93 19 20 ];
+        symbol [ Position %tmp.26 93 24 32 ];
+        %tmp.26 = getm $.Toybox.Position;
+        symbol [ QUALITY_USABLE %tmp.27 93 33 47 ];
+        %tmp.27 = getv %tmp.26 :QUALITY_USABLE;
+        %tmp.28 = eq %tmp.25 %tmp.27;
+        bf %tmp.28 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_93_15_97_8_if_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_93_15_97_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_93_49_95_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 94 12 ]
+        %tmp.29 = "USAB";
+        ret %tmp.29;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_93_49_95_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_93_15_97_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_93_15_97_8_if_false:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 95 15 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_95_15_97_8_if_stmt:
+        %tmp.30 = lgetv %q.1;
+        symbol [ q %tmp.30 95 19 20 ];
+        symbol [ Position %tmp.31 95 24 32 ];
+        %tmp.31 = getm $.Toybox.Position;
+        symbol [ QUALITY_POOR %tmp.32 95 33 45 ];
+        %tmp.32 = getv %tmp.31 :QUALITY_POOR;
+        %tmp.33 = eq %tmp.30 %tmp.32;
+        bf %tmp.33 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_95_15_97_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_95_15_97_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_95_47_97_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 96 12 ]
+        %tmp.34 = "POOR";
+        ret %tmp.34;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_95_47_97_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_95_15_97_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_95_15_97_8_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_93_15_97_8_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_91_8_97_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 98 8 ]
+        %tmp.35 = "NOFX";
+        ret %tmp.35;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_86_75_99_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 101; @symbol_functiondef = [onUpdate,101,13,21]; @symbol_param<0> = [dc,101,22,24]; @symbol_param<0>_type<0> = [Graphics,101,28,36]; @symbol_param<0>_type<1> = [Dc,101,37,39]; ]
+    function onUpdate(dc as Graphics.Dc) as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 102 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %w.1 = local;
+        symbol [ w %w.1 102 12 13 ];
+        %tmp.1 = lgetv %dc;
+        symbol [ dc %tmp.1 102 16 18 ];
+        symbol [ getWidth %tmp.2 102 19 27 ];
+        %tmp.2 = getv function %tmp.1 :getWidth;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %w.1 %tmp.3;
+        symbol [ w %w.1 102 12 13 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 103 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %h.2 = local;
+        symbol [ h %h.2 103 12 13 ];
+        %tmp.4 = lgetv %dc;
+        symbol [ dc %tmp.4 103 16 18 ];
+        symbol [ getHeight %tmp.5 103 19 28 ];
+        %tmp.5 = getv function %tmp.4 :getHeight;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        lputv %h.2 %tmp.6;
+        symbol [ h %h.2 103 12 13 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 105 8 ]
+        %tmp.7 = lgetv %dc;
+        symbol [ dc %tmp.7 105 8 10 ];
+        symbol [ setColor %tmp.8 105 11 19 ];
+        %tmp.8 = getv function %tmp.7 :setColor;
+        symbol [ Graphics %tmp.9 105 20 28 ];
+        %tmp.9 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.10 105 29 40 ];
+        %tmp.10 = getv %tmp.9 :COLOR_BLACK;
+        symbol [ Graphics %tmp.11 105 42 50 ];
+        %tmp.11 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.12 105 51 62 ];
+        %tmp.12 = getv %tmp.11 :COLOR_BLACK;
+        invoke %tmp.7 %tmp.8(%tmp.10, %tmp.12);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 106 8 ]
+        %tmp.13 = lgetv %dc;
+        symbol [ dc %tmp.13 106 8 10 ];
+        symbol [ clear %tmp.14 106 11 16 ];
+        %tmp.14 = getv function %tmp.13 :clear;
+        invoke %tmp.13 %tmp.14();
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 108 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %info.3 = local;
+        symbol [ info %info.3 108 12 16 ];
+        %tmp.15 = self;
+        symbol [ getLatestPosition %tmp.16 108 19 36 ];
+        %tmp.16 = getv function %tmp.15 :getLatestPosition;
+        %tmp.17 = invoke %tmp.15 %tmp.16();
+        lputv %info.3 %tmp.17;
+        symbol [ info %info.3 108 12 16 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 109 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %gpsLabel.4 = local;
+        symbol [ gpsLabel %gpsLabel.4 109 12 20 ];
+        %tmp.18 = self;
+        symbol [ formatGpsLabel %tmp.19 109 23 37 ];
+        %tmp.19 = getv function %tmp.18 :formatGpsLabel;
+        %tmp.20 = lgetv %info.3;
+        symbol [ info %tmp.20 109 38 42 ];
+        %tmp.21 = invoke %tmp.18 %tmp.19(%tmp.20);
+        lputv %gpsLabel.4 %tmp.21;
+        symbol [ gpsLabel %gpsLabel.4 109 12 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 110 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %subLock.5 = local;
+        symbol [ subLock %subLock.5 110 12 19 ];
+        %tmp.22 = self;
+        symbol [ formatSubscreenLock %tmp.23 110 22 41 ];
+        %tmp.23 = getv function %tmp.22 :formatSubscreenLock;
+        %tmp.24 = lgetv %info.3;
+        symbol [ info %tmp.24 110 42 46 ];
+        %tmp.25 = invoke %tmp.22 %tmp.23(%tmp.24);
+        lputv %subLock.5 %tmp.25;
+        symbol [ subLock %subLock.5 110 12 19 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 111 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %subscreen.6 = local;
+        symbol [ subscreen %subscreen.6 111 12 21 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_begin:
+        symbol [ WatchUi %tmp.26 111 25 32 ];
+        %tmp.26 = getm $.Toybox.WatchUi;
+        %tmp.28 = const :getSubscreen;
+        symbol [ getSubscreen %tmp.28 111 38 50 const ];
+        %tmp.29 = canhazplz %tmp.26 %tmp.28;
+        bf %tmp.29 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_true:
+        symbol [ WatchUi %tmp.30 111 54 61 ];
+        %tmp.30 = getm $.Toybox.WatchUi;
+        symbol [ getSubscreen %tmp.31 111 62 74 ];
+        %tmp.31 = getv function %tmp.30 :getSubscreen;
+        %tmp.32 = invoke %tmp.30 %tmp.31();
+        push %tmp.32;
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_else_false:
+        %tmp.33 = null;
+        push %tmp.33;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_end:
+        %tmp.34 = phi [%tmp.29 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_begin] [%tmp.32 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_true] [%tmp.33 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_else_false] [%tmp.34 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_111_24_111_79_end];
+        lputv %subscreen.6 %tmp.34;
+        symbol [ subscreen %subscreen.6 111 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 114 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %headerCenterX.7 = local;
+        symbol [ headerCenterX %headerCenterX.7 114 12 25 ];
+        %tmp.35 = lgetv %w.1;
+        symbol [ w %tmp.35 114 28 29 ];
+        %tmp.36 = 2;
+        %tmp.37 = div %tmp.35 %tmp.36;
+        lputv %headerCenterX.7 %tmp.37;
+        symbol [ headerCenterX %headerCenterX.7 114 12 25 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 115 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %midTop.8 = local;
+        symbol [ midTop %midTop.8 115 12 18 ];
+        %tmp.38 = 58;
+        lputv %midTop.8 %tmp.38;
+        symbol [ midTop %midTop.8 115 12 18 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 116 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_12_120_32_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_12_119_31_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_12_118_27_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_12_117_27_begin:
+        %tmp.39 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.39 116 12 21 ];
+        %tmp.40 = null;
+        %tmp.41 = ne %tmp.39 %tmp.40;
+        bf %tmp.41 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_117_12_117_27_true:
+        %tmp.42 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.42 117 12 21 ];
+        %tmp.43 = as %tmp.42 { (!Null) };
+        symbol [ x %tmp.44 117 22 23 ];
+        %tmp.44 = getv %tmp.43 :x;
+        %tmp.45 = null;
+        %tmp.46 = ne %tmp.44 %tmp.45;
+        push %tmp.46;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_117_12_117_27_end:
+        %tmp.47 = phi [%tmp.41 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_12_117_27_begin] [%tmp.46 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_117_12_117_27_true] [%tmp.47 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_117_12_117_27_end];
+        bf %tmp.47 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_118_12_118_27_true:
+        %tmp.48 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.48 118 12 21 ];
+        %tmp.49 = as %tmp.48 { (!Null) };
+        symbol [ y %tmp.50 118 22 23 ];
+        %tmp.50 = getv %tmp.49 :y;
+        %tmp.51 = null;
+        %tmp.52 = ne %tmp.50 %tmp.51;
+        push %tmp.52;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_118_12_118_27_end:
+        %tmp.53 = phi [%tmp.47 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_12_118_27_begin] [%tmp.52 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_118_12_118_27_true] [%tmp.53 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_118_12_118_27_end];
+        bf %tmp.53 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_119_12_119_31_true:
+        %tmp.54 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.54 119 12 21 ];
+        %tmp.55 = as %tmp.54 { (!Null) };
+        symbol [ width %tmp.56 119 22 27 ];
+        %tmp.56 = getv %tmp.55 :width;
+        %tmp.57 = null;
+        %tmp.58 = ne %tmp.56 %tmp.57;
+        push %tmp.58;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_119_12_119_31_end:
+        %tmp.59 = phi [%tmp.53 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_12_119_31_begin] [%tmp.58 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_119_12_119_31_true] [%tmp.59 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_119_12_119_31_end];
+        bf %tmp.59 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_12_120_32_true:
+        %tmp.60 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.60 120 12 21 ];
+        %tmp.61 = as %tmp.60 { (!Null) };
+        symbol [ height %tmp.62 120 22 28 ];
+        %tmp.62 = getv %tmp.61 :height;
+        %tmp.63 = null;
+        %tmp.64 = ne %tmp.62 %tmp.63;
+        push %tmp.64;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_12_120_32_end:
+        %tmp.65 = phi [%tmp.59 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_12_120_32_begin] [%tmp.64 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_12_120_32_true] [%tmp.65 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_12_120_32_end];
+        bf %tmp.65 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 121 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_stop" ]
+        %subX.9 = local;
+        symbol [ subX %subX.9 121 16 20 ];
+        %tmp.66 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.66 121 23 32 ];
+        %tmp.67 = as %tmp.66 { (!Null) };
+        symbol [ x %tmp.68 121 33 34 ];
+        %tmp.68 = getv %tmp.67 :x;
+        %tmp.69 = as %tmp.68 Number;
+        symbol [ Number %tmp.69 121 38 44 ];
+        lputv %subX.9 %tmp.69;
+        symbol [ subX %subX.9 121 16 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 122 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_stop" ]
+        %subY.10 = local;
+        symbol [ subY %subY.10 122 16 20 ];
+        %tmp.70 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.70 122 23 32 ];
+        %tmp.71 = as %tmp.70 { (!Null) };
+        symbol [ y %tmp.72 122 33 34 ];
+        %tmp.72 = getv %tmp.71 :y;
+        %tmp.73 = as %tmp.72 Number;
+        symbol [ Number %tmp.73 122 38 44 ];
+        lputv %subY.10 %tmp.73;
+        symbol [ subY %subY.10 122 16 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 123 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_stop" ]
+        %subW.11 = local;
+        symbol [ subW %subW.11 123 16 20 ];
+        %tmp.74 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.74 123 23 32 ];
+        %tmp.75 = as %tmp.74 { (!Null) };
+        symbol [ width %tmp.76 123 33 38 ];
+        %tmp.76 = getv %tmp.75 :width;
+        %tmp.77 = as %tmp.76 Number;
+        symbol [ Number %tmp.77 123 42 48 ];
+        lputv %subW.11 %tmp.77;
+        symbol [ subW %subW.11 123 16 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 124 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_stop" ]
+        %subH.12 = local;
+        symbol [ subH %subH.12 124 16 20 ];
+        %tmp.78 = lgetv %subscreen.6;
+        symbol [ subscreen %tmp.78 124 23 32 ];
+        %tmp.79 = as %tmp.78 { (!Null) };
+        symbol [ height %tmp.80 124 33 39 ];
+        %tmp.80 = getv %tmp.79 :height;
+        %tmp.81 = as %tmp.80 Number;
+        symbol [ Number %tmp.81 124 43 49 ];
+        lputv %subH.12 %tmp.81;
+        symbol [ subH %subH.12 124 16 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 125 12 ]
+        %tmp.82 = lgetv %subX.9;
+        symbol [ subX %tmp.82 125 28 32 ];
+        %tmp.83 = 2;
+        %tmp.84 = div %tmp.82 %tmp.83;
+        lputv %headerCenterX.7 %tmp.84;
+        symbol [ headerCenterX %headerCenterX.7 125 12 25 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 127 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_stop" ]
+        %subBottom.13 = local;
+        symbol [ subBottom %subBottom.13 127 16 25 ];
+        %tmp.85 = lgetv %subY.10;
+        symbol [ subY %tmp.85 127 28 32 ];
+        %tmp.86 = lgetv %subH.12;
+        symbol [ subH %tmp.86 127 35 39 ];
+        %tmp.87 = add %tmp.85 %tmp.86;
+        %tmp.88 = 2;
+        %tmp.89 = add %tmp.87 %tmp.88;
+        lputv %subBottom.13 %tmp.89;
+        symbol [ subBottom %subBottom.13 127 16 25 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 128 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_128_12_130_12_if_stmt:
+        %tmp.90 = lgetv %subBottom.13;
+        symbol [ subBottom %tmp.90 128 16 25 ];
+        %tmp.91 = lgetv %midTop.8;
+        symbol [ midTop %tmp.91 128 28 34 ];
+        %tmp.92 = gt %tmp.90 %tmp.91;
+        bf %tmp.92 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_128_12_130_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_128_12_130_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_128_36_130_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 129 16 ]
+        %tmp.93 = lgetv %subBottom.13;
+        symbol [ subBottom %tmp.93 129 25 34 ];
+        lputv %midTop.8 %tmp.93;
+        symbol [ midTop %midTop.8 129 16 22 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_128_36_130_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_128_12_130_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_128_12_130_12_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 132 12 ]
+        %tmp.94 = lgetv %dc;
+        symbol [ dc %tmp.94 132 12 14 ];
+        symbol [ setColor %tmp.95 132 15 23 ];
+        %tmp.95 = getv function %tmp.94 :setColor;
+        symbol [ Graphics %tmp.96 132 24 32 ];
+        %tmp.96 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.97 132 33 44 ];
+        %tmp.97 = getv %tmp.96 :COLOR_WHITE;
+        symbol [ Graphics %tmp.98 132 46 54 ];
+        %tmp.98 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.99 132 55 72 ];
+        %tmp.99 = getv %tmp.98 :COLOR_TRANSPARENT;
+        invoke %tmp.94 %tmp.95(%tmp.97, %tmp.99);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 133 12 ]
+        %tmp.100 = lgetv %dc;
+        symbol [ dc %tmp.100 133 12 14 ];
+        symbol [ drawText %tmp.101 133 15 23 ];
+        %tmp.101 = getv function %tmp.100 :drawText;
+        %tmp.102 = lgetv %subX.9;
+        symbol [ subX %tmp.102 134 16 20 ];
+        %tmp.103 = lgetv %subW.11;
+        symbol [ subW %tmp.103 134 23 27 ];
+        %tmp.104 = 2;
+        %tmp.105 = div %tmp.103 %tmp.104;
+        %tmp.106 = add %tmp.102 %tmp.105;
+        %tmp.107 = lgetv %subY.10;
+        symbol [ subY %tmp.107 135 16 20 ];
+        %tmp.108 = lgetv %subH.12;
+        symbol [ subH %tmp.108 135 23 27 ];
+        %tmp.109 = 2;
+        %tmp.110 = div %tmp.108 %tmp.109;
+        %tmp.111 = add %tmp.107 %tmp.110;
+        symbol [ Graphics %tmp.112 136 16 24 ];
+        %tmp.112 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.113 136 25 35 ];
+        %tmp.113 = getv %tmp.112 :FONT_XTINY;
+        %tmp.114 = lgetv %subLock.5;
+        symbol [ subLock %tmp.114 137 16 23 ];
+        symbol [ Graphics %tmp.115 138 16 24 ];
+        %tmp.115 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.116 138 25 44 ];
+        %tmp.116 = getv %tmp.115 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.117 138 47 55 ];
+        %tmp.117 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.118 138 56 76 ];
+        %tmp.118 = getv %tmp.117 :TEXT_JUSTIFY_VCENTER;
+        %tmp.119 = bitor %tmp.116 %tmp.118;
+        invoke %tmp.100 %tmp.101(%tmp.106, %tmp.111, %tmp.113, %tmp.114, %tmp.119);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_120_38_140_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_116_8_140_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 142 8 ]
+        %tmp.120 = lgetv %dc;
+        symbol [ dc %tmp.120 142 8 10 ];
+        symbol [ setColor %tmp.121 142 11 19 ];
+        %tmp.121 = getv function %tmp.120 :setColor;
+        symbol [ Graphics %tmp.122 142 20 28 ];
+        %tmp.122 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.123 142 29 40 ];
+        %tmp.123 = getv %tmp.122 :COLOR_WHITE;
+        symbol [ Graphics %tmp.124 142 42 50 ];
+        %tmp.124 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.125 142 51 68 ];
+        %tmp.125 = getv %tmp.124 :COLOR_TRANSPARENT;
+        invoke %tmp.120 %tmp.121(%tmp.123, %tmp.125);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 143 8 ]
+        %tmp.126 = lgetv %dc;
+        symbol [ dc %tmp.126 143 8 10 ];
+        symbol [ drawText %tmp.127 143 11 19 ];
+        %tmp.127 = getv function %tmp.126 :drawText;
+        %tmp.128 = lgetv %headerCenterX.7;
+        symbol [ headerCenterX %tmp.128 144 12 25 ];
+        %tmp.129 = 8;
+        symbol [ Graphics %tmp.130 146 12 20 ];
+        %tmp.130 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.131 146 21 31 ];
+        %tmp.131 = getv %tmp.130 :FONT_XTINY;
+        %tmp.132 = "SURVEYOS";
+        symbol [ Graphics %tmp.133 148 12 20 ];
+        %tmp.133 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.134 148 21 40 ];
+        %tmp.134 = getv %tmp.133 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.126 %tmp.127(%tmp.128, %tmp.129, %tmp.131, %tmp.132, %tmp.134);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 150 8 ]
+        %tmp.135 = lgetv %dc;
+        symbol [ dc %tmp.135 150 8 10 ];
+        symbol [ drawText %tmp.136 150 11 19 ];
+        %tmp.136 = getv function %tmp.135 :drawText;
+        %tmp.137 = lgetv %headerCenterX.7;
+        symbol [ headerCenterX %tmp.137 151 12 25 ];
+        %tmp.138 = 24;
+        symbol [ Graphics %tmp.139 153 12 20 ];
+        %tmp.139 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.140 153 21 31 ];
+        %tmp.140 = getv %tmp.139 :FONT_XTINY;
+        %tmp.141 = lgetv %gpsLabel.4;
+        symbol [ gpsLabel %tmp.141 154 12 20 ];
+        symbol [ Graphics %tmp.142 155 12 20 ];
+        %tmp.142 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.143 155 21 40 ];
+        %tmp.143 = getv %tmp.142 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.135 %tmp.136(%tmp.137, %tmp.138, %tmp.140, %tmp.141, %tmp.143);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 157 8 ]
+        %tmp.144 = lgetv %dc;
+        symbol [ dc %tmp.144 157 8 10 ];
+        symbol [ drawText %tmp.145 157 11 19 ];
+        %tmp.145 = getv function %tmp.144 :drawText;
+        %tmp.146 = lgetv %headerCenterX.7;
+        symbol [ headerCenterX %tmp.146 158 12 25 ];
+        %tmp.147 = 40;
+        symbol [ Graphics %tmp.148 160 12 20 ];
+        %tmp.148 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.149 160 21 31 ];
+        %tmp.149 = getv %tmp.148 :FONT_XTINY;
+        symbol [ _syncStatus %tmp.151 161 12 23 ];
+        %tmp.151 = getv ? :_syncStatus;
+        symbol [ Graphics %tmp.152 162 12 20 ];
+        %tmp.152 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.153 162 21 40 ];
+        %tmp.153 = getv %tmp.152 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.144 %tmp.145(%tmp.146, %tmp.147, %tmp.149, %tmp.151, %tmp.153);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 166 8 ]
+        %tmp.154 = lgetv %dc;
+        symbol [ dc %tmp.154 166 8 10 ];
+        symbol [ drawLine %tmp.155 166 11 19 ];
+        %tmp.155 = getv function %tmp.154 :drawLine;
+        %tmp.156 = 4;
+        %tmp.157 = lgetv %midTop.8;
+        symbol [ midTop %tmp.157 166 23 29 ];
+        %tmp.158 = lgetv %w.1;
+        symbol [ w %tmp.158 166 31 32 ];
+        %tmp.159 = 4;
+        %tmp.160 = sub %tmp.158 %tmp.159;
+        %tmp.161 = lgetv %midTop.8;
+        symbol [ midTop %tmp.161 166 38 44 ];
+        invoke %tmp.154 %tmp.155(%tmp.156, %tmp.157, %tmp.160, %tmp.161);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 169 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %nowSec.14 = local;
+        symbol [ nowSec %nowSec.14 169 12 18 ];
+        symbol [ Time %tmp.162 169 21 25 ];
+        %tmp.162 = getm $.Toybox.Time;
+        symbol [ now %tmp.163 169 26 29 ];
+        %tmp.163 = getv function %tmp.162 :now;
+        %tmp.164 = invoke %tmp.162 %tmp.163();
+        symbol [ value %tmp.165 169 32 37 ];
+        %tmp.165 = getv function %tmp.164 :value;
+        %tmp.166 = invoke %tmp.164 %tmp.165();
+        lputv %nowSec.14 %tmp.166;
+        symbol [ nowSec %nowSec.14 169 12 18 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 170 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %showBanner.15 = local;
+        symbol [ showBanner %showBanner.15 170 12 22 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_170_26_170_61_begin:
+        symbol [ _lastMarkedId %tmp.168 170 26 39 ];
+        %tmp.168 = getv ? :_lastMarkedId;
+        %tmp.169 = null;
+        %tmp.170 = ne %tmp.168 %tmp.169;
+        %tmp.171 = dup %tmp.170;
+        bf %tmp.171 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_170_51_170_61_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_170_51_170_61_true:
+        %tmp.172 = lgetv %nowSec.14;
+        symbol [ nowSec %tmp.172 170 51 57 ];
+        symbol [ _bannerUntilSec %tmp.174 170 61 76 ];
+        %tmp.174 = getv ? :_bannerUntilSec;
+        %tmp.175 = lte %tmp.172 %tmp.174;
+        %tmp.176 = and %tmp.170 %tmp.175;
+        push %tmp.176;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_170_51_170_61_end:
+        %tmp.177 = phi [%tmp.171 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_170_26_170_61_begin] [%tmp.176 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_170_51_170_61_true] [%tmp.177 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_170_51_170_61_end];
+        lputv %showBanner.15 %tmp.177;
+        symbol [ showBanner %showBanner.15 170 12 22 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 171 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_8_184_8_if_stmt:
+        %tmp.178 = lgetv %showBanner.15;
+        symbol [ showBanner %tmp.178 171 12 22 ];
+        bf %tmp.178 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_8_184_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_8_184_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_24_184_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 172 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_24_184_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_24_184_8_stop" ]
+        %bannerH.16 = local;
+        symbol [ bannerH %bannerH.16 172 16 23 ];
+        %tmp.179 = 18;
+        lputv %bannerH.16 %tmp.179;
+        symbol [ bannerH %bannerH.16 172 16 23 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 173 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_24_184_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_24_184_8_stop" ]
+        %bannerY.17 = local;
+        symbol [ bannerY %bannerY.17 173 16 23 ];
+        %tmp.180 = lgetv %midTop.8;
+        symbol [ midTop %tmp.180 173 26 32 ];
+        %tmp.181 = 4;
+        %tmp.182 = add %tmp.180 %tmp.181;
+        lputv %bannerY.17 %tmp.182;
+        symbol [ bannerY %bannerY.17 173 16 23 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 174 12 ]
+        %tmp.183 = lgetv %dc;
+        symbol [ dc %tmp.183 174 12 14 ];
+        symbol [ setColor %tmp.184 174 15 23 ];
+        %tmp.184 = getv function %tmp.183 :setColor;
+        symbol [ Graphics %tmp.185 174 24 32 ];
+        %tmp.185 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.186 174 33 44 ];
+        %tmp.186 = getv %tmp.185 :COLOR_WHITE;
+        symbol [ Graphics %tmp.187 174 46 54 ];
+        %tmp.187 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.188 174 55 66 ];
+        %tmp.188 = getv %tmp.187 :COLOR_WHITE;
+        invoke %tmp.183 %tmp.184(%tmp.186, %tmp.188);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 175 12 ]
+        %tmp.189 = lgetv %dc;
+        symbol [ dc %tmp.189 175 12 14 ];
+        symbol [ fillRectangle %tmp.190 175 15 28 ];
+        %tmp.190 = getv function %tmp.189 :fillRectangle;
+        %tmp.191 = 8;
+        %tmp.192 = lgetv %bannerY.17;
+        symbol [ bannerY %tmp.192 175 32 39 ];
+        %tmp.193 = lgetv %w.1;
+        symbol [ w %tmp.193 175 41 42 ];
+        %tmp.194 = 16;
+        %tmp.195 = sub %tmp.193 %tmp.194;
+        %tmp.196 = lgetv %bannerH.16;
+        symbol [ bannerH %tmp.196 175 49 56 ];
+        invoke %tmp.189 %tmp.190(%tmp.191, %tmp.192, %tmp.195, %tmp.196);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 176 12 ]
+        %tmp.197 = lgetv %dc;
+        symbol [ dc %tmp.197 176 12 14 ];
+        symbol [ setColor %tmp.198 176 15 23 ];
+        %tmp.198 = getv function %tmp.197 :setColor;
+        symbol [ Graphics %tmp.199 176 24 32 ];
+        %tmp.199 = getm $.Toybox.Graphics;
+        symbol [ COLOR_BLACK %tmp.200 176 33 44 ];
+        %tmp.200 = getv %tmp.199 :COLOR_BLACK;
+        symbol [ Graphics %tmp.201 176 46 54 ];
+        %tmp.201 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.202 176 55 72 ];
+        %tmp.202 = getv %tmp.201 :COLOR_TRANSPARENT;
+        invoke %tmp.197 %tmp.198(%tmp.200, %tmp.202);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 177 12 ]
+        %tmp.203 = lgetv %dc;
+        symbol [ dc %tmp.203 177 12 14 ];
+        symbol [ drawText %tmp.204 177 15 23 ];
+        %tmp.204 = getv function %tmp.203 :drawText;
+        %tmp.205 = lgetv %w.1;
+        symbol [ w %tmp.205 178 16 17 ];
+        %tmp.206 = 2;
+        %tmp.207 = div %tmp.205 %tmp.206;
+        %tmp.208 = lgetv %bannerY.17;
+        symbol [ bannerY %tmp.208 179 16 23 ];
+        %tmp.209 = lgetv %bannerH.16;
+        symbol [ bannerH %tmp.209 179 26 33 ];
+        %tmp.210 = 2;
+        %tmp.211 = div %tmp.209 %tmp.210;
+        %tmp.212 = add %tmp.208 %tmp.211;
+        symbol [ Graphics %tmp.213 180 16 24 ];
+        %tmp.213 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.214 180 25 35 ];
+        %tmp.214 = getv %tmp.213 :FONT_XTINY;
+        %tmp.215 = "MARKED #";
+        symbol [ _lastMarkedId %tmp.217 181 30 43 ];
+        %tmp.217 = getv ? :_lastMarkedId;
+        %tmp.218 = as %tmp.217 Number;
+        symbol [ Number %tmp.218 181 47 53 ];
+        symbol [ toString %tmp.219 181 55 63 ];
+        %tmp.219 = getv function %tmp.218 :toString;
+        %tmp.220 = invoke %tmp.218 %tmp.219();
+        %tmp.221 = add %tmp.215 %tmp.220;
+        symbol [ Graphics %tmp.222 182 16 24 ];
+        %tmp.222 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.223 182 25 44 ];
+        %tmp.223 = getv %tmp.222 :TEXT_JUSTIFY_CENTER;
+        symbol [ Graphics %tmp.224 182 47 55 ];
+        %tmp.224 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_VCENTER %tmp.225 182 56 76 ];
+        %tmp.225 = getv %tmp.224 :TEXT_JUSTIFY_VCENTER;
+        %tmp.226 = bitor %tmp.223 %tmp.225;
+        invoke %tmp.203 %tmp.204(%tmp.207, %tmp.212, %tmp.214, %tmp.221, %tmp.226);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_24_184_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_8_184_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_171_8_184_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 187 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %queued.18 = local;
+        symbol [ queued %queued.18 187 12 18 ];
+        symbol [ WaypointStore %tmp.228 187 21 34 ];
+        %tmp.228 = getv ? :WaypointStore;
+        symbol [ getPendingCount %tmp.229 187 35 50 ];
+        %tmp.229 = getv function %tmp.228 :getPendingCount;
+        %tmp.230 = invoke %tmp.228 %tmp.229();
+        lputv %queued.18 %tmp.230;
+        symbol [ queued %queued.18 187 12 18 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 188 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %countY.19 = local;
+        symbol [ countY %countY.19 188 12 18 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_begin:
+        %tmp.231 = lgetv %showBanner.15;
+        symbol [ showBanner %tmp.231 188 21 31 ];
+        bf %tmp.231 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_true:
+        %tmp.232 = lgetv %midTop.8;
+        symbol [ midTop %tmp.232 188 35 41 ];
+        %tmp.233 = 26;
+        %tmp.234 = add %tmp.232 %tmp.233;
+        push %tmp.234;
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_else_false:
+        %tmp.235 = lgetv %midTop.8;
+        symbol [ midTop %tmp.235 188 51 57 ];
+        %tmp.236 = 14;
+        %tmp.237 = add %tmp.235 %tmp.236;
+        push %tmp.237;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_end:
+        %tmp.238 = phi [%tmp.231 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_begin] [%tmp.234 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_true] [%tmp.237 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_else_false] [%tmp.238 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_188_21_188_62_end];
+        lputv %countY.19 %tmp.238;
+        symbol [ countY %countY.19 188 12 18 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 189 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %countFont.20 = local;
+        symbol [ countFont %countFont.20 189 12 21 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_begin:
+        %tmp.239 = lgetv %w.1;
+        symbol [ w %tmp.239 189 25 26 ];
+        %tmp.240 = 165;
+        %tmp.241 = lte %tmp.239 %tmp.240;
+        bf %tmp.241 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_true:
+        symbol [ Graphics %tmp.242 189 37 45 ];
+        %tmp.242 = getm $.Toybox.Graphics;
+        symbol [ FONT_SMALL %tmp.243 189 46 56 ];
+        %tmp.243 = getv %tmp.242 :FONT_SMALL;
+        push %tmp.243;
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_else_false:
+        symbol [ Graphics %tmp.244 189 59 67 ];
+        %tmp.244 = getm $.Toybox.Graphics;
+        symbol [ FONT_MEDIUM %tmp.245 189 68 79 ];
+        %tmp.245 = getv %tmp.244 :FONT_MEDIUM;
+        push %tmp.245;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_end:
+        %tmp.246 = phi [%tmp.241 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_begin] [%tmp.243 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_true] [%tmp.245 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_else_false] [%tmp.246 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_189_24_189_68_end];
+        lputv %countFont.20 %tmp.246;
+        symbol [ countFont %countFont.20 189 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 190 8 ]
+        %tmp.247 = lgetv %dc;
+        symbol [ dc %tmp.247 190 8 10 ];
+        symbol [ setColor %tmp.248 190 11 19 ];
+        %tmp.248 = getv function %tmp.247 :setColor;
+        symbol [ Graphics %tmp.249 190 20 28 ];
+        %tmp.249 = getm $.Toybox.Graphics;
+        symbol [ COLOR_WHITE %tmp.250 190 29 40 ];
+        %tmp.250 = getv %tmp.249 :COLOR_WHITE;
+        symbol [ Graphics %tmp.251 190 42 50 ];
+        %tmp.251 = getm $.Toybox.Graphics;
+        symbol [ COLOR_TRANSPARENT %tmp.252 190 51 68 ];
+        %tmp.252 = getv %tmp.251 :COLOR_TRANSPARENT;
+        invoke %tmp.247 %tmp.248(%tmp.250, %tmp.252);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 191 8 ]
+        %tmp.253 = lgetv %dc;
+        symbol [ dc %tmp.253 191 8 10 ];
+        symbol [ drawText %tmp.254 191 11 19 ];
+        %tmp.254 = getv function %tmp.253 :drawText;
+        %tmp.255 = lgetv %w.1;
+        symbol [ w %tmp.255 192 12 13 ];
+        %tmp.256 = 2;
+        %tmp.257 = div %tmp.255 %tmp.256;
+        %tmp.258 = lgetv %countY.19;
+        symbol [ countY %tmp.258 193 12 18 ];
+        %tmp.259 = lgetv %countFont.20;
+        symbol [ countFont %tmp.259 194 12 21 ];
+        %tmp.260 = "QUEUED: ";
+        %tmp.261 = lgetv %queued.18;
+        symbol [ queued %tmp.261 195 25 31 ];
+        symbol [ toString %tmp.262 195 32 40 ];
+        %tmp.262 = getv function %tmp.261 :toString;
+        %tmp.263 = invoke %tmp.261 %tmp.262();
+        %tmp.264 = add %tmp.260 %tmp.263;
+        %tmp.265 = " PTS";
+        %tmp.266 = add %tmp.264 %tmp.265;
+        symbol [ Graphics %tmp.267 196 12 20 ];
+        %tmp.267 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.268 196 21 40 ];
+        %tmp.268 = getv %tmp.267 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.253 %tmp.254(%tmp.257, %tmp.258, %tmp.259, %tmp.266, %tmp.268);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 200 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %coordY.21 = local;
+        symbol [ coordY %coordY.21 200 12 18 ];
+        %tmp.269 = lgetv %countY.19;
+        symbol [ countY %tmp.269 200 21 27 ];
+        %tmp.270 = 26;
+        %tmp.271 = add %tmp.269 %tmp.270;
+        lputv %coordY.21 %tmp.271;
+        symbol [ coordY %coordY.21 200 12 18 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 201 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %coordText.22 = local;
+        symbol [ coordText %coordText.22 201 12 21 ];
+        %tmp.272 = "--.-----, ---.-----";
+        lputv %coordText.22 %tmp.272;
+        symbol [ coordText %coordText.22 201 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 202 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_8_211_8_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_12_202_56_begin:
+        symbol [ _lastMarkedLat %tmp.274 202 12 26 ];
+        %tmp.274 = getv ? :_lastMarkedLat;
+        %tmp.275 = null;
+        %tmp.276 = ne %tmp.274 %tmp.275;
+        bf %tmp.276 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_8_211_8_if_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_38_202_56_true:
+        symbol [ _lastMarkedLon %tmp.278 202 38 52 ];
+        %tmp.278 = getv ? :_lastMarkedLon;
+        %tmp.279 = null;
+        %tmp.280 = ne %tmp.278 %tmp.279;
+        push %tmp.280;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_38_202_56_end:
+        %tmp.281 = phi [%tmp.276 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_12_202_56_begin] [%tmp.280 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_38_202_56_true] [%tmp.281 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_38_202_56_end];
+        bf %tmp.281 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_8_211_8_if_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_8_211_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_62_205_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 203 12 ]
+        symbol [ _lastMarkedLat %tmp.283 203 25 39 ];
+        %tmp.283 = getv ? :_lastMarkedLat;
+        %tmp.284 = as %tmp.283 { (!Null) };
+        %tmp.285 = as %tmp.284 Double;
+        symbol [ Double %tmp.285 203 43 49 ];
+        symbol [ format %tmp.286 203 51 57 ];
+        %tmp.286 = getv function %tmp.285 :format;
+        %tmp.287 = "%.5f";
+        %tmp.288 = invoke %tmp.285 %tmp.286(%tmp.287);
+        %tmp.289 = ", ";
+        %tmp.290 = add %tmp.288 %tmp.289;
+        symbol [ _lastMarkedLon %tmp.292 204 25 39 ];
+        %tmp.292 = getv ? :_lastMarkedLon;
+        %tmp.293 = as %tmp.292 Double;
+        symbol [ Double %tmp.293 204 43 49 ];
+        symbol [ format %tmp.294 204 51 57 ];
+        %tmp.294 = getv function %tmp.293 :format;
+        %tmp.295 = "%.5f";
+        %tmp.296 = invoke %tmp.293 %tmp.294(%tmp.295);
+        %tmp.297 = add %tmp.290 %tmp.296;
+        lputv %coordText.22 %tmp.297;
+        symbol [ coordText %coordText.22 203 12 21 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_62_205_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_8_211_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_8_211_8_if_false:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 205 15 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_15_211_8_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_19_205_52_begin:
+        %tmp.298 = lgetv %info.3;
+        symbol [ info %tmp.298 205 19 23 ];
+        %tmp.299 = null;
+        %tmp.300 = ne %tmp.298 %tmp.299;
+        bf %tmp.300 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_15_211_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_35_205_52_true:
+        %tmp.301 = lgetv %info.3;
+        symbol [ info %tmp.301 205 35 39 ];
+        %tmp.302 = as %tmp.301 { (!Null) };
+        symbol [ position %tmp.303 205 40 48 ];
+        %tmp.303 = getv %tmp.302 :position;
+        %tmp.304 = null;
+        %tmp.305 = ne %tmp.303 %tmp.304;
+        push %tmp.305;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_35_205_52_end:
+        %tmp.306 = phi [%tmp.300 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_19_205_52_begin] [%tmp.305 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_35_205_52_true] [%tmp.306 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_35_205_52_end];
+        bf %tmp.306 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_15_211_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_15_211_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_58_211_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 206 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_58_211_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_58_211_8_stop" ]
+        %deg.23 = local;
+        symbol [ deg %deg.23 206 16 19 ];
+        %tmp.307 = lgetv %info.3;
+        symbol [ info %tmp.307 206 23 27 ];
+        %tmp.308 = as %tmp.307 { (!Null) };
+        symbol [ position %tmp.309 206 28 36 ];
+        %tmp.309 = getv %tmp.308 :position;
+        %tmp.310 = as %tmp.309 Position.Location;
+        symbol [ Position %tmp.310 206 40 48 ];
+        symbol [ Location %tmp.310 206 49 57 ];
+        symbol [ toDegrees %tmp.311 206 59 68 ];
+        %tmp.311 = getv function %tmp.310 :toDegrees;
+        %tmp.312 = invoke %tmp.310 %tmp.311();
+        lputv %deg.23 %tmp.312;
+        symbol [ deg %deg.23 206 16 19 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 207 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_207_12_210_12_if_stmt:
+        %tmp.313 = lgetv %deg.23;
+        symbol [ deg %tmp.313 207 16 19 ];
+        symbol [ size %tmp.314 207 20 24 ];
+        %tmp.314 = getv function %tmp.313 :size;
+        %tmp.315 = invoke %tmp.313 %tmp.314();
+        %tmp.316 = 2;
+        %tmp.317 = gte %tmp.315 %tmp.316;
+        bf %tmp.317 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_207_12_210_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_207_12_210_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_207_33_210_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 208 16 ]
+        %tmp.318 = lgetv %deg.23;
+        symbol [ deg %tmp.318 208 29 32 ];
+        %tmp.319 = 0;
+        %tmp.320 = agetv %tmp.318 %tmp.319;
+        %tmp.321 = as %tmp.320 Double;
+        symbol [ Double %tmp.321 208 39 45 ];
+        symbol [ format %tmp.322 208 47 53 ];
+        %tmp.322 = getv function %tmp.321 :format;
+        %tmp.323 = "%.5f";
+        %tmp.324 = invoke %tmp.321 %tmp.322(%tmp.323);
+        %tmp.325 = ", ";
+        %tmp.326 = add %tmp.324 %tmp.325;
+        %tmp.327 = lgetv %deg.23;
+        symbol [ deg %tmp.327 209 29 32 ];
+        %tmp.328 = 1;
+        %tmp.329 = agetv %tmp.327 %tmp.328;
+        %tmp.330 = as %tmp.329 Double;
+        symbol [ Double %tmp.330 209 39 45 ];
+        symbol [ format %tmp.331 209 47 53 ];
+        %tmp.331 = getv function %tmp.330 :format;
+        %tmp.332 = "%.5f";
+        %tmp.333 = invoke %tmp.330 %tmp.331(%tmp.332);
+        %tmp.334 = add %tmp.326 %tmp.333;
+        lputv %coordText.22 %tmp.334;
+        symbol [ coordText %coordText.22 208 16 25 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_207_33_210_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_207_12_210_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_207_12_210_12_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_58_211_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_15_211_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_205_15_211_8_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_202_8_211_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 212 8 ]
+        %tmp.335 = lgetv %dc;
+        symbol [ dc %tmp.335 212 8 10 ];
+        symbol [ drawText %tmp.336 212 11 19 ];
+        %tmp.336 = getv function %tmp.335 :drawText;
+        %tmp.337 = lgetv %w.1;
+        symbol [ w %tmp.337 213 12 13 ];
+        %tmp.338 = 2;
+        %tmp.339 = div %tmp.337 %tmp.338;
+        %tmp.340 = lgetv %coordY.21;
+        symbol [ coordY %tmp.340 214 12 18 ];
+        symbol [ Graphics %tmp.341 215 12 20 ];
+        %tmp.341 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.342 215 21 31 ];
+        %tmp.342 = getv %tmp.341 :FONT_XTINY;
+        %tmp.343 = lgetv %coordText.22;
+        symbol [ coordText %tmp.343 216 12 21 ];
+        symbol [ Graphics %tmp.344 217 12 20 ];
+        %tmp.344 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.345 217 21 40 ];
+        %tmp.345 = getv %tmp.344 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.335 %tmp.336(%tmp.339, %tmp.340, %tmp.342, %tmp.343, %tmp.345);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 221 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop" ]
+        %hintDividerY.24 = local;
+        symbol [ hintDividerY %hintDividerY.24 221 12 24 ];
+        %tmp.346 = lgetv %h.2;
+        symbol [ h %tmp.346 221 27 28 ];
+        %tmp.347 = 22;
+        %tmp.348 = sub %tmp.346 %tmp.347;
+        lputv %hintDividerY.24 %tmp.348;
+        symbol [ hintDividerY %hintDividerY.24 221 12 24 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 222 8 ]
+        %tmp.349 = lgetv %dc;
+        symbol [ dc %tmp.349 222 8 10 ];
+        symbol [ drawLine %tmp.350 222 11 19 ];
+        %tmp.350 = getv function %tmp.349 :drawLine;
+        %tmp.351 = 4;
+        %tmp.352 = lgetv %hintDividerY.24;
+        symbol [ hintDividerY %tmp.352 222 23 35 ];
+        %tmp.353 = lgetv %w.1;
+        symbol [ w %tmp.353 222 37 38 ];
+        %tmp.354 = 4;
+        %tmp.355 = sub %tmp.353 %tmp.354;
+        %tmp.356 = lgetv %hintDividerY.24;
+        symbol [ hintDividerY %tmp.356 222 44 56 ];
+        invoke %tmp.349 %tmp.350(%tmp.351, %tmp.352, %tmp.355, %tmp.356);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc" 223 8 ]
+        %tmp.357 = lgetv %dc;
+        symbol [ dc %tmp.357 223 8 10 ];
+        symbol [ drawText %tmp.358 223 11 19 ];
+        %tmp.358 = getv function %tmp.357 :drawText;
+        %tmp.359 = lgetv %w.1;
+        symbol [ w %tmp.359 224 12 13 ];
+        %tmp.360 = 2;
+        %tmp.361 = div %tmp.359 %tmp.360;
+        %tmp.362 = lgetv %h.2;
+        symbol [ h %tmp.362 225 12 13 ];
+        %tmp.363 = 18;
+        %tmp.364 = sub %tmp.362 %tmp.363;
+        symbol [ Graphics %tmp.365 226 12 20 ];
+        %tmp.365 = getm $.Toybox.Graphics;
+        symbol [ FONT_XTINY %tmp.366 226 21 31 ];
+        %tmp.366 = getv %tmp.365 :FONT_XTINY;
+        %tmp.367 = "GPS=MARK | UP/MENU=SYNC";
+        symbol [ Graphics %tmp.368 228 12 20 ];
+        %tmp.368 = getm $.Toybox.Graphics;
+        symbol [ TEXT_JUSTIFY_CENTER %tmp.369 228 21 40 ];
+        %tmp.369 = getv %tmp.368 :TEXT_JUSTIFY_CENTER;
+        invoke %tmp.357 %tmp.358(%tmp.361, %tmp.364, %tmp.366, %tmp.367, %tmp.369);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_SurveyMarkerView_mc_101_49_230_4_stop:
+    }
+}
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/SurveyMarkerView.mc"; @line = 1; ]
+<init> {
+}

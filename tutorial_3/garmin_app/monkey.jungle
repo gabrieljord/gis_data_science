@@ -1,0 +1,7 @@
+project.manifest = manifest.xml
+
+# Enforce strict Monkey Types checking (-l 2)
+project.typecheck = 2
+
+base.sourcePath = source
+base.resourcePath = resources

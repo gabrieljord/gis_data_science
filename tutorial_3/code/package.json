@@ -1,0 +1,40 @@
+{
+  "name": "surveyos",
+  "version": "0.1.0",
+  "author": "Gabriel Jordan",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "npm run wasm:build && vite build",
+    "preview": "vite preview",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "wasm:build": "wasm-pack build crates/survey_core --target web --out-dir ../../src/lib/wasm/survey_core",
+    "wasm:build:dev": "wasm-pack build crates/survey_core --dev --target web --out-dir ../../src/lib/wasm/survey_core",
+    "wasm:test": "cargo test --manifest-path crates/survey_core/Cargo.toml",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@sqlite.org/sqlite-wasm": "^3.54.1-build1"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vite-pwa/sveltekit": "^2.0.6",
+    "magicast": "^0.5.5",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vite-plugin-wasm": "^3.6.0",
+    "vitest": "^5.1.2",
+    "wasm-pack": "^0.15.1"
+  }
+}

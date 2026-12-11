@@ -1,0 +1,1984 @@
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; ]
+import Toybox.Application;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Application,2,14,25]; @symbol_importdef<2> = [Storage,2,26,33]; ]
+import Toybox.Application.Storage;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [Lang,3,14,18]; ]
+import Toybox.Lang;
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 5; @symbol_moduledef = [WaypointStore,5,7,20]; ]
+module WaypointStore {
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 5; ]
+    <init> {
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 6; @position = 10; @symbol_constdef = [MAX_POINTS_PER_CHUNK,6,10,30]; @symbol_type<0> = [Number,6,34,40]; ]
+    const MAX_POINTS_PER_CHUNK as Number = 25;
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 7; @position = 10; @symbol_constdef = [KEY_COUNT,7,10,19]; @symbol_type<0> = [String,7,23,29]; ]
+    const KEY_COUNT as String = "wp_count";
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 8; @position = 10; @symbol_constdef = [KEY_NEXT_ID,8,10,21]; @symbol_type<0> = [String,8,25,31]; ]
+    const KEY_NEXT_ID as String = "wp_next_id";
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 9; @position = 10; @symbol_constdef = [KEY_BATCH_SEQ,9,10,23]; @symbol_type<0> = [String,9,27,33]; ]
+    const KEY_BATCH_SEQ as String = "wp_batch_seq";
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 10; @position = 10; @symbol_constdef = [KEY_CHUNK_PREFIX,10,10,26]; @symbol_type<0> = [String,10,30,36]; ]
+    const KEY_CHUNK_PREFIX as String = "wp_chunk_";
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 12; @symbol_functiondef = [chunkKey,12,13,21]; @symbol_param<0> = [index,12,22,27]; @symbol_param<0>_type<0> = [Number,12,31,37]; @symbol_return<0> = [String,12,42,48]; ]
+    function chunkKey(index as Number) as String {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_12_49_14_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 13 8 ]
+        symbol [ KEY_CHUNK_PREFIX %tmp.2 13 15 31 ];
+        %tmp.2 = getv ? :KEY_CHUNK_PREFIX;
+        %tmp.3 = lgetv %index;
+        symbol [ index %tmp.3 13 34 39 ];
+        symbol [ toString %tmp.4 13 40 48 ];
+        %tmp.4 = getv function %tmp.3 :toString;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        %tmp.6 = add %tmp.2 %tmp.5;
+        ret %tmp.6;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_12_49_14_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 16; @symbol_functiondef = [getIntValue,16,13,24]; @symbol_param<0> = [key,16,25,28]; @symbol_param<0>_type<0> = [String,16,32,38]; @symbol_param<1> = [fallback,16,40,48]; @symbol_param<1>_type<0> = [Number,16,52,58]; @symbol_return<0> = [Number,16,63,69]; ]
+    function getIntValue(key as String, fallback as Number) as Number {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_16_70_22_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 17 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_16_70_22_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_16_70_22_4_stop" ]
+        %val.1 = local;
+        symbol [ val %val.1 17 12 15 ];
+        symbol [ Storage %tmp.1 17 18 25 ];
+        %tmp.1 = getm $.Toybox.Application.Storage;
+        symbol [ getValue %tmp.2 17 26 34 ];
+        %tmp.2 = getv function %tmp.1 :getValue;
+        %tmp.3 = lgetv %key;
+        symbol [ key %tmp.3 17 35 38 ];
+        %tmp.4 = invoke %tmp.1 %tmp.2(%tmp.3);
+        lputv %val.1 %tmp.4;
+        symbol [ val %val.1 17 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 18 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_18_8_20_8_if_stmt:
+        %tmp.5 = lgetv %val.1;
+        symbol [ val %tmp.5 18 12 15 ];
+        symbol [ Number %tmp.7 18 27 33 ];
+        %tmp.7 = getv ? :Number;
+        %tmp.8 = isa %tmp.5 %tmp.7;
+        bf %tmp.8 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_18_8_20_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_18_8_20_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_18_35_20_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 19 12 ]
+        %tmp.9 = lgetv %val.1;
+        symbol [ val %tmp.9 19 19 22 ];
+        %tmp.10 = as %tmp.9 { (Number) };
+        ret %tmp.10;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_18_35_20_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_18_8_20_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_18_8_20_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 21 8 ]
+        %tmp.11 = lgetv %fallback;
+        symbol [ fallback %tmp.11 21 15 23 ];
+        ret %tmp.11;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_16_70_22_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 24; @symbol_functiondef = [objToStr,24,13,21]; @symbol_param<0> = [val,24,22,25]; @symbol_param<0>_type<0> = [Object,24,29,35]; @symbol_return<0> = [String,24,41,47]; ]
+    function objToStr(val as Object or Null) as String {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_24_48_29_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 25 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_25_8_27_8_if_stmt:
+        %tmp.1 = lgetv %val;
+        symbol [ val %tmp.1 25 12 15 ];
+        %tmp.2 = null;
+        %tmp.3 = ne %tmp.1 %tmp.2;
+        bf %tmp.3 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_25_8_27_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_25_8_27_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_25_25_27_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 26 12 ]
+        %tmp.4 = lgetv %val;
+        symbol [ val %tmp.4 26 19 22 ];
+        %tmp.5 = as %tmp.4 { (!Null) };
+        symbol [ toString %tmp.6 26 23 31 ];
+        %tmp.6 = getv function %tmp.5 :toString;
+        %tmp.7 = invoke %tmp.5 %tmp.6();
+        ret %tmp.7;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_25_25_27_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_25_8_27_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_25_8_27_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 28 8 ]
+        %tmp.8 = "0";
+        ret %tmp.8;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_24_48_29_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 31; @symbol_functiondef = [encodePoint,31,13,24]; @symbol_param<0> = [point,31,25,30]; @symbol_param<0>_type<0> = [Dictionary,31,34,44]; @symbol_return<0> = [String,31,49,55]; ]
+    function encodePoint(point as Dictionary) as String {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_31_56_38_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 32 8 ]
+        %tmp.1 = self;
+        symbol [ objToStr %tmp.2 32 15 23 ];
+        %tmp.2 = getv function %tmp.1 :objToStr;
+        %tmp.3 = lgetv %point;
+        symbol [ point %tmp.3 32 24 29 ];
+        %tmp.4 = "id";
+        %tmp.5 = agetv %tmp.3 %tmp.4;
+        %tmp.6 = invoke %tmp.1 %tmp.2(%tmp.5);
+        %tmp.7 = "|";
+        %tmp.8 = add %tmp.6 %tmp.7;
+        %tmp.9 = self;
+        symbol [ objToStr %tmp.10 33 15 23 ];
+        %tmp.10 = getv function %tmp.9 :objToStr;
+        %tmp.11 = lgetv %point;
+        symbol [ point %tmp.11 33 24 29 ];
+        %tmp.12 = "lat";
+        %tmp.13 = agetv %tmp.11 %tmp.12;
+        %tmp.14 = invoke %tmp.9 %tmp.10(%tmp.13);
+        %tmp.15 = add %tmp.8 %tmp.14;
+        %tmp.16 = "|";
+        %tmp.17 = add %tmp.15 %tmp.16;
+        %tmp.18 = self;
+        symbol [ objToStr %tmp.19 34 15 23 ];
+        %tmp.19 = getv function %tmp.18 :objToStr;
+        %tmp.20 = lgetv %point;
+        symbol [ point %tmp.20 34 24 29 ];
+        %tmp.21 = "lon";
+        %tmp.22 = agetv %tmp.20 %tmp.21;
+        %tmp.23 = invoke %tmp.18 %tmp.19(%tmp.22);
+        %tmp.24 = add %tmp.17 %tmp.23;
+        %tmp.25 = "|";
+        %tmp.26 = add %tmp.24 %tmp.25;
+        %tmp.27 = self;
+        symbol [ objToStr %tmp.28 35 15 23 ];
+        %tmp.28 = getv function %tmp.27 :objToStr;
+        %tmp.29 = lgetv %point;
+        symbol [ point %tmp.29 35 24 29 ];
+        %tmp.30 = "alt";
+        %tmp.31 = agetv %tmp.29 %tmp.30;
+        %tmp.32 = invoke %tmp.27 %tmp.28(%tmp.31);
+        %tmp.33 = add %tmp.26 %tmp.32;
+        %tmp.34 = "|";
+        %tmp.35 = add %tmp.33 %tmp.34;
+        %tmp.36 = self;
+        symbol [ objToStr %tmp.37 36 15 23 ];
+        %tmp.37 = getv function %tmp.36 :objToStr;
+        %tmp.38 = lgetv %point;
+        symbol [ point %tmp.38 36 24 29 ];
+        %tmp.39 = "acc";
+        %tmp.40 = agetv %tmp.38 %tmp.39;
+        %tmp.41 = invoke %tmp.36 %tmp.37(%tmp.40);
+        %tmp.42 = add %tmp.35 %tmp.41;
+        %tmp.43 = "|";
+        %tmp.44 = add %tmp.42 %tmp.43;
+        %tmp.45 = self;
+        symbol [ objToStr %tmp.46 37 15 23 ];
+        %tmp.46 = getv function %tmp.45 :objToStr;
+        %tmp.47 = lgetv %point;
+        symbol [ point %tmp.47 37 24 29 ];
+        %tmp.48 = "ts";
+        %tmp.49 = agetv %tmp.47 %tmp.48;
+        %tmp.50 = invoke %tmp.45 %tmp.46(%tmp.49);
+        %tmp.51 = add %tmp.44 %tmp.50;
+        ret %tmp.51;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_31_56_38_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 40; @symbol_functiondef = [encodeChunk,40,13,24]; @symbol_param<0> = [chunk,40,25,30]; @symbol_param<0>_type<0> = [Array,40,34,39]; @symbol_param<0>_type<1> = [Dictionary,40,40,50]; @symbol_return<0> = [String,40,56,62]; ]
+    function encodeChunk(chunk as Array<Dictionary>) as String {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_40_63_49_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 41 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_40_63_49_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_40_63_49_4_stop" ]
+        %out.1 = local;
+        symbol [ out %out.1 41 12 15 ];
+        %tmp.1 = "";
+        lputv %out.1 %tmp.1;
+        symbol [ out %out.1 41 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 42 8 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_end" ]
+        %i.2 = local;
+        symbol [ i %i.2 42 17 18 ];
+        %tmp.2 = 0;
+        lputv %i.2 %tmp.2;
+        symbol [ i %i.2 42 17 18 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_test:
+        %tmp.3 = lgetv %i.2;
+        symbol [ i %tmp.3 42 24 25 ];
+        %tmp.4 = lgetv %chunk;
+        symbol [ chunk %tmp.4 42 28 33 ];
+        symbol [ size %tmp.5 42 34 38 ];
+        %tmp.5 = getv function %tmp.4 :size;
+        %tmp.6 = invoke %tmp.4 %tmp.5();
+        %tmp.7 = lt %tmp.3 %tmp.6;
+        bf %tmp.7 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_47_47_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 43 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_43_12_45_12_if_stmt:
+        %tmp.8 = lgetv %i.2;
+        symbol [ i %tmp.8 43 16 17 ];
+        %tmp.9 = 0;
+        %tmp.10 = gt %tmp.8 %tmp.9;
+        bf %tmp.10 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_43_12_45_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_43_12_45_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_43_23_45_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 44 16 ]
+        %tmp.11 = lgetv %out.1;
+        symbol [ out %tmp.11 44 16 19 ];
+        %tmp.12 = "\n";
+        %tmp.13 = add %tmp.11 %tmp.12;
+        lputv %out.1 %tmp.13;
+        symbol [ out %out.1 44 16 19 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_43_23_45_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_43_12_45_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_43_12_45_12_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 46 12 ]
+        %tmp.14 = lgetv %out.1;
+        symbol [ out %tmp.14 46 12 15 ];
+        %tmp.15 = self;
+        symbol [ encodePoint %tmp.16 46 19 30 ];
+        %tmp.16 = getv function %tmp.15 :encodePoint;
+        %tmp.17 = lgetv %chunk;
+        symbol [ chunk %tmp.17 46 31 36 ];
+        %tmp.18 = lgetv %i.2;
+        symbol [ i %tmp.18 46 37 38 ];
+        %tmp.19 = agetv %tmp.17 %tmp.18;
+        %tmp.20 = invoke %tmp.15 %tmp.16(%tmp.19);
+        %tmp.21 = add %tmp.14 %tmp.20;
+        lputv %out.1 %tmp.21;
+        symbol [ out %out.1 46 12 15 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_47_47_8_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 42 ]
+        %tmp.24 = lgetv %i.2;
+        symbol [ i %tmp.24 42 42 43 ];
+        %tmp.25 = add %tmp.24 1;
+        lputv %i.2 %tmp.25;
+        symbol [ i %i.2 42 42 43 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_42_8_47_8_for_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 48 8 ]
+        %tmp.26 = lgetv %out.1;
+        symbol [ out %tmp.26 48 15 18 ];
+        ret %tmp.26;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_40_63_49_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 51; @symbol_functiondef = [decodePointLine,51,13,28]; @symbol_param<0> = [line,51,29,33]; @symbol_param<0>_type<0> = [String,51,37,43]; @symbol_return<0> = [Dictionary,51,48,58]; ]
+    function decodePointLine(line as String) as Dictionary or Null {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 52 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop" ]
+        %parts.1 = local;
+        symbol [ parts %parts.1 52 12 17 ];
+        %tmp.1 = newa 0 Array<String>;
+        symbol [ Array %tmp.1 52 26 31 ];
+        symbol [ String %tmp.1 52 32 38 ];
+        lputv %parts.1 %tmp.1;
+        symbol [ parts %parts.1 52 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 53 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop" ]
+        %rest.2 = local;
+        symbol [ rest %rest.2 53 12 16 ];
+        %tmp.2 = lgetv %line;
+        symbol [ line %tmp.2 53 19 23 ];
+        lputv %rest.2 %tmp.2;
+        symbol [ rest %rest.2 53 12 16 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 55 8 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_end" ]
+        %i.3 = local;
+        symbol [ i %i.3 55 17 18 ];
+        %tmp.3 = 0;
+        lputv %i.3 %tmp.3;
+        symbol [ i %i.3 55 17 18 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_test:
+        %tmp.4 = lgetv %i.3;
+        symbol [ i %tmp.4 55 24 25 ];
+        %tmp.5 = 5;
+        %tmp.6 = lt %tmp.4 %tmp.5;
+        bf %tmp.6 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 56 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_stop" ]
+        %sep.4 = local;
+        symbol [ sep %sep.4 56 16 19 ];
+        %tmp.7 = lgetv %rest.2;
+        symbol [ rest %tmp.7 56 22 26 ];
+        symbol [ find %tmp.8 56 27 31 ];
+        %tmp.8 = getv function %tmp.7 :find;
+        %tmp.9 = "|";
+        %tmp.10 = invoke %tmp.7 %tmp.8(%tmp.9);
+        lputv %sep.4 %tmp.10;
+        symbol [ sep %sep.4 56 16 19 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 57 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_57_12_59_12_if_stmt:
+        %tmp.11 = lgetv %sep.4;
+        symbol [ sep %tmp.11 57 16 19 ];
+        %tmp.12 = null;
+        %tmp.13 = eq %tmp.11 %tmp.12;
+        bf %tmp.13 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_57_12_59_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_57_12_59_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_57_29_59_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 58 16 ]
+        %tmp.14 = null;
+        ret %tmp.14;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_57_29_59_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_57_12_59_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_57_12_59_12_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 60 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_stop" ]
+        %sepIdx.5 = local;
+        symbol [ sepIdx %sepIdx.5 60 16 22 ];
+        %tmp.15 = lgetv %sep.4;
+        symbol [ sep %tmp.15 60 25 28 ];
+        %tmp.16 = as %tmp.15 Number;
+        symbol [ Number %tmp.16 60 32 38 ];
+        lputv %sepIdx.5 %tmp.16;
+        symbol [ sepIdx %sepIdx.5 60 16 22 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 61 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_stop" ]
+        %token.6 = local;
+        symbol [ token %token.6 61 16 21 ];
+        %tmp.17 = lgetv %rest.2;
+        symbol [ rest %tmp.17 61 24 28 ];
+        symbol [ substring %tmp.18 61 29 38 ];
+        %tmp.18 = getv function %tmp.17 :substring;
+        %tmp.19 = 0;
+        %tmp.20 = lgetv %sepIdx.5;
+        symbol [ sepIdx %tmp.20 61 42 48 ];
+        %tmp.21 = invoke %tmp.17 %tmp.18(%tmp.19, %tmp.20);
+        lputv %token.6 %tmp.21;
+        symbol [ token %token.6 61 16 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 62 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_stop" ]
+        %tail.7 = local;
+        symbol [ tail %tail.7 62 16 20 ];
+        %tmp.22 = lgetv %rest.2;
+        symbol [ rest %tmp.22 62 23 27 ];
+        symbol [ substring %tmp.23 62 28 37 ];
+        %tmp.23 = getv function %tmp.22 :substring;
+        %tmp.24 = lgetv %sepIdx.5;
+        symbol [ sepIdx %tmp.24 62 38 44 ];
+        %tmp.25 = 1;
+        %tmp.26 = add %tmp.24 %tmp.25;
+        %tmp.27 = lgetv %rest.2;
+        symbol [ rest %tmp.27 62 50 54 ];
+        symbol [ length %tmp.28 62 55 61 ];
+        %tmp.28 = getv function %tmp.27 :length;
+        %tmp.29 = invoke %tmp.27 %tmp.28();
+        %tmp.30 = invoke %tmp.22 %tmp.23(%tmp.26, %tmp.29);
+        lputv %tail.7 %tmp.30;
+        symbol [ tail %tail.7 62 16 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 63 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_12_65_12_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_16_63_41_begin:
+        %tmp.31 = lgetv %token.6;
+        symbol [ token %tmp.31 63 16 21 ];
+        %tmp.32 = null;
+        %tmp.33 = eq %tmp.31 %tmp.32;
+        bt %tmp.33 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_12_65_12_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_33_63_41_false:
+        %tmp.34 = lgetv %tail.7;
+        symbol [ tail %tmp.34 63 33 37 ];
+        %tmp.35 = null;
+        %tmp.36 = eq %tmp.34 %tmp.35;
+        push %tmp.36;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_33_63_41_end:
+        %tmp.37 = phi [%tmp.33 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_16_63_41_begin] [%tmp.36 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_33_63_41_false] [%tmp.37 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_33_63_41_end];
+        bf %tmp.37 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_12_65_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_12_65_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_47_65_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 64 16 ]
+        %tmp.38 = null;
+        ret %tmp.38;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_47_65_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_12_65_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_63_12_65_12_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 66 12 ]
+        %tmp.39 = lgetv %parts.1;
+        symbol [ parts %tmp.39 66 12 17 ];
+        symbol [ add %tmp.40 66 18 21 ];
+        %tmp.40 = getv function %tmp.39 :add;
+        %tmp.41 = lgetv %token.6;
+        symbol [ token %tmp.41 66 22 27 ];
+        invoke %tmp.39 %tmp.40(%tmp.41);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 67 12 ]
+        %tmp.42 = lgetv %tail.7;
+        symbol [ tail %tmp.42 67 19 23 ];
+        lputv %rest.2 %tmp.42;
+        symbol [ rest %rest.2 67 12 16 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_36_68_8_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 55 ]
+        %tmp.45 = lgetv %i.3;
+        symbol [ i %tmp.45 55 31 32 ];
+        %tmp.46 = add %tmp.45 1;
+        lputv %i.3 %tmp.46;
+        symbol [ i %i.3 55 31 32 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_55_8_68_8_for_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 69 8 ]
+        %tmp.47 = lgetv %parts.1;
+        symbol [ parts %tmp.47 69 8 13 ];
+        symbol [ add %tmp.48 69 14 17 ];
+        %tmp.48 = getv function %tmp.47 :add;
+        %tmp.49 = lgetv %rest.2;
+        symbol [ rest %tmp.49 69 18 22 ];
+        invoke %tmp.47 %tmp.48(%tmp.49);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 71 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_71_8_73_8_if_stmt:
+        %tmp.50 = lgetv %parts.1;
+        symbol [ parts %tmp.50 71 12 17 ];
+        symbol [ size %tmp.51 71 18 22 ];
+        %tmp.51 = getv function %tmp.50 :size;
+        %tmp.52 = invoke %tmp.50 %tmp.51();
+        %tmp.53 = 6;
+        %tmp.54 = ne %tmp.52 %tmp.53;
+        bf %tmp.54 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_71_8_73_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_71_8_73_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_71_31_73_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 72 12 ]
+        %tmp.55 = null;
+        ret %tmp.55;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_71_31_73_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_71_8_73_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_71_8_73_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 75 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop" ]
+        %id.8 = local;
+        symbol [ id %id.8 75 12 14 ];
+        %tmp.56 = lgetv %parts.1;
+        symbol [ parts %tmp.56 75 17 22 ];
+        %tmp.57 = 0;
+        %tmp.58 = agetv %tmp.56 %tmp.57;
+        symbol [ toNumber %tmp.59 75 26 34 ];
+        %tmp.59 = getv function %tmp.58 :toNumber;
+        %tmp.60 = invoke %tmp.58 %tmp.59();
+        lputv %id.8 %tmp.60;
+        symbol [ id %id.8 75 12 14 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 76 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop" ]
+        %lat.9 = local;
+        symbol [ lat %lat.9 76 12 15 ];
+        %tmp.61 = lgetv %parts.1;
+        symbol [ parts %tmp.61 76 18 23 ];
+        %tmp.62 = 1;
+        %tmp.63 = agetv %tmp.61 %tmp.62;
+        symbol [ toDouble %tmp.64 76 27 35 ];
+        %tmp.64 = getv function %tmp.63 :toDouble;
+        %tmp.65 = invoke %tmp.63 %tmp.64();
+        lputv %lat.9 %tmp.65;
+        symbol [ lat %lat.9 76 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 77 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop" ]
+        %lon.10 = local;
+        symbol [ lon %lon.10 77 12 15 ];
+        %tmp.66 = lgetv %parts.1;
+        symbol [ parts %tmp.66 77 18 23 ];
+        %tmp.67 = 2;
+        %tmp.68 = agetv %tmp.66 %tmp.67;
+        symbol [ toDouble %tmp.69 77 27 35 ];
+        %tmp.69 = getv function %tmp.68 :toDouble;
+        %tmp.70 = invoke %tmp.68 %tmp.69();
+        lputv %lon.10 %tmp.70;
+        symbol [ lon %lon.10 77 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 78 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop" ]
+        %alt.11 = local;
+        symbol [ alt %alt.11 78 12 15 ];
+        %tmp.71 = lgetv %parts.1;
+        symbol [ parts %tmp.71 78 18 23 ];
+        %tmp.72 = 3;
+        %tmp.73 = agetv %tmp.71 %tmp.72;
+        symbol [ toFloat %tmp.74 78 27 34 ];
+        %tmp.74 = getv function %tmp.73 :toFloat;
+        %tmp.75 = invoke %tmp.73 %tmp.74();
+        lputv %alt.11 %tmp.75;
+        symbol [ alt %alt.11 78 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 79 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop" ]
+        %acc.12 = local;
+        symbol [ acc %acc.12 79 12 15 ];
+        %tmp.76 = lgetv %parts.1;
+        symbol [ parts %tmp.76 79 18 23 ];
+        %tmp.77 = 4;
+        %tmp.78 = agetv %tmp.76 %tmp.77;
+        symbol [ toNumber %tmp.79 79 27 35 ];
+        %tmp.79 = getv function %tmp.78 :toNumber;
+        %tmp.80 = invoke %tmp.78 %tmp.79();
+        lputv %acc.12 %tmp.80;
+        symbol [ acc %acc.12 79 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 80 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop" ]
+        %ts.13 = local;
+        symbol [ ts %ts.13 80 12 14 ];
+        %tmp.81 = lgetv %parts.1;
+        symbol [ parts %tmp.81 80 17 22 ];
+        %tmp.82 = 5;
+        %tmp.83 = agetv %tmp.81 %tmp.82;
+        symbol [ toNumber %tmp.84 80 26 34 ];
+        %tmp.84 = getv function %tmp.83 :toNumber;
+        %tmp.85 = invoke %tmp.83 %tmp.84();
+        lputv %ts.13 %tmp.85;
+        symbol [ ts %ts.13 80 12 14 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 82 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_92_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_78_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_63_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_48_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_33_begin:
+        %tmp.86 = lgetv %id.8;
+        symbol [ id %tmp.86 82 12 14 ];
+        %tmp.87 = null;
+        %tmp.88 = eq %tmp.86 %tmp.87;
+        bt %tmp.88 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_26_82_33_false:
+        %tmp.89 = lgetv %lat.9;
+        symbol [ lat %tmp.89 82 26 29 ];
+        %tmp.90 = null;
+        %tmp.91 = eq %tmp.89 %tmp.90;
+        push %tmp.91;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_26_82_33_end:
+        %tmp.92 = phi [%tmp.88 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_33_begin] [%tmp.91 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_26_82_33_false] [%tmp.92 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_26_82_33_end];
+        bt %tmp.92 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_41_82_48_false:
+        %tmp.93 = lgetv %lon.10;
+        symbol [ lon %tmp.93 82 41 44 ];
+        %tmp.94 = null;
+        %tmp.95 = eq %tmp.93 %tmp.94;
+        push %tmp.95;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_41_82_48_end:
+        %tmp.96 = phi [%tmp.92 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_48_begin] [%tmp.95 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_41_82_48_false] [%tmp.96 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_41_82_48_end];
+        bt %tmp.96 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_56_82_63_false:
+        %tmp.97 = lgetv %alt.11;
+        symbol [ alt %tmp.97 82 56 59 ];
+        %tmp.98 = null;
+        %tmp.99 = eq %tmp.97 %tmp.98;
+        push %tmp.99;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_56_82_63_end:
+        %tmp.100 = phi [%tmp.96 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_63_begin] [%tmp.99 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_56_82_63_false] [%tmp.100 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_56_82_63_end];
+        bt %tmp.100 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_71_82_78_false:
+        %tmp.101 = lgetv %acc.12;
+        symbol [ acc %tmp.101 82 71 74 ];
+        %tmp.102 = null;
+        %tmp.103 = eq %tmp.101 %tmp.102;
+        push %tmp.103;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_71_82_78_end:
+        %tmp.104 = phi [%tmp.100 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_78_begin] [%tmp.103 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_71_82_78_false] [%tmp.104 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_71_82_78_end];
+        bt %tmp.104 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_86_82_92_false:
+        %tmp.105 = lgetv %ts.13;
+        symbol [ ts %tmp.105 82 86 88 ];
+        %tmp.106 = null;
+        %tmp.107 = eq %tmp.105 %tmp.106;
+        push %tmp.107;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_86_82_92_end:
+        %tmp.108 = phi [%tmp.104 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_12_82_92_begin] [%tmp.107 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_86_82_92_false] [%tmp.108 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_86_82_92_end];
+        bf %tmp.108 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_98_84_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 83 12 ]
+        %tmp.109 = null;
+        ret %tmp.109;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_98_84_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_82_8_84_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 86 8 ]
+        %tmp.110 = newd Dictionary 6;
+        symbol [ Dictionary %tmp.110 93 13 23 ];
+        %tmp.111 = "id";
+        %tmp.112 = lgetv %id.8;
+        symbol [ id %tmp.112 87 20 22 ];
+        %tmp.113 = as %tmp.112 Number;
+        symbol [ Number %tmp.113 87 26 32 ];
+        %tmp.114 = dup %tmp.110;
+        %tmp.115 = aputv %tmp.114 %tmp.111 %tmp.113;
+        %tmp.116 = "lat";
+        %tmp.117 = lgetv %lat.9;
+        symbol [ lat %tmp.117 88 21 24 ];
+        %tmp.118 = as %tmp.117 Double;
+        symbol [ Double %tmp.118 88 28 34 ];
+        %tmp.119 = dup %tmp.115;
+        %tmp.120 = aputv %tmp.119 %tmp.116 %tmp.118;
+        %tmp.121 = "lon";
+        %tmp.122 = lgetv %lon.10;
+        symbol [ lon %tmp.122 89 21 24 ];
+        %tmp.123 = as %tmp.122 Double;
+        symbol [ Double %tmp.123 89 28 34 ];
+        %tmp.124 = dup %tmp.120;
+        %tmp.125 = aputv %tmp.124 %tmp.121 %tmp.123;
+        %tmp.126 = "alt";
+        %tmp.127 = lgetv %alt.11;
+        symbol [ alt %tmp.127 90 21 24 ];
+        %tmp.128 = as %tmp.127 Float;
+        symbol [ Float %tmp.128 90 28 33 ];
+        %tmp.129 = dup %tmp.125;
+        %tmp.130 = aputv %tmp.129 %tmp.126 %tmp.128;
+        %tmp.131 = "acc";
+        %tmp.132 = lgetv %acc.12;
+        symbol [ acc %tmp.132 91 21 24 ];
+        %tmp.133 = as %tmp.132 Number;
+        symbol [ Number %tmp.133 91 28 34 ];
+        %tmp.134 = dup %tmp.130;
+        %tmp.135 = aputv %tmp.134 %tmp.131 %tmp.133;
+        %tmp.136 = "ts";
+        %tmp.137 = lgetv %ts.13;
+        symbol [ ts %tmp.137 92 20 22 ];
+        %tmp.138 = as %tmp.137 Number;
+        symbol [ Number %tmp.138 92 26 32 ];
+        %tmp.139 = dup %tmp.135;
+        %tmp.140 = aputv %tmp.139 %tmp.136 %tmp.138;
+        ret %tmp.140;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_51_60_94_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 96; @symbol_functiondef = [decodeChunk,96,13,24]; @symbol_param<0> = [rawStr,96,25,31]; @symbol_param<0>_type<0> = [String,96,35,41]; @symbol_return<0> = [Array,96,46,51]; @symbol_return<1> = [Dictionary,96,52,62]; ]
+    function decodeChunk(rawStr as String) as Array<Dictionary> {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_96_64_125_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 97 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_96_64_125_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_96_64_125_4_stop" ]
+        %out.1 = local;
+        symbol [ out %out.1 97 12 15 ];
+        %tmp.1 = newa 0 Array<Dictionary>;
+        symbol [ Array %tmp.1 97 24 29 ];
+        symbol [ Dictionary %tmp.1 97 30 40 ];
+        lputv %out.1 %tmp.1;
+        symbol [ out %out.1 97 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 98 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_96_64_125_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_96_64_125_4_stop" ]
+        %remaining.2 = local;
+        symbol [ remaining %remaining.2 98 12 21 ];
+        %tmp.2 = lgetv %rawStr;
+        symbol [ rawStr %tmp.2 98 24 30 ];
+        lputv %remaining.2 %tmp.2;
+        symbol [ remaining %remaining.2 98 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 100 8 ]
+        while @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_8_123_8_while_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_8_123_8_while_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_8_123_8_while_test:
+        %tmp.3 = lgetv %remaining.2;
+        symbol [ remaining %tmp.3 100 15 24 ];
+        symbol [ length %tmp.4 100 25 31 ];
+        %tmp.4 = getv function %tmp.3 :length;
+        %tmp.5 = invoke %tmp.3 %tmp.4();
+        %tmp.6 = 0;
+        %tmp.7 = gt %tmp.5 %tmp.6;
+        bf %tmp.7 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_8_123_8_while_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_8_123_8_while_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 101 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_stop" ]
+        %nl.3 = local;
+        symbol [ nl %nl.3 101 16 18 ];
+        %tmp.8 = lgetv %remaining.2;
+        symbol [ remaining %tmp.8 101 21 30 ];
+        symbol [ find %tmp.9 101 31 35 ];
+        %tmp.9 = getv function %tmp.8 :find;
+        %tmp.10 = "\n";
+        %tmp.11 = invoke %tmp.8 %tmp.9(%tmp.10);
+        lputv %nl.3 %tmp.11;
+        symbol [ nl %nl.3 101 16 18 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 102 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_12_108_12_if_stmt:
+        %tmp.12 = lgetv %nl.3;
+        symbol [ nl %tmp.12 102 16 18 ];
+        %tmp.13 = null;
+        %tmp.14 = eq %tmp.12 %tmp.13;
+        bf %tmp.14 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_12_108_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_12_108_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_28_108_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 103 16 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_28_108_12_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_28_108_12_stop" ]
+        %lastPt.4 = local;
+        symbol [ lastPt %lastPt.4 103 20 26 ];
+        %tmp.15 = self;
+        symbol [ decodePointLine %tmp.16 103 29 44 ];
+        %tmp.16 = getv function %tmp.15 :decodePointLine;
+        %tmp.17 = lgetv %remaining.2;
+        symbol [ remaining %tmp.17 103 45 54 ];
+        %tmp.18 = invoke %tmp.15 %tmp.16(%tmp.17);
+        lputv %lastPt.4 %tmp.18;
+        symbol [ lastPt %lastPt.4 103 20 26 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 104 16 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_104_16_106_16_if_stmt:
+        %tmp.19 = lgetv %lastPt.4;
+        symbol [ lastPt %tmp.19 104 20 26 ];
+        %tmp.20 = null;
+        %tmp.21 = ne %tmp.19 %tmp.20;
+        bf %tmp.21 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_104_16_106_16_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_104_16_106_16_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_104_36_106_16_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 105 20 ]
+        %tmp.22 = lgetv %out.1;
+        symbol [ out %tmp.22 105 20 23 ];
+        symbol [ add %tmp.23 105 24 27 ];
+        %tmp.23 = getv function %tmp.22 :add;
+        %tmp.24 = lgetv %lastPt.4;
+        symbol [ lastPt %tmp.24 105 28 34 ];
+        %tmp.25 = as %tmp.24 { (!Null) };
+        invoke %tmp.22 %tmp.23(%tmp.25);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_104_36_106_16_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_104_16_106_16_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_104_16_106_16_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 107 16 ]
+        goto break @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_8_123_8_while_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_28_108_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_12_108_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_102_12_108_12_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 109 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_stop" ]
+        %nlIdx.5 = local;
+        symbol [ nlIdx %nlIdx.5 109 16 21 ];
+        %tmp.26 = lgetv %nl.3;
+        symbol [ nl %tmp.26 109 24 26 ];
+        %tmp.27 = as %tmp.26 Number;
+        symbol [ Number %tmp.27 109 30 36 ];
+        lputv %nlIdx.5 %tmp.27;
+        symbol [ nlIdx %nlIdx.5 109 16 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 110 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_stop" ]
+        %line.6 = local;
+        symbol [ line %line.6 110 16 20 ];
+        %tmp.28 = lgetv %remaining.2;
+        symbol [ remaining %tmp.28 110 23 32 ];
+        symbol [ substring %tmp.29 110 33 42 ];
+        %tmp.29 = getv function %tmp.28 :substring;
+        %tmp.30 = 0;
+        %tmp.31 = lgetv %nlIdx.5;
+        symbol [ nlIdx %tmp.31 110 46 51 ];
+        %tmp.32 = invoke %tmp.28 %tmp.29(%tmp.30, %tmp.31);
+        lputv %line.6 %tmp.32;
+        symbol [ line %line.6 110 16 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 111 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_12_116_12_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_16_111_48_begin:
+        %tmp.33 = lgetv %line.6;
+        symbol [ line %tmp.33 111 16 20 ];
+        %tmp.34 = null;
+        %tmp.35 = ne %tmp.33 %tmp.34;
+        bf %tmp.35 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_12_116_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_32_111_48_true:
+        %tmp.36 = lgetv %line.6;
+        symbol [ line %tmp.36 111 32 36 ];
+        %tmp.37 = as %tmp.36 { (!Null) };
+        symbol [ length %tmp.38 111 37 43 ];
+        %tmp.38 = getv function %tmp.37 :length;
+        %tmp.39 = invoke %tmp.37 %tmp.38();
+        %tmp.40 = 0;
+        %tmp.41 = gt %tmp.39 %tmp.40;
+        push %tmp.41;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_32_111_48_end:
+        %tmp.42 = phi [%tmp.35 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_16_111_48_begin] [%tmp.41 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_32_111_48_true] [%tmp.42 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_32_111_48_end];
+        bf %tmp.42 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_12_116_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_12_116_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_51_116_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 112 16 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_51_116_12_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_51_116_12_stop" ]
+        %pt.7 = local;
+        symbol [ pt %pt.7 112 20 22 ];
+        %tmp.43 = self;
+        symbol [ decodePointLine %tmp.44 112 25 40 ];
+        %tmp.44 = getv function %tmp.43 :decodePointLine;
+        %tmp.45 = lgetv %line.6;
+        symbol [ line %tmp.45 112 41 45 ];
+        %tmp.46 = as %tmp.45 { (!Null) };
+        %tmp.47 = invoke %tmp.43 %tmp.44(%tmp.46);
+        lputv %pt.7 %tmp.47;
+        symbol [ pt %pt.7 112 20 22 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 113 16 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_113_16_115_16_if_stmt:
+        %tmp.48 = lgetv %pt.7;
+        symbol [ pt %tmp.48 113 20 22 ];
+        %tmp.49 = null;
+        %tmp.50 = ne %tmp.48 %tmp.49;
+        bf %tmp.50 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_113_16_115_16_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_113_16_115_16_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_113_32_115_16_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 114 20 ]
+        %tmp.51 = lgetv %out.1;
+        symbol [ out %tmp.51 114 20 23 ];
+        symbol [ add %tmp.52 114 24 27 ];
+        %tmp.52 = getv function %tmp.51 :add;
+        %tmp.53 = lgetv %pt.7;
+        symbol [ pt %tmp.53 114 28 30 ];
+        %tmp.54 = as %tmp.53 { (!Null) };
+        invoke %tmp.51 %tmp.52(%tmp.54);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_113_32_115_16_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_113_16_115_16_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_113_16_115_16_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_51_116_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_12_116_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_111_12_116_12_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 117 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_stop" ]
+        %nextRest.8 = local;
+        symbol [ nextRest %nextRest.8 117 16 24 ];
+        %tmp.55 = lgetv %remaining.2;
+        symbol [ remaining %tmp.55 117 27 36 ];
+        symbol [ substring %tmp.56 117 37 46 ];
+        %tmp.56 = getv function %tmp.55 :substring;
+        %tmp.57 = lgetv %nlIdx.5;
+        symbol [ nlIdx %tmp.57 117 47 52 ];
+        %tmp.58 = 1;
+        %tmp.59 = add %tmp.57 %tmp.58;
+        %tmp.60 = lgetv %remaining.2;
+        symbol [ remaining %tmp.60 117 58 67 ];
+        symbol [ length %tmp.61 117 68 74 ];
+        %tmp.61 = getv function %tmp.60 :length;
+        %tmp.62 = invoke %tmp.60 %tmp.61();
+        %tmp.63 = invoke %tmp.55 %tmp.56(%tmp.59, %tmp.62);
+        lputv %nextRest.8 %tmp.63;
+        symbol [ nextRest %nextRest.8 117 16 24 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 118 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_118_12_122_12_if_stmt:
+        %tmp.64 = lgetv %nextRest.8;
+        symbol [ nextRest %tmp.64 118 16 24 ];
+        %tmp.65 = null;
+        %tmp.66 = ne %tmp.64 %tmp.65;
+        bf %tmp.66 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_118_12_122_12_if_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_118_12_122_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_118_34_120_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 119 16 ]
+        %tmp.67 = lgetv %nextRest.8;
+        symbol [ nextRest %tmp.67 119 28 36 ];
+        %tmp.68 = as %tmp.67 { (!Null) };
+        lputv %remaining.2 %tmp.68;
+        symbol [ remaining %remaining.2 119 16 25 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_118_34_120_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_118_12_122_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_118_12_122_12_if_else_false:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_120_19_122_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 121 16 ]
+        %tmp.69 = "";
+        lputv %remaining.2 %tmp.69;
+        symbol [ remaining %remaining.2 121 16 25 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_120_19_122_12_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_118_12_122_12_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_39_123_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_8_123_8_while_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_100_8_123_8_while_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 124 8 ]
+        %tmp.70 = lgetv %out.1;
+        symbol [ out %tmp.70 124 15 18 ];
+        ret %tmp.70;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_96_64_125_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 127; @symbol_functiondef = [readChunk,127,13,22]; @symbol_param<0> = [index,127,23,28]; @symbol_param<0>_type<0> = [Number,127,32,38]; @symbol_return<0> = [Array,127,43,48]; @symbol_return<1> = [Dictionary,127,49,59]; ]
+    function readChunk(index as Number) as Array<Dictionary> {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_127_61_142_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 128 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_127_61_142_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_127_61_142_4_stop" ]
+        %raw.1 = local;
+        symbol [ raw %raw.1 128 12 15 ];
+        symbol [ Storage %tmp.1 128 18 25 ];
+        %tmp.1 = getm $.Toybox.Application.Storage;
+        symbol [ getValue %tmp.2 128 26 34 ];
+        %tmp.2 = getv function %tmp.1 :getValue;
+        %tmp.3 = self;
+        symbol [ chunkKey %tmp.4 128 35 43 ];
+        %tmp.4 = getv function %tmp.3 :chunkKey;
+        %tmp.5 = lgetv %index;
+        symbol [ index %tmp.5 128 44 49 ];
+        %tmp.6 = invoke %tmp.3 %tmp.4(%tmp.5);
+        %tmp.7 = invoke %tmp.1 %tmp.2(%tmp.6);
+        lputv %raw.1 %tmp.7;
+        symbol [ raw %raw.1 128 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 129 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_129_8_131_8_if_stmt:
+        %tmp.8 = lgetv %raw.1;
+        symbol [ raw %tmp.8 129 12 15 ];
+        symbol [ String %tmp.10 129 27 33 ];
+        %tmp.10 = getv ? :String;
+        %tmp.11 = isa %tmp.8 %tmp.10;
+        bf %tmp.11 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_129_8_131_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_129_8_131_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_129_35_131_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 130 12 ]
+        %tmp.12 = self;
+        symbol [ decodeChunk %tmp.13 130 19 30 ];
+        %tmp.13 = getv function %tmp.12 :decodeChunk;
+        %tmp.14 = lgetv %raw.1;
+        symbol [ raw %tmp.14 130 31 34 ];
+        %tmp.15 = as %tmp.14 { (String) };
+        %tmp.16 = invoke %tmp.12 %tmp.13(%tmp.15);
+        ret %tmp.16;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_129_35_131_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_129_8_131_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_129_8_131_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 132 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_127_61_142_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_127_61_142_4_stop" ]
+        %out.2 = local;
+        symbol [ out %out.2 132 12 15 ];
+        %tmp.17 = newa 0 Array<Dictionary>;
+        symbol [ Array %tmp.17 132 24 29 ];
+        symbol [ Dictionary %tmp.17 132 30 40 ];
+        lputv %out.2 %tmp.17;
+        symbol [ out %out.2 132 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 133 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_133_8_140_8_if_stmt:
+        %tmp.18 = lgetv %raw.1;
+        symbol [ raw %tmp.18 133 12 15 ];
+        symbol [ Array %tmp.20 133 27 32 ];
+        %tmp.20 = getv ? :Array;
+        %tmp.21 = isa %tmp.18 %tmp.20;
+        bf %tmp.21 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_133_8_140_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_133_8_140_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_133_34_140_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 134 12 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_end" ]
+        %i.3 = local;
+        symbol [ i %i.3 134 21 22 ];
+        %tmp.22 = 0;
+        lputv %i.3 %tmp.22;
+        symbol [ i %i.3 134 21 22 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_test:
+        %tmp.23 = lgetv %i.3;
+        symbol [ i %tmp.23 134 28 29 ];
+        %tmp.24 = lgetv %raw.1;
+        symbol [ raw %tmp.24 134 32 35 ];
+        %tmp.25 = as %tmp.24 { (Array) };
+        symbol [ size %tmp.26 134 36 40 ];
+        %tmp.26 = getv function %tmp.25 :size;
+        %tmp.27 = invoke %tmp.25 %tmp.26();
+        %tmp.28 = lt %tmp.23 %tmp.27;
+        bf %tmp.28 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_49_139_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 135 16 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_49_139_12_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_49_139_12_stop" ]
+        %item.4 = local;
+        symbol [ item %item.4 135 20 24 ];
+        %tmp.29 = lgetv %raw.1;
+        symbol [ raw %tmp.29 135 27 30 ];
+        %tmp.30 = as %tmp.29 { (Array) };
+        %tmp.31 = lgetv %i.3;
+        symbol [ i %tmp.31 135 31 32 ];
+        %tmp.32 = agetv %tmp.30 %tmp.31;
+        lputv %item.4 %tmp.32;
+        symbol [ item %item.4 135 20 24 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 136 16 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_136_16_138_16_if_stmt:
+        %tmp.33 = lgetv %item.4;
+        symbol [ item %tmp.33 136 20 24 ];
+        symbol [ Dictionary %tmp.35 136 36 46 ];
+        %tmp.35 = getv ? :Dictionary;
+        %tmp.36 = isa %tmp.33 %tmp.35;
+        bf %tmp.36 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_136_16_138_16_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_136_16_138_16_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_136_48_138_16_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 137 20 ]
+        %tmp.37 = lgetv %out.2;
+        symbol [ out %tmp.37 137 20 23 ];
+        symbol [ add %tmp.38 137 24 27 ];
+        %tmp.38 = getv function %tmp.37 :add;
+        %tmp.39 = lgetv %item.4;
+        symbol [ item %tmp.39 137 28 32 ];
+        %tmp.40 = as %tmp.39 { (Dictionary) };
+        invoke %tmp.37 %tmp.38(%tmp.40);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_136_48_138_16_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_136_16_138_16_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_136_16_138_16_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_49_139_12_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 134 ]
+        %tmp.43 = lgetv %i.3;
+        symbol [ i %tmp.43 134 44 45 ];
+        %tmp.44 = add %tmp.43 1;
+        lputv %i.3 %tmp.44;
+        symbol [ i %i.3 134 44 45 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_134_12_139_12_for_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_133_34_140_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_133_8_140_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_133_8_140_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 141 8 ]
+        %tmp.45 = lgetv %out.2;
+        symbol [ out %tmp.45 141 15 18 ];
+        ret %tmp.45;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_127_61_142_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 144; @symbol_functiondef = [getPendingCount,144,13,28]; @symbol_return<0> = [Number,144,34,40]; ]
+    function getPendingCount() as Number {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_144_41_147_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 145 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_144_41_147_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_144_41_147_4_stop" ]
+        %count.1 = local;
+        symbol [ count %count.1 145 12 17 ];
+        %tmp.1 = self;
+        symbol [ getIntValue %tmp.2 145 20 31 ];
+        %tmp.2 = getv function %tmp.1 :getIntValue;
+        symbol [ KEY_COUNT %tmp.4 145 32 41 ];
+        %tmp.4 = getv ? :KEY_COUNT;
+        %tmp.5 = 0;
+        %tmp.6 = invoke %tmp.1 %tmp.2(%tmp.4, %tmp.5);
+        lputv %count.1 %tmp.6;
+        symbol [ count %count.1 145 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 146 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_begin:
+        %tmp.7 = lgetv %count.1;
+        symbol [ count %tmp.7 146 16 21 ];
+        %tmp.8 = 0;
+        %tmp.9 = lt %tmp.7 %tmp.8;
+        bf %tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_true:
+        %tmp.10 = 0;
+        push %tmp.10;
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_else_false:
+        %tmp.11 = lgetv %count.1;
+        symbol [ count %tmp.11 146 33 38 ];
+        push %tmp.11;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_end:
+        %tmp.12 = phi [%tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_begin] [%tmp.10 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_true] [%tmp.11 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_else_false] [%tmp.12 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_146_15_146_33_end];
+        ret %tmp.12;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_144_41_147_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 149; @symbol_functiondef = [nextBatchSequence,149,13,30]; @symbol_return<0> = [Number,149,36,42]; ]
+    function nextBatchSequence() as Number {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_149_43_153_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 150 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_149_43_153_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_149_43_153_4_stop" ]
+        %seq.1 = local;
+        symbol [ seq %seq.1 150 12 15 ];
+        %tmp.1 = self;
+        symbol [ getIntValue %tmp.2 150 18 29 ];
+        %tmp.2 = getv function %tmp.1 :getIntValue;
+        symbol [ KEY_BATCH_SEQ %tmp.4 150 30 43 ];
+        %tmp.4 = getv ? :KEY_BATCH_SEQ;
+        %tmp.5 = 1;
+        %tmp.6 = invoke %tmp.1 %tmp.2(%tmp.4, %tmp.5);
+        lputv %seq.1 %tmp.6;
+        symbol [ seq %seq.1 150 12 15 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 151 8 ]
+        symbol [ Storage %tmp.7 151 8 15 ];
+        %tmp.7 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.8 151 16 24 ];
+        %tmp.8 = getv function %tmp.7 :setValue;
+        symbol [ KEY_BATCH_SEQ %tmp.10 151 25 38 ];
+        %tmp.10 = getv ? :KEY_BATCH_SEQ;
+        %tmp.11 = lgetv %seq.1;
+        symbol [ seq %tmp.11 151 40 43 ];
+        %tmp.12 = 1;
+        %tmp.13 = add %tmp.11 %tmp.12;
+        invoke %tmp.7 %tmp.8(%tmp.10, %tmp.13);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 152 8 ]
+        %tmp.14 = lgetv %seq.1;
+        symbol [ seq %tmp.14 152 15 18 ];
+        ret %tmp.14;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_149_43_153_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 155; @symbol_functiondef = [addPoint,155,13,21]; @symbol_param<0> = [lat,156,8,11]; @symbol_param<0>_type<0> = [Double,156,15,21]; @symbol_param<1> = [lon,157,8,11]; @symbol_param<1>_type<0> = [Double,157,15,21]; @symbol_param<2> = [alt,158,8,11]; @symbol_param<2>_type<0> = [Float,158,15,20]; @symbol_param<2>_type<1> = [Double,158,24,30]; @symbol_param<3> = [acc,159,8,11]; @symbol_param<3>_type<0> = [Number,159,15,21]; @symbol_param<4> = [ts,160,8,10]; @symbol_param<4>_type<0> = [Number,160,14,20]; @symbol_return<0> = [Number,161,9,15]; ]
+    function addPoint(lat as Double, lon as Double, alt as Float or Double, acc as Number, ts as Number) as Number {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 162 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_stop" ]
+        %count.1 = local;
+        symbol [ count %count.1 162 12 17 ];
+        %tmp.1 = self;
+        symbol [ getPendingCount %tmp.2 162 20 35 ];
+        %tmp.2 = getv function %tmp.1 :getPendingCount;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %count.1 %tmp.3;
+        symbol [ count %count.1 162 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 163 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_stop" ]
+        %nextId.2 = local;
+        symbol [ nextId %nextId.2 163 12 18 ];
+        %tmp.4 = self;
+        symbol [ getIntValue %tmp.5 163 21 32 ];
+        %tmp.5 = getv function %tmp.4 :getIntValue;
+        symbol [ KEY_NEXT_ID %tmp.7 163 33 44 ];
+        %tmp.7 = getv ? :KEY_NEXT_ID;
+        %tmp.8 = 1;
+        %tmp.9 = invoke %tmp.4 %tmp.5(%tmp.7, %tmp.8);
+        lputv %nextId.2 %tmp.9;
+        symbol [ nextId %nextId.2 163 12 18 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 164 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_stop" ]
+        %chunkIdx.3 = local;
+        symbol [ chunkIdx %chunkIdx.3 164 12 20 ];
+        %tmp.10 = lgetv %count.1;
+        symbol [ count %tmp.10 164 23 28 ];
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.12 164 31 51 ];
+        %tmp.12 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.13 = div %tmp.10 %tmp.12;
+        lputv %chunkIdx.3 %tmp.13;
+        symbol [ chunkIdx %chunkIdx.3 164 12 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 165 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_stop" ]
+        %chunk.4 = local;
+        symbol [ chunk %chunk.4 165 12 17 ];
+        %tmp.14 = self;
+        symbol [ readChunk %tmp.15 165 20 29 ];
+        %tmp.15 = getv function %tmp.14 :readChunk;
+        %tmp.16 = lgetv %chunkIdx.3;
+        symbol [ chunkIdx %tmp.16 165 30 38 ];
+        %tmp.17 = invoke %tmp.14 %tmp.15(%tmp.16);
+        lputv %chunk.4 %tmp.17;
+        symbol [ chunk %chunk.4 165 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 168 8 ]
+        while @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_8_171_8_while_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_8_171_8_while_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_8_171_8_while_test:
+        %tmp.18 = lgetv %chunk.4;
+        symbol [ chunk %tmp.18 168 15 20 ];
+        symbol [ size %tmp.19 168 21 25 ];
+        %tmp.19 = getv function %tmp.18 :size;
+        %tmp.20 = invoke %tmp.18 %tmp.19();
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.22 168 31 51 ];
+        %tmp.22 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.23 = gte %tmp.20 %tmp.22;
+        bf %tmp.23 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_8_171_8_while_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_8_171_8_while_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_53_171_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 169 12 ]
+        %tmp.26 = lgetv %chunkIdx.3;
+        symbol [ chunkIdx %tmp.26 169 12 20 ];
+        %tmp.27 = add %tmp.26 1;
+        lputv %chunkIdx.3 %tmp.27;
+        symbol [ chunkIdx %chunkIdx.3 169 12 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 170 12 ]
+        %tmp.28 = self;
+        symbol [ readChunk %tmp.29 170 20 29 ];
+        %tmp.29 = getv function %tmp.28 :readChunk;
+        %tmp.30 = lgetv %chunkIdx.3;
+        symbol [ chunkIdx %tmp.30 170 30 38 ];
+        %tmp.31 = invoke %tmp.28 %tmp.29(%tmp.30);
+        lputv %chunk.4 %tmp.31;
+        symbol [ chunk %chunk.4 170 12 17 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_53_171_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_8_171_8_while_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_168_8_171_8_while_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 173 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_stop" ]
+        %point.5 = local;
+        symbol [ point %point.5 173 12 17 ];
+        %tmp.32 = newd Dictionary 6;
+        symbol [ Dictionary %tmp.32 180 13 23 ];
+        %tmp.33 = "id";
+        %tmp.34 = lgetv %nextId.2;
+        symbol [ nextId %tmp.34 174 20 26 ];
+        %tmp.35 = dup %tmp.32;
+        %tmp.36 = aputv %tmp.35 %tmp.33 %tmp.34;
+        %tmp.37 = "lat";
+        %tmp.38 = lgetv %lat;
+        symbol [ lat %tmp.38 175 21 24 ];
+        %tmp.39 = dup %tmp.36;
+        %tmp.40 = aputv %tmp.39 %tmp.37 %tmp.38;
+        %tmp.41 = "lon";
+        %tmp.42 = lgetv %lon;
+        symbol [ lon %tmp.42 176 21 24 ];
+        %tmp.43 = dup %tmp.40;
+        %tmp.44 = aputv %tmp.43 %tmp.41 %tmp.42;
+        %tmp.45 = "alt";
+        %tmp.46 = lgetv %alt;
+        symbol [ alt %tmp.46 177 21 24 ];
+        %tmp.47 = dup %tmp.44;
+        %tmp.48 = aputv %tmp.47 %tmp.45 %tmp.46;
+        %tmp.49 = "acc";
+        %tmp.50 = lgetv %acc;
+        symbol [ acc %tmp.50 178 21 24 ];
+        %tmp.51 = dup %tmp.48;
+        %tmp.52 = aputv %tmp.51 %tmp.49 %tmp.50;
+        %tmp.53 = "ts";
+        %tmp.54 = lgetv %ts;
+        symbol [ ts %tmp.54 179 20 22 ];
+        %tmp.55 = dup %tmp.52;
+        %tmp.56 = aputv %tmp.55 %tmp.53 %tmp.54;
+        lputv %point.5 %tmp.56;
+        symbol [ point %point.5 173 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 182 8 ]
+        %tmp.57 = lgetv %chunk.4;
+        symbol [ chunk %tmp.57 182 8 13 ];
+        symbol [ add %tmp.58 182 14 17 ];
+        %tmp.58 = getv function %tmp.57 :add;
+        %tmp.59 = lgetv %point.5;
+        symbol [ point %tmp.59 182 18 23 ];
+        invoke %tmp.57 %tmp.58(%tmp.59);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 183 8 ]
+        symbol [ Storage %tmp.60 183 8 15 ];
+        %tmp.60 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.61 183 16 24 ];
+        %tmp.61 = getv function %tmp.60 :setValue;
+        %tmp.62 = self;
+        symbol [ chunkKey %tmp.63 183 25 33 ];
+        %tmp.63 = getv function %tmp.62 :chunkKey;
+        %tmp.64 = lgetv %chunkIdx.3;
+        symbol [ chunkIdx %tmp.64 183 34 42 ];
+        %tmp.65 = invoke %tmp.62 %tmp.63(%tmp.64);
+        %tmp.66 = self;
+        symbol [ encodeChunk %tmp.67 183 45 56 ];
+        %tmp.67 = getv function %tmp.66 :encodeChunk;
+        %tmp.68 = lgetv %chunk.4;
+        symbol [ chunk %tmp.68 183 57 62 ];
+        %tmp.69 = invoke %tmp.66 %tmp.67(%tmp.68);
+        invoke %tmp.60 %tmp.61(%tmp.65, %tmp.69);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 184 8 ]
+        symbol [ Storage %tmp.70 184 8 15 ];
+        %tmp.70 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.71 184 16 24 ];
+        %tmp.71 = getv function %tmp.70 :setValue;
+        symbol [ KEY_COUNT %tmp.73 184 25 34 ];
+        %tmp.73 = getv ? :KEY_COUNT;
+        %tmp.74 = lgetv %count.1;
+        symbol [ count %tmp.74 184 36 41 ];
+        %tmp.75 = 1;
+        %tmp.76 = add %tmp.74 %tmp.75;
+        invoke %tmp.70 %tmp.71(%tmp.73, %tmp.76);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 185 8 ]
+        symbol [ Storage %tmp.77 185 8 15 ];
+        %tmp.77 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.78 185 16 24 ];
+        %tmp.78 = getv function %tmp.77 :setValue;
+        symbol [ KEY_NEXT_ID %tmp.80 185 25 36 ];
+        %tmp.80 = getv ? :KEY_NEXT_ID;
+        %tmp.81 = lgetv %nextId.2;
+        symbol [ nextId %tmp.81 185 38 44 ];
+        %tmp.82 = 1;
+        %tmp.83 = add %tmp.81 %tmp.82;
+        invoke %tmp.77 %tmp.78(%tmp.80, %tmp.83);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 187 8 ]
+        %tmp.84 = lgetv %nextId.2;
+        symbol [ nextId %tmp.84 187 15 21 ];
+        ret %tmp.84;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_161_16_188_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 190; @symbol_functiondef = [getNextBatch,190,13,25]; @symbol_param<0> = [maxCount,190,26,34]; @symbol_param<0>_type<0> = [Number,190,38,44]; @symbol_return<0> = [Array,190,49,54]; @symbol_return<1> = [Dictionary,190,55,65]; ]
+    function getNextBatch(maxCount as Number) as Array<Dictionary> {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 191 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_stop" ]
+        %result.1 = local;
+        symbol [ result %result.1 191 12 18 ];
+        %tmp.1 = newa 0 Array<Dictionary>;
+        symbol [ Array %tmp.1 191 27 32 ];
+        symbol [ Dictionary %tmp.1 191 33 43 ];
+        lputv %result.1 %tmp.1;
+        symbol [ result %result.1 191 12 18 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 192 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_stop" ]
+        %total.2 = local;
+        symbol [ total %total.2 192 12 17 ];
+        %tmp.2 = self;
+        symbol [ getPendingCount %tmp.3 192 20 35 ];
+        %tmp.3 = getv function %tmp.2 :getPendingCount;
+        %tmp.4 = invoke %tmp.2 %tmp.3();
+        lputv %total.2 %tmp.4;
+        symbol [ total %total.2 192 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 193 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_8_195_8_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_12_193_38_begin:
+        %tmp.5 = lgetv %total.2;
+        symbol [ total %tmp.5 193 12 17 ];
+        %tmp.6 = 0;
+        %tmp.7 = lte %tmp.5 %tmp.6;
+        bt %tmp.7 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_8_195_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_26_193_38_false:
+        %tmp.8 = lgetv %maxCount;
+        symbol [ maxCount %tmp.8 193 26 34 ];
+        %tmp.9 = 0;
+        %tmp.10 = lte %tmp.8 %tmp.9;
+        push %tmp.10;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_26_193_38_end:
+        %tmp.11 = phi [%tmp.7 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_12_193_38_begin] [%tmp.10 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_26_193_38_false] [%tmp.11 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_26_193_38_end];
+        bf %tmp.11 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_8_195_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_8_195_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_41_195_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 194 12 ]
+        %tmp.12 = lgetv %result.1;
+        symbol [ result %tmp.12 194 19 25 ];
+        ret %tmp.12;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_41_195_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_8_195_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_193_8_195_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 197 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_stop" ]
+        %limit.3 = local;
+        symbol [ limit %limit.3 197 12 17 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_begin:
+        %tmp.13 = lgetv %total.2;
+        symbol [ total %tmp.13 197 21 26 ];
+        %tmp.14 = lgetv %maxCount;
+        symbol [ maxCount %tmp.14 197 29 37 ];
+        %tmp.15 = lt %tmp.13 %tmp.14;
+        bf %tmp.15 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_true:
+        %tmp.16 = lgetv %total.2;
+        symbol [ total %tmp.16 197 41 46 ];
+        push %tmp.16;
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_else_false:
+        %tmp.17 = lgetv %maxCount;
+        symbol [ maxCount %tmp.17 197 49 57 ];
+        push %tmp.17;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_end:
+        %tmp.18 = phi [%tmp.15 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_begin] [%tmp.16 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_true] [%tmp.17 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_else_false] [%tmp.18 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_197_20_197_49_end];
+        lputv %limit.3 %tmp.18;
+        symbol [ limit %limit.3 197 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 198 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_stop" ]
+        %numChunks.4 = local;
+        symbol [ numChunks %numChunks.4 198 12 21 ];
+        %tmp.19 = lgetv %total.2;
+        symbol [ total %tmp.19 198 25 30 ];
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.21 198 33 53 ];
+        %tmp.21 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.22 = add %tmp.19 %tmp.21;
+        %tmp.23 = 1;
+        %tmp.24 = sub %tmp.22 %tmp.23;
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.26 198 61 81 ];
+        %tmp.26 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.27 = div %tmp.24 %tmp.26;
+        lputv %numChunks.4 %tmp.27;
+        symbol [ numChunks %numChunks.4 198 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 200 8 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_end" ]
+        %c.5 = local;
+        symbol [ c %c.5 200 17 18 ];
+        %tmp.28 = 0;
+        lputv %c.5 %tmp.28;
+        symbol [ c %c.5 200 17 18 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_test:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_24_200_57_begin:
+        %tmp.29 = lgetv %c.5;
+        symbol [ c %tmp.29 200 24 25 ];
+        %tmp.30 = lgetv %numChunks.4;
+        symbol [ numChunks %tmp.30 200 28 37 ];
+        %tmp.31 = lt %tmp.29 %tmp.30;
+        %tmp.32 = dup %tmp.31;
+        bf %tmp.32 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_41_200_57_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_41_200_57_true:
+        %tmp.33 = lgetv %result.1;
+        symbol [ result %tmp.33 200 41 47 ];
+        symbol [ size %tmp.34 200 48 52 ];
+        %tmp.34 = getv function %tmp.33 :size;
+        %tmp.35 = invoke %tmp.33 %tmp.34();
+        %tmp.36 = lgetv %limit.3;
+        symbol [ limit %tmp.36 200 57 62 ];
+        %tmp.37 = lt %tmp.35 %tmp.36;
+        %tmp.38 = and %tmp.31 %tmp.37;
+        push %tmp.38;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_41_200_57_end:
+        %tmp.39 = phi [%tmp.32 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_24_200_57_begin] [%tmp.38 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_41_200_57_true] [%tmp.39 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_41_200_57_end];
+        bf %tmp.39 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_69_205_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 201 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_69_205_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_69_205_8_stop" ]
+        %chunk.6 = local;
+        symbol [ chunk %chunk.6 201 16 21 ];
+        %tmp.40 = self;
+        symbol [ readChunk %tmp.41 201 24 33 ];
+        %tmp.41 = getv function %tmp.40 :readChunk;
+        %tmp.42 = lgetv %c.5;
+        symbol [ c %tmp.42 201 34 35 ];
+        %tmp.43 = invoke %tmp.40 %tmp.41(%tmp.42);
+        lputv %chunk.6 %tmp.43;
+        symbol [ chunk %chunk.6 201 16 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 202 12 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_end" ]
+        %i.7 = local;
+        symbol [ i %i.7 202 21 22 ];
+        %tmp.44 = 0;
+        lputv %i.7 %tmp.44;
+        symbol [ i %i.7 202 21 22 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_test:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_28_202_64_begin:
+        %tmp.45 = lgetv %i.7;
+        symbol [ i %tmp.45 202 28 29 ];
+        %tmp.46 = lgetv %chunk.6;
+        symbol [ chunk %tmp.46 202 32 37 ];
+        symbol [ size %tmp.47 202 38 42 ];
+        %tmp.47 = getv function %tmp.46 :size;
+        %tmp.48 = invoke %tmp.46 %tmp.47();
+        %tmp.49 = lt %tmp.45 %tmp.48;
+        %tmp.50 = dup %tmp.49;
+        bf %tmp.50 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_48_202_64_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_48_202_64_true:
+        %tmp.51 = lgetv %result.1;
+        symbol [ result %tmp.51 202 48 54 ];
+        symbol [ size %tmp.52 202 55 59 ];
+        %tmp.52 = getv function %tmp.51 :size;
+        %tmp.53 = invoke %tmp.51 %tmp.52();
+        %tmp.54 = lgetv %limit.3;
+        symbol [ limit %tmp.54 202 64 69 ];
+        %tmp.55 = lt %tmp.53 %tmp.54;
+        %tmp.56 = and %tmp.49 %tmp.55;
+        push %tmp.56;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_48_202_64_end:
+        %tmp.57 = phi [%tmp.50 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_28_202_64_begin] [%tmp.56 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_48_202_64_true] [%tmp.57 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_48_202_64_end];
+        bf %tmp.57 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_76_204_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 203 16 ]
+        %tmp.58 = lgetv %result.1;
+        symbol [ result %tmp.58 203 16 22 ];
+        symbol [ add %tmp.59 203 23 26 ];
+        %tmp.59 = getv function %tmp.58 :add;
+        %tmp.60 = lgetv %chunk.6;
+        symbol [ chunk %tmp.60 203 27 32 ];
+        %tmp.61 = lgetv %i.7;
+        symbol [ i %tmp.61 203 33 34 ];
+        %tmp.62 = agetv %tmp.60 %tmp.61;
+        invoke %tmp.58 %tmp.59(%tmp.62);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_76_204_12_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 202 ]
+        %tmp.65 = lgetv %i.7;
+        symbol [ i %tmp.65 202 71 72 ];
+        %tmp.66 = add %tmp.65 1;
+        lputv %i.7 %tmp.66;
+        symbol [ i %i.7 202 71 72 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_202_12_204_12_for_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_69_205_8_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 200 ]
+        %tmp.69 = lgetv %c.5;
+        symbol [ c %tmp.69 200 64 65 ];
+        %tmp.70 = add %tmp.69 1;
+        lputv %c.5 %tmp.70;
+        symbol [ c %c.5 200 64 65 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_200_8_205_8_for_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 206 8 ]
+        %tmp.71 = lgetv %result.1;
+        symbol [ result %tmp.71 206 15 21 ];
+        ret %tmp.71;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_190_67_207_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 209; @symbol_functiondef = [acknowledgeBatch,209,13,29]; @symbol_param<0> = [count,209,30,35]; @symbol_param<0>_type<0> = [Number,209,39,45]; ]
+    function acknowledgeBatch(count as Number) as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 210 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_stop" ]
+        %total.1 = local;
+        symbol [ total %total.1 210 12 17 ];
+        %tmp.1 = self;
+        symbol [ getPendingCount %tmp.2 210 20 35 ];
+        %tmp.2 = getv function %tmp.1 :getPendingCount;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %total.1 %tmp.3;
+        symbol [ total %total.1 210 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 211 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_8_213_8_if_stmt:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_12_211_35_begin:
+        %tmp.4 = lgetv %count;
+        symbol [ count %tmp.4 211 12 17 ];
+        %tmp.5 = 0;
+        %tmp.6 = lte %tmp.4 %tmp.5;
+        bt %tmp.6 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_8_213_8_if_true;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_26_211_35_false:
+        %tmp.7 = lgetv %total.1;
+        symbol [ total %tmp.7 211 26 31 ];
+        %tmp.8 = 0;
+        %tmp.9 = lte %tmp.7 %tmp.8;
+        push %tmp.9;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_26_211_35_end:
+        %tmp.10 = phi [%tmp.6 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_12_211_35_begin] [%tmp.9 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_26_211_35_false] [%tmp.10 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_26_211_35_end];
+        bf %tmp.10 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_8_213_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_8_213_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_38_213_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 212 12 ]
+        ret ?;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_38_213_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_8_213_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_211_8_213_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 215 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_stop" ]
+        %acked.2 = local;
+        symbol [ acked %acked.2 215 12 17 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_begin:
+        %tmp.11 = lgetv %count;
+        symbol [ count %tmp.11 215 21 26 ];
+        %tmp.12 = lgetv %total.1;
+        symbol [ total %tmp.12 215 29 34 ];
+        %tmp.13 = lt %tmp.11 %tmp.12;
+        bf %tmp.13 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_true:
+        %tmp.14 = lgetv %count;
+        symbol [ count %tmp.14 215 38 43 ];
+        push %tmp.14;
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_else_false:
+        %tmp.15 = lgetv %total.1;
+        symbol [ total %tmp.15 215 46 51 ];
+        push %tmp.15;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_end:
+        %tmp.16 = phi [%tmp.13 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_begin] [%tmp.14 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_true] [%tmp.15 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_else_false] [%tmp.16 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_215_20_215_46_end];
+        lputv %acked.2 %tmp.16;
+        symbol [ acked %acked.2 215 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 216 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_stop" ]
+        %oldChunks.3 = local;
+        symbol [ oldChunks %oldChunks.3 216 12 21 ];
+        %tmp.17 = lgetv %total.1;
+        symbol [ total %tmp.17 216 25 30 ];
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.19 216 33 53 ];
+        %tmp.19 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.20 = add %tmp.17 %tmp.19;
+        %tmp.21 = 1;
+        %tmp.22 = sub %tmp.20 %tmp.21;
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.24 216 61 81 ];
+        %tmp.24 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.25 = div %tmp.22 %tmp.24;
+        lputv %oldChunks.3 %tmp.25;
+        symbol [ oldChunks %oldChunks.3 216 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 218 8 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_218_8_224_8_if_stmt:
+        %tmp.26 = lgetv %acked.2;
+        symbol [ acked %tmp.26 218 12 17 ];
+        %tmp.27 = lgetv %total.1;
+        symbol [ total %tmp.27 218 21 26 ];
+        %tmp.28 = gte %tmp.26 %tmp.27;
+        bf %tmp.28 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_218_8_224_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_218_8_224_8_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_218_28_224_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 219 12 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_end" ]
+        %c.4 = local;
+        symbol [ c %c.4 219 21 22 ];
+        %tmp.29 = 0;
+        lputv %c.4 %tmp.29;
+        symbol [ c %c.4 219 21 22 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_test:
+        %tmp.30 = lgetv %c.4;
+        symbol [ c %tmp.30 219 28 29 ];
+        %tmp.31 = lgetv %oldChunks.3;
+        symbol [ oldChunks %tmp.31 219 32 41 ];
+        %tmp.32 = lt %tmp.30 %tmp.31;
+        bf %tmp.32 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_48_221_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 220 16 ]
+        symbol [ Storage %tmp.33 220 16 23 ];
+        %tmp.33 = getm $.Toybox.Application.Storage;
+        symbol [ deleteValue %tmp.34 220 24 35 ];
+        %tmp.34 = getv function %tmp.33 :deleteValue;
+        %tmp.35 = self;
+        symbol [ chunkKey %tmp.36 220 36 44 ];
+        %tmp.36 = getv function %tmp.35 :chunkKey;
+        %tmp.37 = lgetv %c.4;
+        symbol [ c %tmp.37 220 45 46 ];
+        %tmp.38 = invoke %tmp.35 %tmp.36(%tmp.37);
+        invoke %tmp.33 %tmp.34(%tmp.38);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_48_221_12_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 219 ]
+        %tmp.41 = lgetv %c.4;
+        symbol [ c %tmp.41 219 43 44 ];
+        %tmp.42 = add %tmp.41 1;
+        lputv %c.4 %tmp.42;
+        symbol [ c %c.4 219 43 44 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_219_12_221_12_for_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 222 12 ]
+        symbol [ Storage %tmp.43 222 12 19 ];
+        %tmp.43 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.44 222 20 28 ];
+        %tmp.44 = getv function %tmp.43 :setValue;
+        symbol [ KEY_COUNT %tmp.46 222 29 38 ];
+        %tmp.46 = getv ? :KEY_COUNT;
+        %tmp.47 = 0;
+        invoke %tmp.43 %tmp.44(%tmp.46, %tmp.47);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 223 12 ]
+        ret ?;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_218_28_224_8_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_218_8_224_8_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_218_8_224_8_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 226 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_stop" ]
+        %remaining.5 = local;
+        symbol [ remaining %remaining.5 226 12 21 ];
+        %tmp.48 = newa 0 Array<Dictionary>;
+        symbol [ Array %tmp.48 226 30 35 ];
+        symbol [ Dictionary %tmp.48 226 36 46 ];
+        lputv %remaining.5 %tmp.48;
+        symbol [ remaining %remaining.5 226 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 227 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_stop" ]
+        %skipped.6 = local;
+        symbol [ skipped %skipped.6 227 12 19 ];
+        %tmp.49 = 0;
+        lputv %skipped.6 %tmp.49;
+        symbol [ skipped %skipped.6 227 12 19 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 228 8 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_end" ]
+        %c.7 = local;
+        symbol [ c %c.7 228 17 18 ];
+        %tmp.50 = 0;
+        lputv %c.7 %tmp.50;
+        symbol [ c %c.7 228 17 18 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_test:
+        %tmp.51 = lgetv %c.7;
+        symbol [ c %tmp.51 228 24 25 ];
+        %tmp.52 = lgetv %oldChunks.3;
+        symbol [ oldChunks %tmp.52 228 28 37 ];
+        %tmp.53 = lt %tmp.51 %tmp.52;
+        bf %tmp.53 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_44_237_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 229 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_44_237_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_44_237_8_stop" ]
+        %chunk.8 = local;
+        symbol [ chunk %chunk.8 229 16 21 ];
+        %tmp.54 = self;
+        symbol [ readChunk %tmp.55 229 24 33 ];
+        %tmp.55 = getv function %tmp.54 :readChunk;
+        %tmp.56 = lgetv %c.7;
+        symbol [ c %tmp.56 229 34 35 ];
+        %tmp.57 = invoke %tmp.54 %tmp.55(%tmp.56);
+        lputv %chunk.8 %tmp.57;
+        symbol [ chunk %chunk.8 229 16 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 230 12 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_end" ]
+        %i.9 = local;
+        symbol [ i %i.9 230 21 22 ];
+        %tmp.58 = 0;
+        lputv %i.9 %tmp.58;
+        symbol [ i %i.9 230 21 22 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_test:
+        %tmp.59 = lgetv %i.9;
+        symbol [ i %tmp.59 230 28 29 ];
+        %tmp.60 = lgetv %chunk.8;
+        symbol [ chunk %tmp.60 230 32 37 ];
+        symbol [ size %tmp.61 230 38 42 ];
+        %tmp.61 = getv function %tmp.60 :size;
+        %tmp.62 = invoke %tmp.60 %tmp.61();
+        %tmp.63 = lt %tmp.59 %tmp.62;
+        bf %tmp.63 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_51_236_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 231 16 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_231_16_235_16_if_stmt:
+        %tmp.64 = lgetv %skipped.6;
+        symbol [ skipped %tmp.64 231 20 27 ];
+        %tmp.65 = lgetv %acked.2;
+        symbol [ acked %tmp.65 231 30 35 ];
+        %tmp.66 = lt %tmp.64 %tmp.65;
+        bf %tmp.66 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_231_16_235_16_if_else_false;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_231_16_235_16_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_231_37_233_16_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 232 20 ]
+        %tmp.69 = lgetv %skipped.6;
+        symbol [ skipped %tmp.69 232 20 27 ];
+        %tmp.70 = add %tmp.69 1;
+        lputv %skipped.6 %tmp.70;
+        symbol [ skipped %skipped.6 232 20 27 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_231_37_233_16_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_231_16_235_16_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_231_16_235_16_if_else_false:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_233_23_235_16_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 234 20 ]
+        %tmp.71 = lgetv %remaining.5;
+        symbol [ remaining %tmp.71 234 20 29 ];
+        symbol [ add %tmp.72 234 30 33 ];
+        %tmp.72 = getv function %tmp.71 :add;
+        %tmp.73 = lgetv %chunk.8;
+        symbol [ chunk %tmp.73 234 34 39 ];
+        %tmp.74 = lgetv %i.9;
+        symbol [ i %tmp.74 234 40 41 ];
+        %tmp.75 = agetv %tmp.73 %tmp.74;
+        invoke %tmp.71 %tmp.72(%tmp.75);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_233_23_235_16_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_231_16_235_16_if_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_51_236_12_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 230 ]
+        %tmp.78 = lgetv %i.9;
+        symbol [ i %tmp.78 230 46 47 ];
+        %tmp.79 = add %tmp.78 1;
+        lputv %i.9 %tmp.79;
+        symbol [ i %i.9 230 46 47 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_230_12_236_12_for_end:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_44_237_8_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 228 ]
+        %tmp.82 = lgetv %c.7;
+        symbol [ c %tmp.82 228 39 40 ];
+        %tmp.83 = add %tmp.82 1;
+        lputv %c.7 %tmp.83;
+        symbol [ c %c.7 228 39 40 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_228_8_237_8_for_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 239 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_stop" ]
+        %newCount.10 = local;
+        symbol [ newCount %newCount.10 239 12 20 ];
+        %tmp.84 = lgetv %remaining.5;
+        symbol [ remaining %tmp.84 239 23 32 ];
+        symbol [ size %tmp.85 239 33 37 ];
+        %tmp.85 = getv function %tmp.84 :size;
+        %tmp.86 = invoke %tmp.84 %tmp.85();
+        lputv %newCount.10 %tmp.86;
+        symbol [ newCount %newCount.10 239 12 20 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 240 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_stop" ]
+        %newChunks.11 = local;
+        symbol [ newChunks %newChunks.11 240 12 21 ];
+        %tmp.87 = lgetv %newCount.10;
+        symbol [ newCount %tmp.87 240 25 33 ];
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.89 240 36 56 ];
+        %tmp.89 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.90 = add %tmp.87 %tmp.89;
+        %tmp.91 = 1;
+        %tmp.92 = sub %tmp.90 %tmp.91;
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.94 240 64 84 ];
+        %tmp.94 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.95 = div %tmp.92 %tmp.94;
+        lputv %newChunks.11 %tmp.95;
+        symbol [ newChunks %newChunks.11 240 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 241 8 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_end" ]
+        %c.12 = local;
+        symbol [ c %c.12 241 17 18 ];
+        %tmp.96 = 0;
+        lputv %c.12 %tmp.96;
+        symbol [ c %c.12 241 17 18 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_test:
+        %tmp.97 = lgetv %c.12;
+        symbol [ c %tmp.97 241 24 25 ];
+        %tmp.98 = lgetv %newChunks.11;
+        symbol [ newChunks %tmp.98 241 28 37 ];
+        %tmp.99 = lt %tmp.97 %tmp.98;
+        bf %tmp.99 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_44_249_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 242 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_44_249_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_44_249_8_stop" ]
+        %startIdx.13 = local;
+        symbol [ startIdx %startIdx.13 242 16 24 ];
+        %tmp.100 = lgetv %c.12;
+        symbol [ c %tmp.100 242 27 28 ];
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.102 242 31 51 ];
+        %tmp.102 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.103 = mul %tmp.100 %tmp.102;
+        lputv %startIdx.13 %tmp.103;
+        symbol [ startIdx %startIdx.13 242 16 24 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 243 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_44_249_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_44_249_8_stop" ]
+        %endIdx.14 = local;
+        symbol [ endIdx %endIdx.14 243 16 22 ];
+        %tmp.104 = lgetv %startIdx.13;
+        symbol [ startIdx %tmp.104 243 25 33 ];
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.106 243 36 56 ];
+        %tmp.106 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.107 = add %tmp.104 %tmp.106;
+        lputv %endIdx.14 %tmp.107;
+        symbol [ endIdx %endIdx.14 243 16 22 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 244 12 ]
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_244_12_246_12_if_stmt:
+        %tmp.108 = lgetv %endIdx.14;
+        symbol [ endIdx %tmp.108 244 16 22 ];
+        %tmp.109 = lgetv %newCount.10;
+        symbol [ newCount %tmp.109 244 25 33 ];
+        %tmp.110 = gt %tmp.108 %tmp.109;
+        bf %tmp.110 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_244_12_246_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_244_12_246_12_if_true:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_244_35_246_12_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 245 16 ]
+        %tmp.111 = lgetv %newCount.10;
+        symbol [ newCount %tmp.111 245 25 33 ];
+        lputv %endIdx.14 %tmp.111;
+        symbol [ endIdx %endIdx.14 245 16 22 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_244_35_246_12_stop:
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_244_12_246_12_if_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_244_12_246_12_if_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 247 12 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_44_249_8_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_44_249_8_stop" ]
+        %outChunk.15 = local;
+        symbol [ outChunk %outChunk.15 247 16 24 ];
+        %tmp.112 = lgetv %remaining.5;
+        symbol [ remaining %tmp.112 247 27 36 ];
+        symbol [ slice %tmp.113 247 37 42 ];
+        %tmp.113 = getv function %tmp.112 :slice;
+        %tmp.114 = lgetv %startIdx.13;
+        symbol [ startIdx %tmp.114 247 43 51 ];
+        %tmp.115 = lgetv %endIdx.14;
+        symbol [ endIdx %tmp.115 247 53 59 ];
+        %tmp.116 = invoke %tmp.112 %tmp.113(%tmp.114, %tmp.115);
+        lputv %outChunk.15 %tmp.116;
+        symbol [ outChunk %outChunk.15 247 16 24 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 248 12 ]
+        symbol [ Storage %tmp.117 248 12 19 ];
+        %tmp.117 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.118 248 20 28 ];
+        %tmp.118 = getv function %tmp.117 :setValue;
+        %tmp.119 = self;
+        symbol [ chunkKey %tmp.120 248 29 37 ];
+        %tmp.120 = getv function %tmp.119 :chunkKey;
+        %tmp.121 = lgetv %c.12;
+        symbol [ c %tmp.121 248 38 39 ];
+        %tmp.122 = invoke %tmp.119 %tmp.120(%tmp.121);
+        %tmp.123 = self;
+        symbol [ encodeChunk %tmp.124 248 42 53 ];
+        %tmp.124 = getv function %tmp.123 :encodeChunk;
+        %tmp.125 = lgetv %outChunk.15;
+        symbol [ outChunk %tmp.125 248 54 62 ];
+        %tmp.126 = invoke %tmp.123 %tmp.124(%tmp.125);
+        invoke %tmp.117 %tmp.118(%tmp.122, %tmp.126);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_44_249_8_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 241 ]
+        %tmp.129 = lgetv %c.12;
+        symbol [ c %tmp.129 241 39 40 ];
+        %tmp.130 = add %tmp.129 1;
+        lputv %c.12 %tmp.130;
+        symbol [ c %c.12 241 39 40 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_241_8_249_8_for_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 251 8 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_end" ]
+        %c.16 = local;
+        symbol [ c %c.16 251 17 18 ];
+        %tmp.131 = lgetv %newChunks.11;
+        symbol [ newChunks %tmp.131 251 21 30 ];
+        lputv %c.16 %tmp.131;
+        symbol [ c %c.16 251 17 18 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_test:
+        %tmp.132 = lgetv %c.16;
+        symbol [ c %tmp.132 251 32 33 ];
+        %tmp.133 = lgetv %oldChunks.3;
+        symbol [ oldChunks %tmp.133 251 36 45 ];
+        %tmp.134 = lt %tmp.132 %tmp.133;
+        bf %tmp.134 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_52_253_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 252 12 ]
+        symbol [ Storage %tmp.135 252 12 19 ];
+        %tmp.135 = getm $.Toybox.Application.Storage;
+        symbol [ deleteValue %tmp.136 252 20 31 ];
+        %tmp.136 = getv function %tmp.135 :deleteValue;
+        %tmp.137 = self;
+        symbol [ chunkKey %tmp.138 252 32 40 ];
+        %tmp.138 = getv function %tmp.137 :chunkKey;
+        %tmp.139 = lgetv %c.16;
+        symbol [ c %tmp.139 252 41 42 ];
+        %tmp.140 = invoke %tmp.137 %tmp.138(%tmp.139);
+        invoke %tmp.135 %tmp.136(%tmp.140);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_52_253_8_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 251 ]
+        %tmp.143 = lgetv %c.16;
+        symbol [ c %tmp.143 251 47 48 ];
+        %tmp.144 = add %tmp.143 1;
+        lputv %c.16 %tmp.144;
+        symbol [ c %c.16 251 47 48 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_251_8_253_8_for_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 254 8 ]
+        symbol [ Storage %tmp.145 254 8 15 ];
+        %tmp.145 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.146 254 16 24 ];
+        %tmp.146 = getv function %tmp.145 :setValue;
+        symbol [ KEY_COUNT %tmp.148 254 25 34 ];
+        %tmp.148 = getv ? :KEY_COUNT;
+        %tmp.149 = lgetv %newCount.10;
+        symbol [ newCount %tmp.149 254 36 44 ];
+        invoke %tmp.145 %tmp.146(%tmp.148, %tmp.149);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_209_55_255_4_stop:
+    }
+    [ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 257; @symbol_functiondef = [clearAll,257,13,21]; ]
+    function clearAll() as Void {
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_257_32_265_4_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 258 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_257_32_265_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_257_32_265_4_stop" ]
+        %total.1 = local;
+        symbol [ total %total.1 258 12 17 ];
+        %tmp.1 = self;
+        symbol [ getPendingCount %tmp.2 258 20 35 ];
+        %tmp.2 = getv function %tmp.1 :getPendingCount;
+        %tmp.3 = invoke %tmp.1 %tmp.2();
+        lputv %total.1 %tmp.3;
+        symbol [ total %total.1 258 12 17 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 259 8 ]
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_257_32_265_4_start" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_257_32_265_4_stop" ]
+        %numChunks.2 = local;
+        symbol [ numChunks %numChunks.2 259 12 21 ];
+        %tmp.4 = lgetv %total.1;
+        symbol [ total %tmp.4 259 25 30 ];
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.6 259 33 53 ];
+        %tmp.6 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.7 = add %tmp.4 %tmp.6;
+        %tmp.8 = 1;
+        %tmp.9 = sub %tmp.7 %tmp.8;
+        symbol [ MAX_POINTS_PER_CHUNK %tmp.11 259 61 81 ];
+        %tmp.11 = getv ? :MAX_POINTS_PER_CHUNK;
+        %tmp.12 = div %tmp.9 %tmp.11;
+        lputv %numChunks.2 %tmp.12;
+        symbol [ numChunks %numChunks.2 259 12 21 ];
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 260 8 ]
+        for @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_test @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_incr @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_init:
+        [ "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_begin" "_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_end" ]
+        %c.3 = local;
+        symbol [ c %c.3 260 17 18 ];
+        %tmp.13 = 0;
+        lputv %c.3 %tmp.13;
+        symbol [ c %c.3 260 17 18 ];
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_test:
+        %tmp.14 = lgetv %c.3;
+        symbol [ c %tmp.14 260 24 25 ];
+        %tmp.15 = lgetv %numChunks.2;
+        symbol [ numChunks %tmp.15 260 28 37 ];
+        %tmp.16 = lt %tmp.14 %tmp.15;
+        bf %tmp.16 @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_end;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_begin:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_44_262_8_start:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 261 12 ]
+        symbol [ Storage %tmp.17 261 12 19 ];
+        %tmp.17 = getm $.Toybox.Application.Storage;
+        symbol [ deleteValue %tmp.18 261 20 31 ];
+        %tmp.18 = getv function %tmp.17 :deleteValue;
+        %tmp.19 = self;
+        symbol [ chunkKey %tmp.20 261 32 40 ];
+        %tmp.20 = getv function %tmp.19 :chunkKey;
+        %tmp.21 = lgetv %c.3;
+        symbol [ c %tmp.21 261 41 42 ];
+        %tmp.22 = invoke %tmp.19 %tmp.20(%tmp.21);
+        invoke %tmp.17 %tmp.18(%tmp.22);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_44_262_8_stop:
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_incr:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 260 ]
+        %tmp.25 = lgetv %c.3;
+        symbol [ c %tmp.25 260 39 40 ];
+        %tmp.26 = add %tmp.25 1;
+        lputv %c.3 %tmp.26;
+        symbol [ c %c.3 260 39 40 ];
+        goto @_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_test;
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_260_8_262_8_for_end:
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 263 8 ]
+        symbol [ Storage %tmp.27 263 8 15 ];
+        %tmp.27 = getm $.Toybox.Application.Storage;
+        symbol [ deleteValue %tmp.28 263 16 27 ];
+        %tmp.28 = getv function %tmp.27 :deleteValue;
+        %tmp.29 = self;
+        symbol [ chunkKey %tmp.30 263 28 36 ];
+        %tmp.30 = getv function %tmp.29 :chunkKey;
+        %tmp.31 = 0;
+        %tmp.32 = invoke %tmp.29 %tmp.30(%tmp.31);
+        invoke %tmp.27 %tmp.28(%tmp.32);
+[ "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc" 264 8 ]
+        symbol [ Storage %tmp.33 264 8 15 ];
+        %tmp.33 = getm $.Toybox.Application.Storage;
+        symbol [ setValue %tmp.34 264 16 24 ];
+        %tmp.34 = getv function %tmp.33 :setValue;
+        symbol [ KEY_COUNT %tmp.36 264 25 34 ];
+        %tmp.36 = getv ? :KEY_COUNT;
+        %tmp.37 = 0;
+        invoke %tmp.33 %tmp.34(%tmp.36, %tmp.37);
+_home_blujay_code_gis_data_science_tutorial_3_garmin_app_source_WaypointStore_mc_257_32_265_4_stop:
+    }
+}
+[ @file = "/home/blujay/code/gis_data_science/tutorial_3/garmin_app/source/WaypointStore.mc"; @line = 1; ]
+<init> {
+}

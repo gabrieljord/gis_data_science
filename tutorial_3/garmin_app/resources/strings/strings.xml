@@ -1,0 +1,8 @@
+<resources>
+    <string id="AppName">SurveyOS</string>
+    <string id="MenuTitle">SurveyOS Sync</string>
+    <string id="MenuPushLabel">Push to PWA</string>
+    <string id="MenuStatusLabel">Status</string>
+    <string id="MenuClearLabel">Clear Queue</string>
+    <string id="MenuClearSub">Delete local pts</string>
+</resources>
