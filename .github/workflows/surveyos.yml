@@ -1,0 +1,130 @@
+name: Build & Run SurveyOS PWA
+
+on:
+  push:
+    branches: [ main, tutorial_3 ]
+    paths:
+      - 'tutorial_3/code/**'
+      - '.github/workflows/surveyos.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: surveyos-self-hosted-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  SURVEYOS_HOST: ${{ vars.SURVEYOS_HOST || '0.0.0.0' }}
+  SURVEYOS_PORT: ${{ vars.SURVEYOS_PORT || '4173' }}
+  SURVEYOS_DEPLOY_DIR: ${{ vars.SURVEYOS_DEPLOY_DIR || '' }}
+
+jobs:
+  build-and-run:
+    runs-on: self-hosted
+
+    defaults:
+      run:
+        working-directory: tutorial_3/code
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Rust & WebAssembly target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Install JS dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Run Rust unit tests
+        run: npm run wasm:test
+
+      - name: Build Rust Wasm core
+        run: npm run wasm:build
+
+      - name: Run Svelte typecheck & Vitest suite
+        run: |
+          npm run check
+          npm test
+
+      - name: Build SurveyOS SvelteKit PWA
+        run: npx vite build
+
+      - name: Deploy & run SurveyOS on self-hosted runner
+        run: |
+          set -euo pipefail
+          DEPLOY_ROOT="${SURVEYOS_DEPLOY_DIR:-$HOME/.local/share/surveyos}"
+          APP_DIR="$DEPLOY_ROOT/app"
+          PID_FILE="$DEPLOY_ROOT/surveyos.pid"
+          LOG_FILE="$DEPLOY_ROOT/surveyos.log"
+          QUEUE_FILE="$DEPLOY_ROOT/garmin-waypoints-queue.json"
+
+          mkdir -p "$APP_DIR"
+
+          if command -v rsync >/dev/null 2>&1; then
+            rsync -a --delete \
+              package.json vite.config.ts tsconfig.json \
+              build .svelte-kit static node_modules \
+              "$APP_DIR/"
+          else
+            rm -rf "$APP_DIR/build" "$APP_DIR/.svelte-kit" "$APP_DIR/static" "$APP_DIR/node_modules"
+            cp -a package.json vite.config.ts tsconfig.json \
+              build .svelte-kit static node_modules \
+              "$APP_DIR/"
+          fi
+
+          if command -v systemctl >/dev/null 2>&1 && systemctl --user is-enabled surveyos.service >/dev/null 2>&1; then
+            systemctl --user restart surveyos.service
+          else
+            if [ -f "$PID_FILE" ]; then
+              OLD_PID="$(cat "$PID_FILE" || true)"
+              if [ -n "$OLD_PID" ] && kill -0 "$OLD_PID" 2>/dev/null; then
+                kill "$OLD_PID" || true
+                for _ in $(seq 1 20); do
+                  kill -0 "$OLD_PID" 2>/dev/null || break
+                  sleep 0.25
+                done
+                kill -9 "$OLD_PID" 2>/dev/null || true
+              fi
+              rm -f "$PID_FILE"
+            fi
+
+            pkill -f "$APP_DIR/node_modules/.bin/vite" 2>/dev/null || true
+            pkill -f "vite.*preview.*--port ${SURVEYOS_PORT}" 2>/dev/null || true
+
+            cd "$APP_DIR"
+            # Unset RUNNER_TRACKING_ID and start a new session so GitHub Actions does not kill the server after job completion.
+            env -u RUNNER_TRACKING_ID \
+              GARMIN_QUEUE_FILE="$QUEUE_FILE" \
+              setsid ./node_modules/.bin/vite preview \
+                --host "$SURVEYOS_HOST" \
+                --port "$SURVEYOS_PORT" \
+                --strictPort \
+                </dev/null >"$LOG_FILE" 2>&1 &
+            NEW_PID=$!
+            echo "$NEW_PID" >"$PID_FILE"
+          fi
+
+          for _ in $(seq 1 60); do
+            if curl -sf "http://127.0.0.1:${SURVEYOS_PORT}/" >/dev/null 2>&1 \
+               && curl -sf "http://127.0.0.1:${SURVEYOS_PORT}/api/garmin-waypoints" >/dev/null 2>&1; then
+              echo "SurveyOS running on ${SURVEYOS_HOST}:${SURVEYOS_PORT}"
+              exit 0
+            fi
+            sleep 0.25
+          done
+
+          echo "SurveyOS health check failed; recent logs:" >&2
+          tail -n 50 "$LOG_FILE" >&2 || true
+          exit 1
