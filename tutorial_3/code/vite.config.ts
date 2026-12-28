@@ -2,18 +2,10 @@ import adapter from '@sveltejs/adapter-static';
 import tailwindcss from '@tailwindcss/vite';
 import { withPwa } from '@vite-pwa/sveltekit';
 import { defineConfig } from 'vite';
-import wasm from 'vite-plugin-wasm';
-
-const crossOriginIsolationHeaders = {
-	'Cross-Origin-Opener-Policy': 'same-origin',
-	'Cross-Origin-Embedder-Policy': 'require-corp',
-	'Cross-Origin-Resource-Policy': 'same-origin'
-};
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		wasm(),
 		withPwa(
 			{
 				adapter: adapter({
@@ -32,10 +24,9 @@ export default defineConfig({
 				maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
 				manifest: {
 					id: '/',
-					name: 'SurveyOS Field Capture',
+					name: 'SurveyOS Garmin Sync',
 					short_name: 'SurveyOS',
-					description:
-						'Offline-first 4K dashcam, IMU/GPS fusion, and planar VIO road survey PWA',
+					description: 'Offline-first Garmin watch waypoint sync PWA',
 					start_url: '/',
 					scope: '/',
 					display: 'standalone',
@@ -65,7 +56,7 @@ export default defineConfig({
 				},
 				generateSW: {
 					globPatterns: [
-						'client/**/*.{js,css,wasm,ico,png,svg,webp,webmanifest}',
+						'client/**/*.{js,css,ico,png,svg,webp,webmanifest}',
 						'prerendered/**/*.{html,json}'
 					],
 					navigateFallbackDenylist: [/^\/api\//],
@@ -82,21 +73,12 @@ export default defineConfig({
 	build: {
 		target: 'esnext'
 	},
-	worker: {
-		format: 'es',
-		plugins: () => [wasm()]
-	},
-	optimizeDeps: {
-		exclude: ['@sqlite.org/sqlite-wasm']
-	},
 	server: {
 		host: true,
-		allowedHosts: true,
-		headers: crossOriginIsolationHeaders
+		allowedHosts: true
 	},
 	preview: {
 		host: true,
-		allowedHosts: true,
-		headers: crossOriginIsolationHeaders
+		allowedHosts: true
 	}
 });

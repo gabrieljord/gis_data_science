@@ -9,19 +9,15 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "npm run wasm:build && vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "wasm:build": "wasm-pack build crates/survey_core --target web --out-dir ../../src/lib/wasm/survey_core",
-    "wasm:build:dev": "wasm-pack build crates/survey_core --dev --target web --out-dir ../../src/lib/wasm/survey_core",
-    "wasm:test": "cargo test --manifest-path crates/survey_core/Cargo.toml",
     "test": "vitest run"
   },
   "dependencies": {
     "@capacitor/android": "^9.2.0",
-    "@capacitor/core": "^9.2.0",
-    "@sqlite.org/sqlite-wasm": "^3.54.1-build1"
+    "@capacitor/core": "^9.2.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.0",
@@ -36,8 +32,6 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "vite": "^8.4.2",
-    "vite-plugin-wasm": "^3.6.0",
-    "vitest": "^5.1.2",
-    "wasm-pack": "^0.15.1"
+    "vitest": "^5.1.2"
   }
 }

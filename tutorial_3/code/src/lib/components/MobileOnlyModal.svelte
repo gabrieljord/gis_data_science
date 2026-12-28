@@ -45,9 +45,8 @@
 		</h1>
 
 		<p class="mt-2 text-sm leading-relaxed text-zinc-300">
-			SurveyOS is restricted to mobile devices (phones and tablets) for field GPS/IMU capture,
-			camera logging, and Garmin watch sync. Please open this app on a mobile device or use the
-			SurveyOS Android app.
+			SurveyOS is restricted to mobile devices (phones and tablets) for Garmin watch waypoint sync.
+			Please open this app on a mobile device or use the SurveyOS Android app.
 		</p>
 
 		<div class="mt-5 flex flex-col gap-2">
